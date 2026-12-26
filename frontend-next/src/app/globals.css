@@ -253,8 +253,14 @@ a {
 
 .nav-group {
   display: flex;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  gap: 0 var(--space-1);
   align-items: baseline;
+}
+
+/* 좁은 화면에서 이름이 낱말 가운데서 꺾이지 않게 — 묶음 안에서 이름째로 줄을 바꾼다(SOC-ADDICT-2 · 「나라」를 더한 뒤) */
+.site-nav a {
+  white-space: nowrap;
 }
 
 /* 외부(생태계) 링크 — 좌측 구분선으로만 구분 */

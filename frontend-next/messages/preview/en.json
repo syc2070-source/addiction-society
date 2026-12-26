@@ -57,7 +57,7 @@
     "koreanAuthors": "(Korean authors)",
     "noExcerpt": "Quote-only licence — title and source only, no excerpt",
     "pageMeta": "{type} · What the research says",
-    "pageHead": "Read-only from the Statory library · approved cards only · no estimates · exported {date}",
+    "pageHead": "Read-only from the Statory library · approved cards only · no estimates · as of {date}",
     "pageCount": "{n} cards · {k} from Korea · newest year first",
     "back": "← Preview home",
     "colCountry": "Country",

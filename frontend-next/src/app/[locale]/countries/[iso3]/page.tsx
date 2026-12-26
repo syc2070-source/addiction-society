@@ -11,7 +11,6 @@ import {
   indicatorName,
   loadStoreCountry,
   loadStoreIndex,
-  storeCardCounts,
   valueText,
   type CardCounts,
   type StoreIndicator,
@@ -22,8 +21,9 @@ import { TILE_TYPES, loadStatoryExport } from '@/lib/statoryEvidence';
 import styles from '../countries.module.css';
 
 /**
- * 나라 쪽 (/countries/<ISO3> · SOC-ADDICT-1 ■3).
- * 분야 × 겹 칸마다 지표: 값 · 단위 · 해 · 대상 · 출처 · 「무엇을 잰 수인가」. 수 옆에는 늘 해와 출처.
+ * 나라 페이지 (/countries/<ISO3> · SOC-ADDICT-1 ■3 · SOC-ADDICT-2 ■5).
+ * 연구 카드 수는 이 사이트의 연구 카드에서 나라 부호로 센 수다(자료 파일의 card_counts 는 화면에 쓰지 않는다).
+ * 분야 × 영역마다 지표: 값 · 단위 · 해 · 대상 · 출처 · 「무엇을 잰 수인가」. 수 옆에는 늘 해와 출처.
  * our_reading 이 참인 줄은 「우리 풀이」 · 값이 없는 줄과 지표가 없는 칸은 「공식 수 없음」(빈 칸 0).
  * en: 영어 이름이 있는 지표만 줄로 · 나머지는 수로만 · 한국어 글은 꼬리표로(한글 0 관문).
  * 나라 파일 하나만 읽는다(통째 파일 0). 곳간 파일이 없으면 「자료 준비 중」 — 근거 카드 수만.
@@ -76,8 +76,8 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
   const fieldCodes = [...new Set([...fields.map((f) => f.code), ...(country?.cells.map((c) => c.field) ?? [])])];
   const layerCodes = [...new Set([...layers.map((l) => l.code), ...(country?.cells.map((c) => c.layer) ?? [])])];
 
-  const store = country ? storeCardCounts(country.card_counts) : null;
-  const cards: CardCounts = store ? store.byType : (fromCards ?? {});
+  const cards: CardCounts = fromCards ?? {};
+  const cardTypes = TILE_TYPES.filter((type) => (cards[type] ?? 0) > 0);
   const typesWithEvidence = new Set(evidence ? evidence.data.cards.map((c) => c.type) : []);
   const hasEvidencePage = (type: (typeof TILE_TYPES)[number]) =>
     [...typesWithEvidence].some((ko) => fieldType(ko) === type);
@@ -133,8 +133,6 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
         fieldCodes.map((field, fi) => {
           const fieldLabel = labelText(fields, field, locale, fieldN);
           const policy = country.policy_summary.find((p) => p.field === field);
-          const type = fieldType(field);
-          const n = type ? (cards[type] ?? 0) : (country.card_counts[field] ?? 0);
           return (
             <section key={field} className={styles.section} aria-labelledby={`f-${fi + 1}`}>
               <h2 id={`f-${fi + 1}`} className={styles.h2}>
@@ -218,28 +216,23 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                   ? t('policyLine', { total: fmt(policy.items_total), n: fmt(policy.items_with_value) })
                   : t('policyNone')}
               </p>
-              <p className={styles.summary}>
-                {t('storeCardsLine', { n: fmt(n) })}
-                {type && hasEvidencePage(type) && (
-                  <>
-                    {' · '}
-                    <Link href={`/evidence/${type}`}>{t('cardsLink', { type: tt(type) })}</Link>
-                  </>
-                )}
-                {country.news_counts[field] !== undefined &&
-                  ` · ${t('newsLine', { n: fmt(country.news_counts[field]) })}`}
-              </p>
+              {country.news_counts[field] !== undefined && (
+                <p className={styles.summary}>{t('newsLine', { n: fmt(country.news_counts[field]) })}</p>
+              )}
             </section>
           );
         })}
 
-      {!country && (
-        <section className={styles.section} aria-labelledby="c-cards">
-          <h2 id="c-cards" className={styles.h2}>
-            {t('cardsGroup')}
-          </h2>
+      {/* 연구 카드 — 이 사이트의 카드에서 나라 부호로 센 수(유형마다) */}
+      <section className={styles.section} aria-labelledby="c-cards">
+        <h2 id="c-cards" className={styles.h2}>
+          {t('cardsHead')}
+        </h2>
+        {cardTypes.length === 0 ? (
+          <p className={styles.none}>{t('cardsNone')}</p>
+        ) : (
           <ul className={styles.plain}>
-            {TILE_TYPES.filter((type) => (cards[type] ?? 0) > 0).map((type) => (
+            {cardTypes.map((type) => (
               <li key={type}>
                 {tt(type)} · {t('cardsLine', { n: fmt(cards[type] ?? 0) })}
                 {hasEvidencePage(type) && (
@@ -251,16 +244,15 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
               </li>
             ))}
           </ul>
-          <p className={styles.hint}>{t('cardsNote')}</p>
-        </section>
-      )}
+        )}
+        <p className={styles.hint}>{t('cardsNote')}</p>
+        <p className={styles.hint}>{t('evidenceNote')}</p>
+      </section>
 
       {country && country.not_carried_indicators > 0 && (
         <p className={styles.hint}>{t('notCarriedCountry', { n: fmt(country.not_carried_indicators) })}</p>
       )}
       {koreanNotes && <p className={styles.hint}>{t('koreanNotes')}</p>}
-      {country && <p className={styles.hint}>{t('storeCardsNote')}</p>}
-      <p className={styles.hint}>{t('evidenceNote')}</p>
     </main>
   );
 }

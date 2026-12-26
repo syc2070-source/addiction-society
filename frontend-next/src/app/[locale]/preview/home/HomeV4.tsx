@@ -42,6 +42,8 @@ import { pickHero, ratioText } from '@/lib/homeV3';
 import { libraryScale, showTypeLabel } from '@/lib/homeV4';
 import { loadStatoryExport } from '@/lib/statoryEvidence';
 import { homeV3Text, homeV4Text } from '@/lib/previewMessages';
+import CountriesGlobe from '../../countries/CountriesGlobe';
+import { GLOBE_POINTS_URL, GLOBE_SHAPES_URL, globeModel } from '../../countries/globeModel';
 import HeroBoard, { type SeriesPanel } from './HeroBoard';
 import StatorySection from './StatorySection';
 import { serifKr } from './serifFont';
@@ -52,7 +54,8 @@ import v from './v4.module.css';
  * 홈 v4 · 전체 파랑 (SOC-R21 지음 · R22 ■2 대문으로) — 한 컴포넌트를 두 길이 부른다.
  *   mode 'home'    = / · /en (공개 대문) — 글 = messages 본 글 · Statory 는 실물 묶음만(견본 0 · 실물 없으면 구간 0)
  *   mode 'preview' = /preview/home (noindex) — 글 = messages/preview · Statory 는 대문과 같은 실물만(견본 길 SOC-R23 지움)
- * 구간(위 → 아래 · 파랑의 단만 한 칸씩): blue-0 첫 화면 · 서재 | blue-up 누가 맡고 있나 | blue-down 무엇이 나왔나 |
+ * 맨 위(SOC-ADDICT-2 ■3): 세계 지구본 — 제목 · 파일에서 센 나라 수 한 줄 · 지구본(늦게 불러옴). 「한국의 중독은…」은 그 아래.
+ * 구간(위 → 아래 · 파랑의 단만 한 칸씩): blue-down 세계 지구본 | blue-0 한국 10년 · 서재 | blue-up 누가 맡고 있나 | blue-down 무엇이 나왔나 |
  *   blue-0 어디서 도움을 받나 | blue-deep 바닥 한 줄.
  * 수는 모두 운영 API · Statory 묶음의 저장된 값 그대로. 화면용으로 만드는 것은 「앞 조사 대비 ±」 · 「n배」 · 지수 토글 ·
  * 서재 규모 합뿐. 모델 호출 0.
@@ -207,6 +210,9 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
 
   // ② Statory 카드 — 대문 · 미리보기 모두 실물만(실물 없으면 구간 0 · 견본 길 R23 지움) · 서재 규모(Europe PMC 주제 묶음 합)
   const statory = loadStatoryExport();
+
+  // ⓪ 세계 지구본 — 나라 수와 분야별 나라 수는 실린 자료 파일에서 센다
+  const world = await globeModel(l);
   const scale = libraryScale(maps);
   const topicNames = maps.filter((m) => m !== null).map((m) => evidenceTitle(m, l));
 
@@ -300,15 +306,66 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
     </ul>
   );
 
+  const KoreaTitle = world.coverage ? 'h2' : 'h1';
+
   return (
     <main className={`${v.page} ${serifKr.variable} blue-preview`}>
-      {/* ① 첫 화면 */}
+      {/* ⓪ 맨 위 — 세계 지구본 (SOC-ADDICT-2 ■3). 자료 파일이 없으면 이 구간은 없고 아래 구간이 맨 위다. */}
+      {world.coverage && (
+        <section className={`${v.section} ${v.worldSection} ${v.toneDown}`} aria-labelledby="world-title">
+          <div className={`${v.inner} ${v.world}`}>
+            <div className={v.worldText}>
+              <div className={v.kicker}>{t('countries.homeKicker')}</div>
+              <h1 id="world-title" className={v.worldTitle}>
+                {t('countries.homeTitle')}
+              </h1>
+              <p className={v.worldLine}>
+                <strong>{t('countries.homeTotal', { n: fmt(world.coverage.total) })}</strong>
+                {world.coverage.fields.map((f) => (
+                  <Fragment key={f.code}>
+                    {' · '}
+                    {t(f.filling ? 'countries.homeFieldFilling' : 'countries.homeField', {
+                      field: f.label,
+                      n: fmt(f.countries),
+                    })}
+                  </Fragment>
+                ))}
+              </p>
+              <p className={v.worldSource}>
+                {t('countries.homeSource', { date: (world.model.exportedAt ?? '').slice(0, 10) })}
+              </p>
+            </div>
+            <CountriesGlobe
+              variant="home"
+              locale={l}
+              shapesUrl={GLOBE_SHAPES_URL}
+              pointsUrl={GLOBE_POINTS_URL}
+              datasets={world.datasets}
+              linkable={world.linkable}
+              labels={world.labels}
+            />
+            <div className={v.worldMore}>
+              <p className={v.worldHint}>{t('countries.homeHint')}</p>
+              <p className={v.worldSource}>
+                {t('countries.homeSource', { date: (world.model.exportedAt ?? '').slice(0, 10) })}
+              </p>
+              <p className={v.more}>
+                <Link href="/countries" className={v.link}>
+                  {t('countries.homeMore')}
+                </Link>
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ① 한국 10년 — 지구본이 있으면 둘째 구간(제목은 h2), 없으면 맨 위(h1) */}
       <section className={`${v.section} ${v.tone0}`} aria-labelledby="v3-title">
         <div className={v.inner}>
           <div className={d.kicker}>{t3('kicker')}</div>
-          <h1 id="v3-title" className={d.title}>
+          <KoreaTitle id="v3-title" className={d.title}>
             {t3('title')}
-          </h1>
+          </KoreaTitle>
           <p className={d.lead}>{t3('lead')}</p>
 
           {!hero ? (

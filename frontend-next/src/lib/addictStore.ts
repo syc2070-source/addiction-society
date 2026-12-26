@@ -241,6 +241,17 @@ export function parseStore(body: unknown): ParsedStore | null {
   };
 }
 
+/**
+ * 「대상」 글에 범위가 좁다고 적힌 값인가 (SOC-ADDICT-2 ■4 — 지구본이 「일부만 잰 값」이라고 알린다).
+ * 낱말 규칙뿐이다(풀이 · 모델 0): 주 하나(「주만」) · 허가 업체만 · 한 기관 · 「아님/아니다」(전국 · 한 해 전체가 아님) ·
+ * 갈래 하나(「갈래: 」 뒤가 Total 이 아님) · 경마만(競馬) · Great Britain(영국 전체가 아님) ·
+ * UNODC 의 Coverage 칸에 일부 지역 · 일부 시설이라고 적힌 것. 규칙에 안 걸리는 좁은 범위는 놓친다.
+ */
+const PARTIAL =
+  /주만|업체만|한 기관|아님|아니다|갈래: (?!Total)|競馬|Great Britain|Coverage: [^|]*(sub-?national|infranationale|uniquement|facilit|regions)/i;
+export const partialScope = (population: string | null | undefined): string | null =>
+  population && PARTIAL.test(population) ? population : null;
+
 /** 값이 있는 줄인가 — 수 또는 값 글 */
 export const hasValue = (i: StoreIndicator) => i.value !== null || i.value_text !== null;
 
@@ -269,6 +280,8 @@ export interface IndexIndicator {
   unit: string | null;
   /** 수 값이 있는 나라 수 */
   countries: number;
+  /** 수 값이 있는 나라가 하나뿐이면 그 나라(ISO3) · 아니면 null */
+  only: string | null;
 }
 
 export interface StoreIndex {
@@ -279,12 +292,17 @@ export interface StoreIndex {
   indicators: IndexIndicator[];
 }
 
-/** 지표 하나의 나라별 값 — ISO3 → [수, 해 또는 null] · 한 나라에 줄이 여럿이면 해가 가장 늦은 줄(같으면 앞 줄) */
+/**
+ * 지표 하나의 나라별 값 — ISO3 → [수, 해 또는 null] 또는 [수, 해 또는 null, 대상 글].
+ * 셋째 칸은 그 값의 「대상」에 좁은 범위가 적혀 있을 때만(partialScope) — 지구본이 「일부만 잰 값」이라고 알린다.
+ * 한 나라에 줄이 여럿이면 해가 가장 늦은 줄(같으면 앞 줄).
+ */
+export type IndicatorValue = [number, number | null] | [number, number | null, string];
 export interface IndicatorValues {
   code: string;
   field: string;
   layer: string;
-  values: Record<string, [number, number | null]>;
+  values: Record<string, IndicatorValue>;
 }
 
 export interface SplitStore {
@@ -298,8 +316,8 @@ export function splitStore(
   sourceFile: { bytes: number; sha256: string } | null = null,
 ): SplitStore {
   const order = new Map<string, number>();
-  const metaOf = new Map<string, Omit<IndexIndicator, 'id' | 'countries'>>();
-  const valuesOf = new Map<string, Record<string, [number, number | null]>>();
+  const metaOf = new Map<string, Omit<IndexIndicator, 'id' | 'countries' | 'only'>>();
+  const valuesOf = new Map<string, Record<string, IndicatorValue>>();
   const index: IndexCountry[] = [];
   for (const c of parsed.countries) {
     const fields: Record<string, [number, number]> = {};
@@ -327,7 +345,8 @@ export function splitStore(
         const vals = valuesOf.get(key)!;
         const prev = vals[c.iso3];
         if (!prev || (ind.year ?? -Infinity) > (prev[1] ?? -Infinity)) {
-          vals[c.iso3] = [ind.value, ind.year];
+          const scope = partialScope(ind.population);
+          vals[c.iso3] = scope ? [ind.value, ind.year, scope] : [ind.value, ind.year];
         }
       }
     }
@@ -347,7 +366,8 @@ export function splitStore(
   for (const [key, id] of order) {
     const m = metaOf.get(key)!;
     const vals = valuesOf.get(key)!;
-    indicators.push({ id, ...m, countries: Object.keys(vals).length });
+    const withValue = Object.keys(vals);
+    indicators.push({ id, ...m, countries: withValue.length, only: withValue.length === 1 ? withValue[0] : null });
     values.push({ id, body: { code: m.code, field: m.field, layer: m.layer, values: vals } });
   }
   return {

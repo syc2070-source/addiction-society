@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { loadStoreIndex } from '@/lib/addictStore';
-import { byContinent, countriesModel, globeDatasets, labelText } from '@/lib/countryPages';
+import { byContinent, labelText } from '@/lib/countryPages';
 import { selfAlternates } from '@/lib/pageMeta';
-import { TILE_TYPES, loadStatoryExport } from '@/lib/statoryEvidence';
+import { TILE_TYPES } from '@/lib/statoryEvidence';
 import CountriesGlobe from './CountriesGlobe';
+import { GLOBE_POINTS_URL, GLOBE_SHAPES_URL, globeModel } from './globeModel';
 import styles from './countries.module.css';
 
 /**
- * 나라 목록 (/countries · SOC-ADDICT-1 ■3 · ■4) — 맨 위 지구본, 아래 대륙별 나라 목록.
- * 자료 = 곳간 내보내기(addict_store_export_v1 · 파일 운반 · 나눠 실은 머리 파일만 읽는다). 없으면 「자료 준비 중」 —
- * 그때는 이 사이트 근거 카드에서 나라 부호로 센 수만 보인다.
- * 나라 목록은 서버가 그린다 — 지구본이 뜨기 전에도, 못 떠도 보이고, 글쇠(Tab · Enter)로 나라 쪽에 갈 수 있다.
+ * 나라 목록 (/countries · SOC-ADDICT-1 ■3 · ■4 · SOC-ADDICT-2) — 맨 위 지구본, 아래 대륙별 나라 목록.
+ * 자료 = 나라별 자료 파일(addict_store_export_v1 · 파일 운반 · 나눠 실은 머리 파일만 읽는다). 없으면 「자료 준비 중」.
+ * 연구 카드 수는 두 상태 모두 이 사이트의 연구 카드에서 나라 부호로 센 수다.
+ * 나라 목록은 서버가 그린다 — 지구본이 뜨기 전에도, 못 떠도 보이고, 키보드(Tab · Enter)로 나라 페이지에 갈 수 있다.
  * 빌드 때 정적(API 0).
  */
 
@@ -29,20 +29,7 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
   const tt = await getTranslations('addictionType');
   const fmt = (n: number) => n.toLocaleString(locale);
 
-  const index = loadStoreIndex();
-  const cards = loadStatoryExport();
-  const model = countriesModel(index, cards?.data.cards ?? null, locale);
-  const fieldN = (n: number) => t('fieldN', { n });
-  const layerN = (n: number) => t('layerN', { n });
-  const { datasets, koreanOnly } = globeDatasets(model, index, locale, {
-    cardsGroup: t('cardsGroup'),
-    cardsUnit: t('cardsUnit'),
-    cardsNote: index ? t('cardsNoteStore') : t('cardsNote'),
-    typeLabel: (type) => tt(type),
-    latestNote: (layer) => t('latestNote', { layer }),
-    fieldN,
-    layerN,
-  });
+  const { model, datasets, koreanOnly, labels, linkable, dots, fieldN } = await globeModel(locale);
   const groups = byContinent(model.rows);
 
   return (
@@ -71,23 +58,15 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
         <p className={styles.hint}>{t('globeHint')}</p>
         <CountriesGlobe
           locale={locale}
-          shapesUrl="/globe/ne110m-countries.json"
+          shapesUrl={GLOBE_SHAPES_URL}
+          pointsUrl={GLOBE_POINTS_URL}
           datasets={datasets}
-          linkable={model.rows.map((r) => r.iso3)}
-          labels={{
-            aria: t('globeAria'),
-            noData: t('noData'),
-            field: t('globeField'),
-            indicator: t('globeIndicator'),
-            none: t('globeNone'),
-            loading: t('globeLoading'),
-            failed: t('globeFailed'),
-            valuesFailed: t('valuesFailed'),
-          }}
+          linkable={linkable}
+          labels={labels}
         />
         {koreanOnly > 0 && <p className={styles.hint}>{t('koreanOnlyIndicators', { n: fmt(koreanOnly) })}</p>}
         <p className={styles.source}>
-          {t('shapeSource')}{' '}
+          {t('shapeSource', { n: fmt(dots) })}{' '}
           <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">
             naturalearthdata.com ↗
           </a>

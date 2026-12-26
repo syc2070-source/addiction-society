@@ -31,6 +31,8 @@ export default async function SiteHeader() {
             <Link href="/sources">{t('sources')}</Link>
             <Link href="/calendar">{t('calendar')}</Link>
             <Link href="/indicators">{t('indicators')}</Link>
+            {/* SOC-ADDICT-2 ■3: 나라별 자료(지구본 · 나라 목록) */}
+            <Link href="/countries">{t('countries')}</Link>
             <Link href="/timeline">{t('timeline')}</Link>
           </span>
           <span className="nav-group">

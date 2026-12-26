@@ -495,3 +495,96 @@
   gap: 8px;
   margin-top: var(--space-4);
 }
+
+/* ── 맨 위 · 세계 지구본 (SOC-ADDICT-2 ■3) — 왼쪽 글과 고르는 칸 · 오른쪽 지구본. 좁은 화면은 글 → 지구본 → 고르는 칸 ── */
+
+.worldSection {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.world {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'text globe'
+    'controls globe'
+    'more globe';
+  column-gap: var(--space-5);
+  align-items: start;
+}
+
+.worldText {
+  grid-area: text;
+}
+
+.worldTitle {
+  margin-top: var(--space-1);
+  font-family: var(--font-serif-kr), 'Noto Serif KR', serif;
+  font-size: 2.5rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.worldLine {
+  margin-top: var(--space-2);
+  line-height: var(--lh-body);
+  word-break: keep-all;
+}
+
+.worldLine strong {
+  font-weight: var(--fw-medium);
+}
+
+.worldSource,
+.worldHint {
+  margin-top: var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--blue-muted);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.worldMore {
+  grid-area: more;
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .worldSection {
+    padding-top: var(--space-3);
+  }
+
+  .world {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'text'
+      'globe'
+      'controls'
+      'more';
+    row-gap: var(--space-2);
+  }
+
+  .worldTitle {
+    font-size: 1.625rem;
+  }
+
+  .worldLine {
+    margin-top: var(--space-1);
+    font-size: 0.9375rem;
+  }
+
+  /* 좁은 화면의 첫 화면에는 제목 · 수 한 줄 · 지구본만 — 출처와 쓰는 법은 지구본 아래로 */
+  .worldText .worldSource {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) {
+  .worldMore .worldSource {
+    display: none;
+  }
+}

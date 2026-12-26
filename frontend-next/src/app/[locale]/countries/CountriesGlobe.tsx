@@ -3,13 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import type { GlobeDataset } from '@/lib/countryPages';
-import { createGlobe } from '@/globe/addict-globe.mjs';
 import styles from './countries.module.css';
 
 /**
- * 지구본을 이 사이트에 다는 얇은 껍데기 (SOC-ADDICT-1 ■4).
+ * 지구본을 이 사이트에 다는 얇은 껍데기 (SOC-ADDICT-1 ■4 · SOC-ADDICT-2 ■3 · ■4).
  * 그리는 일은 모두 src/globe/addict-globe.mjs(틀에 기대지 않는 한 파일 · 정본)가 한다 — 여기는 모양 파일 받기 ·
- * 분야와 지표 고르기 · 누른 나라로 가기뿐. 나라 목록은 서버가 이미 그렸으므로 이것이 뜨기 전에도, 못 떠도 보인다.
+ * 분야와 지표 고르기 · 누른 나라로 가기뿐.
+ * 가볍게 뜨기: 지구본 코드는 화면이 뜬 뒤에 불러온다(dynamic import). 뜨기 전에는 같은 크기의 둥근 자리를 잡아
+ * 화면이 밀리지 않는다. 대문(variant home)과 /countries(variant page)가 같이 쓴다.
  */
 
 export interface GlobeLabels {
@@ -18,26 +19,38 @@ export interface GlobeLabels {
   field: string;
   indicator: string;
   none: string;
+  many: string;
+  single: string;
+  partial: string;
+  open: string;
   loading: string;
   failed: string;
   valuesFailed: string;
 }
 
-type Globe = ReturnType<typeof createGlobe>;
+interface Globe {
+  setData(next: unknown): void;
+  destroy(): void;
+}
 
 export default function CountriesGlobe({
   locale,
   shapesUrl,
+  pointsUrl,
   datasets,
   linkable,
   labels,
+  variant = 'page',
 }: {
   locale: string;
   shapesUrl: string;
+  /** 110m 모양에 없는 작은 나라의 점 */
+  pointsUrl: string;
   datasets: GlobeDataset[];
-  /** 나라 쪽이 있는 나라(ISO3) */
+  /** 나라 페이지가 있는 나라(ISO3) */
   linkable: string[];
   labels: GlobeLabels;
+  variant?: 'page' | 'home';
 }) {
   const mount = useRef<HTMLDivElement>(null);
   const globe = useRef<Globe | null>(null);
@@ -52,18 +65,29 @@ export default function CountriesGlobe({
 
   useEffect(() => {
     let live = true;
-    fetch(shapesUrl)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((shapes) => {
+    const json = (url: string) =>
+      fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+    Promise.all([
+      import('@/globe/addict-globe.mjs'),
+      json(shapesUrl),
+      // 점 파일은 못 받아도 지구본은 뜬다(작은 나라만 빠진다)
+      json(pointsUrl).catch(() => ({ points: [] })),
+    ])
+      .then(([mod, shapes, small]) => {
         if (!live || !mount.current) return;
-        globe.current = createGlobe(mount.current, {
+        const hrefFor = (iso3: string) => `${locale === 'ko' ? '' : `/${locale}`}/countries/${iso3}`;
+        globe.current = mod.createGlobe(mount.current, {
           shapes,
+          points: (small as { points?: unknown[] }).points ?? [],
           locale,
+          maxWidth: variant === 'home' ? 440 : 560,
           linkable: (iso3: string) => linkSet.has(iso3),
+          hrefFor,
           onPick: (iso3: string) => router.push(`/countries/${iso3}`),
-          // 모양 출처(Natural Earth) 줄은 서버가 쪽에 그려 둔다(지구본이 못 떠도 보이게) — 범례에는 겹쳐 적지 않는다
-          labels: { aria: labels.aria, noData: labels.noData, source: '' },
-        });
+          // 범위 글(대상)은 한국어다 — 영어 화면에서는 「일부만 잰 값」 알림만 보인다
+          scopeText: (scope: string) => (locale === 'ko' ? scope : ''),
+          labels: { aria: labels.aria, noData: labels.noData, partial: labels.partial, open: labels.open },
+        }) as Globe;
         setState('ready');
       })
       .catch(() => live && setState('failed'));
@@ -74,7 +98,7 @@ export default function CountriesGlobe({
     };
     // 처음 한 번만 짓는다 — 고른 지표는 아래 효과가 넘긴다
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shapesUrl, locale]);
+  }, [shapesUrl, pointsUrl, locale]);
 
   useEffect(() => {
     if (state !== 'ready' || !globe.current) return;
@@ -85,7 +109,7 @@ export default function CountriesGlobe({
     }
     let live = true;
     const paint = (values: Record<string, unknown>) =>
-      live && globe.current?.setData({ title: `${d.group} · ${d.label}`, unit: d.unit, note: d.note, values });
+      live && globe.current?.setData({ title: d.title, unit: d.unit, valueLabel: d.valueLabel, note: d.note, values });
     if (d.values) {
       paint(d.values);
     } else if (d.url) {
@@ -107,8 +131,17 @@ export default function CountriesGlobe({
     };
   }, [state, key, datasets]);
 
+  const option = (d: GlobeDataset) => (
+    <option key={d.key} value={d.key}>
+      {d.label}
+    </option>
+  );
+  const all = inGroup.filter((d) => d.bucket === 'all');
+  const many = inGroup.filter((d) => d.bucket === 'many');
+  const single = inGroup.filter((d) => d.bucket === 'single');
+
   return (
-    <div className={styles.globe}>
+    <div className={variant === 'home' ? styles.globeHome : styles.globe}>
       {datasets.length > 0 && (
         <div className={styles.globeControls}>
           <label>
@@ -118,6 +151,7 @@ export default function CountriesGlobe({
               value={group}
               onChange={(e) => {
                 setGroup(e.target.value);
+                // 분야를 고르면 먼저 그 분야의 자료가 있는 나라 모두를 칠한다(그 분야의 첫 벌)
                 setKey(datasets.find((d) => d.group === e.target.value)?.key ?? '');
               }}
             >
@@ -131,20 +165,23 @@ export default function CountriesGlobe({
           <label>
             <span>{labels.indicator}</span>
             <select className="filter-select" value={key} onChange={(e) => setKey(e.target.value)}>
+              {all.map(option)}
+              {many.length > 0 && <optgroup label={labels.many}>{many.map(option)}</optgroup>}
+              {single.length > 0 && <optgroup label={labels.single}>{single.map(option)}</optgroup>}
               <option value="">{labels.none}</option>
-              {inGroup.map((d) => (
-                <option key={d.key} value={d.key}>
-                  {d.label}
-                </option>
-              ))}
             </select>
           </label>
         </div>
       )}
-      <div ref={mount} className={styles.globeMount} />
-      {state === 'loading' && <p className="status-note">{labels.loading}</p>}
-      {state === 'failed' && <p className="status-note">{labels.failed}</p>}
-      {valuesFailed && <p className="status-note">{labels.valuesFailed}</p>}
+      <div className={styles.globeStage}>
+        {state !== 'ready' && (
+          <div className={styles.globePlaceholder} data-variant={variant} role="status">
+            <span>{state === 'failed' ? labels.failed : labels.loading}</span>
+          </div>
+        )}
+        <div ref={mount} className={styles.globeMount} data-ready={state === 'ready'} />
+        {valuesFailed && <p className="status-note">{labels.valuesFailed}</p>}
+      </div>
     </div>
   );
 }

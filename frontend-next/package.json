@@ -7,11 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/todayNumber.test.mts src/lib/seriesBreaks.test.mts src/lib/recentRun.test.mts src/lib/enLabels.test.mts src/lib/enText.test.mts src/lib/enHangulGate.test.mts src/lib/homeV2.test.mts src/lib/homeV3.test.mts src/lib/homeV4.test.mts src/lib/evidencePages.test.mts src/lib/policyThemes.test.mts src/lib/policyMap.test.mts src/lib/countries.test.mts",
+    "test": "node --test src/lib/todayNumber.test.mts src/lib/seriesBreaks.test.mts src/lib/recentRun.test.mts src/lib/enLabels.test.mts src/lib/enText.test.mts src/lib/enHangulGate.test.mts src/lib/homeV2.test.mts src/lib/homeV3.test.mts src/lib/homeV4.test.mts src/lib/evidencePages.test.mts src/lib/policyThemes.test.mts src/lib/policyMap.test.mts src/lib/countries.test.mts src/lib/plainWords.test.mts",
     "test:en": "node --test --test-name-pattern=built src/lib/enHangulGate.test.mts"
   },
   "dependencies": {
-    "next": "16.4.2",
+    "next": "16.5.3",
     "next-intl": "^4.13.2",
     "react": "19.2.4",
     "react-dom": "19.2.4"

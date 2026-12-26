@@ -214,7 +214,7 @@ export const SOURCES = {
   // ── ① 얼마나 — 국가 조사 · 백서 ──
   kostatSdg2026: {
     org: { ko: '국가통계 연구기관(옛 통계청 통계개발원) · 질병관리청 국민건강영양조사 인용', en: 'National statistics research institute (formerly Statistics Korea SRI) · citing KDCA KNHANES' },
-    title: { ko: '한국의 SDG 이행보고서 2026, 36쪽(PDF 38쪽)', en: 'Korea SDG Progress Report 2026, p.36 (PDF p.38)' },
+    title: { ko: '한국의 SDG 이행보고서 2026, 36페이지(PDF 38페이지)', en: 'Korea SDG Progress Report 2026, p.36 (PDF p.38)' },
     date: '2026.3',
     url: 'https://www.index.go.kr/upload/files/SDGsInfoRoom/SDGS/202603/20260330120330214.pdf',
   },
@@ -232,7 +232,7 @@ export const SOURCES = {
   },
   msit20260326: {
     org: { ko: '과학기술정보통신부(KDI 경제정보센터 게시)', en: 'Ministry of Science and ICT (posted by KDI EIEC)' },
-    title: { ko: '2025년 스마트폰 과의존 실태조사 결과 보도자료, 4쪽', en: '2025 Smartphone Overdependence Survey press release, p.4' },
+    title: { ko: '2025년 스마트폰 과의존 실태조사 결과 보도자료, 4페이지', en: '2025 Smartphone Overdependence Survey press release, p.4' },
     date: '2026.3.26',
     url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=278528',
   },
@@ -889,7 +889,7 @@ export const LOCAL: LocalItem[] = [
     label: { ko: '대전의 센터', en: 'Centers in Daejeon' },
     value: { ko: '5곳 — 대덕구 · 동구 · 서구 · 유성구 · 중구', en: '5 — Daedeok-gu, Dong-gu, Seo-gu, Yuseong-gu, Jung-gu' },
     note: {
-      ko: '같은 쪽 위의 지역별 요약에는 「대전(4)」로 적혀 있다',
+      ko: '같은 페이지 위의 지역별 요약에는 「대전(4)」로 적혀 있다',
       en: 'The regional summary at the top of the same page says "Daejeon (4)"',
     },
     src: ['mohwCenters'],
@@ -904,6 +904,6 @@ export const LOCAL: LocalItem[] = [
 // ─────────────────────────────── 참고(강연 · 틀로만) ───────────────────────────────
 
 export const REFERENCE: L10n = {
-  ko: '참고: 이 쪽은 무엇을 어떤 차례로 볼지의 틀을 김영호(을지대학교), 「변화하는 중독문제와 지역 중독정책의 방향」, 2026년 중독예방의 날 기념 정책토론회 「대전의 중독관리, 기반을 전략으로」 기조강연(2026)에서 빌렸다. 수치와 문장은 강연 자료가 아니라 각 칸의 원자료에서 확인해 새로 썼다.',
+  ko: '참고: 이 페이지는 무엇을 어떤 차례로 볼지의 틀을 김영호(을지대학교), 「변화하는 중독문제와 지역 중독정책의 방향」, 2026년 중독예방의 날 기념 정책토론회 「대전의 중독관리, 기반을 전략으로」 기조강연(2026)에서 빌렸다. 수치와 문장은 강연 자료가 아니라 각 칸의 원자료에서 확인해 새로 썼다.',
   en: 'Reference: the order of this page follows the outline of a keynote by Kim Young-ho (Eulji University), "Changing addiction problems and the direction of local addiction policy", at the 2026 Addiction Prevention Day policy forum in Daejeon (2026). Figures and text were checked against the primary sources cited in each section, not taken from the talk.',
 };

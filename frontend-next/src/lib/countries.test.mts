@@ -26,6 +26,7 @@ import {
   loadStoreCountry,
   loadStoreIndex,
   parseStore,
+  partialScope,
   splitStore,
   storeCardCounts,
   valueText,
@@ -35,6 +36,7 @@ import {
   byContinent,
   countriesModel,
   countryNameOf,
+  fieldCoverage,
   globeDatasets,
   labelText,
   unitText,
@@ -44,6 +46,7 @@ import {
   makeScale,
   pickCountry,
   pointInRings,
+  pressAction,
   project,
   rampColor,
   readValue,
@@ -313,20 +316,43 @@ test('country list: store mode from the index; preparing mode from card country 
     cardsNote: 'note',
     typeLabel: (t: string) => (locale === 'ko' ? `유형 ${t}` : t),
     latestNote: (layer: string) => layer,
+    allLabel: (n: number) => `all [${n}]`,
+    allTitle: (field: string) => `${field} all`,
+    allUnit: 'n',
+    allValue: '{v} n',
+    cardsValue: '{v} c',
+    allNote: 'note',
+    manyLabel: (name: string, n: number) => `${name} [${n}]`,
+    singleLabel: (name: string, country: string) => `${name} <${country}>`,
     fieldN: (n: number) => `Field ${n}`,
     layerN: (n: number) => `Layer ${n}`,
   });
   for (const locale of ['ko', 'en']) {
-    const m = countriesModel(index, null, locale);
+    // 연구 카드 수는 자료 파일의 card_counts(3 + 2)가 아니라 이 사이트의 카드에서 센 수(KR 알코올 한 장)
+    const siteCards = parseExport({
+      version: 'evidence_export_v1',
+      exported_at: '2026-12-26',
+      cards: [rawCard('s1', 2020, { country: 'KR', type: '알코올' })],
+    })!.data.cards;
+    const m = countriesModel(index, siteCards, locale);
     assert.equal(m.mode, 'store');
     assert.equal(m.rows.length, 2);
     const kor = m.rows.find((r) => r.iso3 === 'KOR');
     assert.deepEqual(kor?.fields[0], { code: '알코올', withValue: 3, total: 4 });
-    assert.equal(kor?.cardsTotal, 5);
+    assert.equal(kor?.cardsTotal, 1);
+    assert.deepEqual(kor?.cards, { alcohol: 1 });
     assert.deepEqual(byContinent(m.rows).map((g) => g.continent), ['AS', 'NA']);
     const g = globeDatasets(m, index, locale, text(locale));
-    // 수 값이 있는 지표만 · en 은 영어 이름이 있는 것만
-    assert.deepEqual(g.datasets.filter((d) => d.url).map((d) => d.label), [locale === 'ko' ? '지표 alc_a' : 'Indicator A']);
+    // 분야의 첫 벌 = 자료가 있는 나라 모두(값 = 값이 있는 지표 수) — 분야를 고르면 이것부터 칠한다
+    assert.deepEqual(
+      g.datasets.filter((d) => d.bucket === 'all').map((d) => [d.key, d.label, d.values]),
+      [['f0', 'all [2]', { KOR: 3, USA: 1 }]],
+    );
+    assert.equal(g.datasets[0].bucket, 'all');
+    // 수 값이 있는 지표만 · en 은 영어 이름이 있는 것만 · 이름 옆에 나라 수
+    assert.deepEqual(g.datasets.filter((d) => d.url).map((d) => [d.label, d.bucket]), [
+      [locale === 'ko' ? '지표 alc_a [2]' : 'Indicator A [2]', 'many'],
+    ]);
     assert.equal(g.koreanOnly, 0);
     if (locale === 'en') {
       for (const r of m.rows) assert.doesNotMatch(r.name, HANGUL);
@@ -355,6 +381,10 @@ test('country list: store mode from the index; preparing mode from card country 
   assert.deepEqual(g.datasets.map((d) => [d.key, d.values]), [
     ['c-alcohol', { KOR: 1, USA: 1 }],
     ['c-gambling', { KOR: 1 }],
+  ]);
+  assert.deepEqual(g.datasets.map((d) => [d.bucket, d.label]), [
+    ['many', 'alcohol [2]'],
+    ['single', 'gambling <South Korea>'],
   ]);
   assert.equal(countryNameOf({ iso3: 'KOR', name_ko: '대한민국', name_en: '대한민국' }, 'en'), 'South Korea');
   assert.equal(countryNameOf({ iso3: 'QQQ' }, 'en'), 'QQQ');
@@ -475,8 +505,8 @@ test('globe math: orthographic projection round trip, back side, point in rings,
   assert.equal(many.classOf(10), 4);
   assert.equal(many.classOf(999), 4);
   assert.notEqual(rampColor(0, 5), rampColor(4, 5));
-  assert.deepEqual(readValue([8.1, 2022]), { value: 8.1, year: 2022 });
-  assert.deepEqual(readValue(3), { value: 3, year: null });
+  assert.deepEqual(readValue([8.1, 2022]), { value: 8.1, year: 2022, scope: null });
+  assert.deepEqual(readValue(3), { value: 3, year: null, scope: null });
   assert.equal(readValue(null), null);
 });
 
@@ -506,4 +536,190 @@ test('globe file: framework-free single file that says it is the canonical copy'
   assert.ok(!/\brequire\(/.test(src));
   assert.ok(!/from ['"](react|next)/.test(src));
   assert.ok(src.includes('Natural Earth'));
+});
+
+// ── SOC-ADDICT-2 ─────────────────────────────────────────────
+
+test('globe list: per field — all countries first, then indicators by country count, one-country indicators last', () => {
+  const raw = (iso3: string, cells: unknown[]) => ({ iso3, cells, policy_summary: [], card_counts: {}, news_counts: {} });
+  const cell = (field: string, indicators: unknown[]) => ({ field, layer: 'use', indicators });
+  const parsed = parseStore({
+    version: 1,
+    contract: 'addict_store_export_v1',
+    exported_at: '2026-12-26T00:00:00Z',
+    fields: ['alcohol', 'gambling'],
+    layers: ['use'],
+    countries: [
+      raw('KOR', [
+        cell('alcohol', [ind('rare', { name_en: 'Rare', value: 1 }), ind('wide', { name_en: 'Wide', value: 2 })]),
+        cell('gambling', [ind('g_kor', { name_en: 'G Korea', value: 5, population: 'Nevada 주만(미국 전국이 아님)' })]),
+      ]),
+      raw('USA', [cell('alcohol', [ind('wide', { name_en: 'Wide', value: 3 })]), cell('gambling', [ind('g_usa', { name_en: 'G USA', value: 7 })])]),
+      raw('JPN', [cell('alcohol', [ind('wide', { name_en: 'Wide', value: 4 }), ind('mid', { name_en: 'Mid', value: 4 })])]),
+      raw('FRA', [cell('alcohol', [ind('mid', { name_en: 'Mid', value: 6 })])]),
+    ],
+  });
+  assert.ok(parsed);
+  const { index, values } = splitStore(parsed);
+  // 한 나라만 가진 지표는 그 나라를 적는다 · 좁은 범위가 적힌 값은 셋째 칸에 그 글
+  assert.equal(index.indicators.find((i) => i.code === 'g_kor')?.only, 'KOR');
+  assert.equal(index.indicators.find((i) => i.code === 'wide')?.only, null);
+  assert.deepEqual(values.find((v) => v.body.code === 'g_kor')?.body.values, { KOR: [5, 2022, 'Nevada 주만(미국 전국이 아님)'] });
+  assert.deepEqual(values.find((v) => v.body.code === 'g_usa')?.body.values, { USA: [7, 2022] });
+  const text = {
+    cardsGroup: 'Cards',
+    cardsUnit: 'cards',
+    cardsNote: 'note',
+    typeLabel: (t: string) => t,
+    latestNote: (layer: string) => layer,
+    allLabel: (n: number) => `all [${n}]`,
+    allTitle: (field: string) => `${field} all`,
+    allUnit: 'n',
+    allValue: '{v} n',
+    cardsValue: '{v} c',
+    allNote: 'note',
+    manyLabel: (name: string, n: number) => `${name} [${n}]`,
+    singleLabel: (name: string, country: string) => `${name} <${country}>`,
+    fieldN: (n: number) => `Field ${n}`,
+    layerN: (n: number) => `Area ${n}`,
+  };
+  const m = countriesModel(index, null, 'en');
+  const g = globeDatasets(m, index, 'en', text);
+  assert.deepEqual(g.datasets.map((d) => [d.group, d.bucket, d.label]), [
+    ['Alcohol', 'all', 'all [4]'],
+    ['Alcohol', 'many', 'Wide [3]'],
+    ['Alcohol', 'many', 'Mid [2]'],
+    ['Alcohol', 'single', 'Rare <South Korea>'],
+    ['Gambling', 'all', 'all [2]'],
+    ['Gambling', 'single', 'G Korea <South Korea>'],
+    ['Gambling', 'single', 'G USA <United States>'],
+  ]);
+  // 도박처럼 지표가 모두 「한 나라만」이어도 분야를 고르면 자료가 있는 나라가 모두 칠해진다
+  assert.deepEqual(g.datasets.find((d) => d.key === 'f1')?.values, { KOR: 1, USA: 1 });
+  // 대문 한 줄 — 파일에서 센 나라 수 · 전체의 4분의 1 보다 적으면 「채워 가는 중」
+  const cov = fieldCoverage(index, 'en', text.fieldN);
+  assert.equal(cov.total, 4);
+  assert.deepEqual(cov.fields.map((f) => [f.label, f.countries, f.filling]), [['Alcohol', 4, false], ['Gambling', 2, false]]);
+});
+
+test('partial scope: one state, one licensed group, one body, part of a year, one branch — and nothing else', () => {
+  for (const s of [
+    'Nevada 주만(미국 전국이 아님) · 회계연도 2026',
+    '브라질 · 고정 배당 베팅의 허가 업체만 · 2025년 한 해',
+    '필리핀 · PAGCOR 한 기관 · 2025년',
+    '마카오 · 2026년 1~3분기 누계(한 해 전체가 아님)',
+    'Great Britain(북아일랜드는 이 기관의 범위가 아니다)',
+    'Great Britain · 기준일 원문 31/03/2026p',
+    '남아프리카공화국 · 회계연도 FY2025/26 · 갈래: Casinos',
+    '中央競馬(JRA · 전국 10개 경마장)',
+    'Country: X | Sex: Total | Coverage: Sub-national coverage. Data relates to',
+  ]) {
+    assert.equal(partialScope(s), s, s);
+  }
+  for (const s of [
+    null,
+    '',
+    '15세 이상 · 남녀 합(SEX_BTSX)',
+    '호주 전체(AUSTRALIA 칸 · 주와 준주의 합) · 회계연도 2024–25',
+    '계(일곱 업종 합)',
+    '남아프리카공화국 · 회계연도 FY2025/26 · 갈래: Total(네 갈래 합)',
+    'Country: Libya | Sex: Total | Reference year(원문): 2021',
+  ]) {
+    assert.equal(partialScope(s), null, String(s));
+  }
+});
+
+test('globe press: mouse goes straight to the page unless the value is partial; touch shows the note first', () => {
+  assert.equal(pressAction({ touch: false, partial: false, sameAsSelected: false }), 'go');
+  assert.equal(pressAction({ touch: false, partial: true, sameAsSelected: false }), 'show');
+  assert.equal(pressAction({ touch: true, partial: false, sameAsSelected: false }), 'show');
+  assert.equal(pressAction({ touch: true, partial: true, sameAsSelected: true }), 'go');
+  assert.equal(pressAction({ touch: false, partial: true, sameAsSelected: true }), 'go');
+  assert.deepEqual(readValue([3, 2025, '범위']), { value: 3, year: 2025, scope: '범위' });
+  assert.deepEqual(readValue([3, null]), { value: 3, year: null, scope: null });
+});
+
+test('shipped globe (if present): every country page can be reached on the globe; gambling shades more than one country; home counts come from the file', (t) => {
+  const index = loadStoreIndex({ dir: join(root, 'data', 'statory', 'addict_store') });
+  if (!index) return t.skip('no store file shipped');
+  const shapes = JSON.parse(readFileSync(join(root, 'public', 'globe', 'ne110m-countries.json'), 'utf8'));
+  const small = JSON.parse(readFileSync(join(root, 'public', 'globe', 'small-countries.json'), 'utf8'));
+  const drawn = new Set<string>(shapes.countries.map((c: { iso3: string }) => c.iso3));
+  const dots = new Set<string>();
+  for (const p of small.points) {
+    assert.match(p.iso3, /^[A-Z]{3}$/);
+    assert.ok(!drawn.has(p.iso3), `${p.iso3} already has a shape`);
+    assert.ok(Math.abs(p.lon) <= 180 && Math.abs(p.lat) <= 90, p.iso3);
+    assert.ok(p.name_en && !HANGUL.test(p.name_en), p.iso3);
+    dots.add(p.iso3);
+  }
+  assert.equal(dots.size, small.points.length);
+  // 나라 페이지가 있는 나라는 모두 모양이나 점으로 지구본에 있다
+  for (const c of index.countries) assert.ok(drawn.has(c.iso3) || dots.has(c.iso3), `not on the globe: ${c.iso3}`);
+  // 홍콩 · 싱가포르 · 마카오는 점
+  for (const c of ['HKG', 'SGP', 'MAC']) assert.ok(dots.has(c), c);
+
+  const text = {
+    cardsGroup: 'Cards',
+    cardsUnit: 'cards',
+    cardsNote: 'note',
+    typeLabel: (x: string) => x,
+    latestNote: (layer: string) => layer,
+    allLabel: (n: number) => `all [${n}]`,
+    allTitle: (field: string) => `${field} all`,
+    allUnit: 'n',
+    allValue: '{v} n',
+    cardsValue: '{v} c',
+    allNote: 'note',
+    manyLabel: (name: string, n: number) => `${name} [${n}]`,
+    singleLabel: (name: string, country: string) => `${name} <${country}>`,
+    fieldN: (n: number) => `Field ${n}`,
+    layerN: (n: number) => `Area ${n}`,
+  };
+  for (const locale of ['ko', 'en']) {
+    const m = countriesModel(index, null, locale);
+    const g = globeDatasets(m, index, locale, text);
+    const cov = fieldCoverage(index, locale, text.fieldN);
+    assert.equal(cov.total, index.countries.length);
+    for (const f of cov.fields) {
+      const expected = index.countries.filter((c) => (c.fields[f.code]?.[0] ?? 0) > 0).map((c) => c.iso3).sort();
+      assert.equal(f.countries, expected.length, f.code);
+      if (expected.length === 0) continue;
+      // 분야를 고르면 먼저 칠해지는 벌 = 그 분야에 자료가 있는 나라 모두
+      const first = g.datasets.find((d) => d.group === f.label);
+      assert.equal(first?.bucket, 'all', f.code);
+      assert.deepEqual(Object.keys(first?.values ?? {}).sort(), expected, f.code);
+      // 그 뒤는 나라가 많은 지표부터 · 「한 나라만」은 맨 아래
+      const rest = g.datasets.filter((d) => d.group === f.label && d.bucket !== 'all').map((d) => d.bucket);
+      assert.deepEqual(rest, [...rest].sort(), f.code); // 'many' < 'single'
+    }
+    const gambling = cov.fields.find((f) => f.code === 'gambling');
+    if (gambling) {
+      assert.ok(gambling.countries > 1, 'gambling shades more than one country');
+      if (locale === 'en') assert.doesNotMatch(JSON.stringify(g.datasets), HANGUL);
+    }
+  }
+  // 값 파일의 셋째 칸(좁은 범위 글)은 글일 때만 있다
+  for (const ind of index.indicators.filter((i) => i.field === 'gambling')) {
+    const body = JSON.parse(readFileSync(join(root, 'public', 'addict-store', 'values', `${ind.id}.json`), 'utf8'));
+    for (const v of Object.values(body.values) as unknown[][]) assert.ok(v.length === 2 || typeof v[2] === 'string');
+    if (ind.only) assert.deepEqual(Object.keys(body.values), [ind.only]);
+  }
+});
+
+test('home: the globe section comes first, loads its code late, and the header has Countries', () => {
+  const home = readFileSync(join(root, 'src/app/[locale]/preview/home/HomeV4.tsx'), 'utf8');
+  assert.ok(home.indexOf('id="world-title"') > 0);
+  assert.ok(home.indexOf('id="world-title"') < home.indexOf('id="v3-title"'), 'globe before the Korea section');
+  assert.ok(home.includes("t3('title')"), 'the Korea section stays');
+  const globe = readFileSync(join(root, 'src/app/[locale]/countries/CountriesGlobe.tsx'), 'utf8');
+  assert.match(globe, /import\('@\/globe\/addict-globe\.mjs'\)/);
+  assert.doesNotMatch(globe, /from '@\/globe\/addict-globe\.mjs'/);
+  assert.match(readFileSync(join(root, 'src/components/SiteHeader.tsx'), 'utf8'), /href="\/countries"/);
+  for (const f of ['ko', 'en']) {
+    const m = JSON.parse(readFileSync(join(root, 'messages', `${f}.json`), 'utf8'));
+    assert.ok(m.nav.countries);
+    // 수는 글에 박지 않는다 — 대문 한 줄의 글에는 숫자가 없다
+    for (const k of ['homeTitle', 'homeTotal', 'homeField', 'homeFieldFilling']) assert.doesNotMatch(m.countries[k], /\d/, k);
+  }
 });

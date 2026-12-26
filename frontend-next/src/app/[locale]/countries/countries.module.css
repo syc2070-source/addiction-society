@@ -63,9 +63,13 @@
   text-decoration: underline;
 }
 
-/* 지구본 */
+/* 지구본 — /countries(.globe)와 대문(.globeHome · 대문의 격자에 바로 끼도록 상자를 없앤다) */
 .globe {
   margin: var(--space-2) 0;
+}
+
+.globeHome {
+  display: contents;
 }
 
 .globeControls {
@@ -76,24 +80,75 @@
   font-size: var(--fs-sm);
 }
 
+.globeHome .globeControls {
+  grid-area: controls;
+  margin: var(--space-2) 0 0;
+}
+
 .globeControls label {
   display: flex;
   align-items: center;
   gap: var(--space-1);
   min-width: 0;
+  max-width: 100%;
 }
 
 .globeControls select {
+  min-width: 0;
   max-width: min(70vw, 420px);
 }
 
-.globeMount {
-  min-height: 0;
+.globeStage {
+  min-width: 0;
+}
+
+.globeHome .globeStage {
+  grid-area: globe;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* 지구본이 뜨기 전의 자리 — 지구본과 같은 크기의 둥근 판(뜬 뒤에 화면이 밀리지 않게) */
+.globePlaceholder {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #eef2f4;
+  border: 1px solid #b9b2a1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 15%;
+  font-size: var(--fs-caption);
+  color: #55606a;
+}
+
+.globePlaceholder[data-variant='home'] {
+  max-width: 440px;
+}
+
+/* 범례 자리(이름 한 줄 + 단 한두 줄 + 풀이)를 미리 잡는다 */
+.globeMount[data-ready='false'] {
+  min-height: calc(6.5em + 16px);
+}
+
+.globeMount :global(.addict-globe-legend) {
+  min-height: 6.5em;
 }
 
 .globeMount canvas:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .globeHome .globeStage,
+  .globeHome .globePlaceholder {
+    max-width: 300px;
+  }
 }
 
 /* 나라 목록 */
