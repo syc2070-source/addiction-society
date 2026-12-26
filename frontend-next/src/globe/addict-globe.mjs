@@ -368,11 +368,15 @@ export function createGlobe(container, options) {
     if (!frame) frame = requestAnimationFrame(draw);
   };
 
-  /** 화면 점(canvas 안 css px)의 나라 — 점(작은 나라)이 먼저, 그다음 모양 */
+  /**
+   * 화면 점(canvas 안 css px)의 나라.
+   * ① 점(작은 나라) 바로 위(점 둘레 3px 안)면 그 점 ② 나라 모양 안이면 그 나라 ③ 바다면 reach px 안의 가장 가까운 점
+   * ④ 그래도 없으면 reach px 안의 가장 가까운 모양 꼭짓점. — 점이 이웃 나라의 누르기를 가로채지 않게 ②가 ③보다 먼저다.
+   */
   function countryAt(px, py, reach = 8) {
     const R = size / 2 - 2;
     let best = null;
-    let bestD = (reach + dotR()) ** 2;
+    let bestD = Infinity;
     for (const p of points) {
       const [vx, vy, vz] = project(p.lon, p.lat, lon0, lat0);
       if (vz <= 0.02) continue;
@@ -384,13 +388,15 @@ export function createGlobe(container, options) {
         best = p;
       }
     }
-    if (best) return best;
+    if (best && bestD <= (dotR() + 3) ** 2) return best;
     const x = (px - size / 2) / R;
     const y = -(py - size / 2) / R;
     const ll = unproject(x, y, lon0, lat0);
     if (!ll) return null;
     const hit = pickCountry(indexed, ll[0], ll[1]);
     if (hit) return hit;
+    if (best && bestD <= (dotR() + reach) ** 2) return best;
+    best = null;
     // 모양이 있는 작은 나라 — reach px 안의 가장 가까운 꼭짓점
     bestD = reach * reach;
     for (const { country } of indexed) {
