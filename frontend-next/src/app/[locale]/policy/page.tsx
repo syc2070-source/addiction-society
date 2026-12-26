@@ -7,6 +7,7 @@ import {
   documentTitleLabel,
   englishOrEmpty,
 } from '@/lib/enLabels';
+import { withoutFieldCodes } from '@/lib/policyText';
 import { selfAlternates } from '@/lib/pageMeta';
 import PageKicker from '@/components/PageKicker';
 
@@ -39,7 +40,7 @@ export default async function PolicyPage({
   const docDesc = (d: { summary?: string | null; description?: string | null }) =>
     locale === 'en'
       ? englishOrEmpty(d.description, locale)
-      : d.summary || d.description || '';
+      : withoutFieldCodes(d.summary || d.description || '');
 
   return (
     <main className="page-container page-boxes">
@@ -86,7 +87,7 @@ export default async function PolicyPage({
                 </h3>
                 {/* SOC-R9: en 제목이 summary(출처 영어 제목)라 en 은 설명만 — 한국어뿐이면 숨김 */}
                 {docDesc(d) && (
-                  <p className="list-item-desc">{docDesc(d).slice(0, 140)}…</p>
+                  <p className="list-item-desc">{docDesc(d).slice(0, 140)}{docDesc(d).length > 140 ? '…' : ''}</p>
                 )}
                 {d.sourceUrl && (
                   <a

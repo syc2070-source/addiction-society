@@ -9,6 +9,7 @@ import vm from 'node:vm';
 import { PARTIAL_PREFIX, STATUS_EN, STATUS_VALUES, partialScope, valueText, type StoreIndicator } from './addictStore.ts';
 import { columnAt, gutterAt, wideBands } from './bandCount.ts';
 import { EARLY_STYLE_ID, earlyFieldCss, earlyFieldScript } from './countryFocus.ts';
+import { withoutFieldCodes } from './policyText.ts';
 import { LEGAL_NOTE_EN, legalStatusNote } from './legalStatusNote.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -138,4 +139,11 @@ test('legal status: the circumstances written in the data file travel with the v
   assert.match(legalStatusNote(row, 'en') ?? '', /provisional measure/);
   for (const en of Object.values(LEGAL_NOTE_EN)) assert.ok(!/[가-힣]/.test(en));
   assert.equal(legalStatusNote({ value_text: '있음', population: 'x' }, 'en'), null);
+});
+
+test('policy list: the field codes used inside are not shown; the words beside them stay', () => {
+  assert.equal(withoutFieldCodes('소관 여성가족부 · D1/D2 (청소년 도박·게임·디지털)'), '소관 여성가족부 · 청소년 도박·게임·디지털');
+  assert.equal(withoutFieldCodes('소관 보건복지부 · D0/D1/D2 (중독 포함 정신건강 일반)'), '소관 보건복지부 · 중독 포함 정신건강 일반');
+  assert.equal(withoutFieldCodes('소관 식품의약품안전처 · D0'), '소관 식품의약품안전처');
+  assert.equal(withoutFieldCodes('비타민 D3000 이야기'), '비타민 D3000 이야기');
 });
