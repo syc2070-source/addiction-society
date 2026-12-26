@@ -19,6 +19,8 @@ import { join } from 'node:path';
 import { continentOf, type ContinentCode } from './countryCodes.ts';
 import { CARD_TYPES, TILE_TYPES, type EvidenceCard, type TileType } from './statoryEvidence.ts';
 import { toIso3 } from './countryCodes.ts';
+import { isStatusGap } from './legalStatusNote.ts';
+import { middleDots } from './storeText.ts';
 
 export const STORE_CONTRACT = 'addict_store_export_v1';
 export const STORE_DIR = 'addict_store';
@@ -282,6 +284,8 @@ export interface IndexCountry {
   continent: ContinentCode;
   /** 분야 code → [값 있는 지표 줄 수, 지표 줄 수] */
   fields: Record<string, [number, number]>;
+  /** 분야 code → 값이 있는 줄의 기준 해 [가장 이른 해, 가장 늦은 해] · 해가 적힌 줄이 없으면 빠진다 */
+  years?: Record<string, [number, number]>;
   not_carried_indicators: number;
   card_counts: Record<string, number>;
   news_counts: Record<string, number>;
@@ -302,6 +306,8 @@ export interface IndexIndicator {
   only: string | null;
   /** 참 = 값이 수가 아니라 갈래 글(STATUS_VALUES)인 지표 */
   category?: true;
+  /** 갈래 지표에서 값을 비우고 까닭만 적은 나라(ISO3 → 해 · 「대상」 글) — 지구본이 「값 없음」 무늬에 까닭을 붙인다 */
+  gaps?: Record<string, { year: number | null; population: string }>;
 }
 
 export interface StoreIndex {
@@ -336,19 +342,27 @@ export function splitStore(
   sourceFile: { bytes: number; sha256: string } | null = null,
 ): SplitStore {
   const order = new Map<string, number>();
-  const metaOf = new Map<string, Omit<IndexIndicator, 'id' | 'countries' | 'only' | 'category'>>();
+  const metaOf = new Map<string, Omit<IndexIndicator, 'id' | 'countries' | 'only' | 'category' | 'gaps'>>();
   const valuesOf = new Map<string, Record<string, IndicatorValue>>();
   // 수가 없는 줄의 값 글 — 지표의 모든 값 글이 STATUS_VALUES 안이면 갈래 지표로 싣는다
   const textsOf = new Map<string, Record<string, IndicatorValue>>();
   const offList = new Set<string>();
+  const gapsOf = new Map<string, NonNullable<IndexIndicator['gaps']>>();
   const index: IndexCountry[] = [];
   for (const c of parsed.countries) {
     const fields: Record<string, [number, number]> = {};
+    const years: Record<string, [number, number]> = {};
     for (const cell of c.cells) {
       const f = (fields[cell.field] ??= [0, 0]);
       for (const ind of cell.indicators) {
         f[1] += 1;
-        if (hasValue(ind)) f[0] += 1;
+        if (hasValue(ind)) {
+          f[0] += 1;
+          if (ind.year !== null) {
+            const y = years[cell.field];
+            years[cell.field] = y ? [Math.min(y[0], ind.year), Math.max(y[1], ind.year)] : [ind.year, ind.year];
+          }
+        }
         const key = `${cell.field}\u0000${cell.layer}\u0000${ind.code}`;
         if (!order.has(key)) {
           order.set(key, order.size);
@@ -366,7 +380,12 @@ export function splitStore(
         const m = metaOf.get(key)!;
         if (!m.name_en && ind.name_en) m.name_en = ind.name_en;
         if (ind.value === null) {
-          if (ind.value_text === null) continue;
+          if (ind.value_text === null) {
+            if (isStatusGap(ind)) {
+              gapsOf.set(key, { ...gapsOf.get(key), [c.iso3]: { year: ind.year, population: ind.population! } });
+            }
+            continue;
+          }
           if (!(STATUS_VALUES as readonly string[]).includes(ind.value_text)) {
             offList.add(key);
             continue;
@@ -390,6 +409,7 @@ export function splitStore(
       name_en: c.name_en,
       continent: c.continent,
       fields,
+      ...(Object.keys(years).length ? { years } : {}),
       not_carried_indicators: c.not_carried_indicators,
       card_counts: c.card_counts,
       news_counts: c.news_counts,
@@ -410,6 +430,7 @@ export function splitStore(
       countries: withValue.length,
       only: withValue.length === 1 ? withValue[0] : null,
       ...(category ? { category: true as const } : {}),
+      ...(category && gapsOf.has(key) ? { gaps: gapsOf.get(key) } : {}),
     });
     values.push({ id, body: { code: m.code, field: m.field, layer: m.layer, values: vals } });
   }
@@ -529,7 +550,7 @@ export function cellView(cell: StoreCell, locale: string): CellView {
 }
 
 export const indicatorName = (i: { name: string; name_en: string | null }, locale: string) =>
-  locale === 'ko' ? i.name : (i.name_en ?? '');
+  middleDots(locale === 'ko' ? i.name : (i.name_en ?? ''));
 
 /**
  * 값 글 — 파일의 값 글(value_text) → 수. 값이 없으면 null(부른 쪽이 「공식 수 없음」).

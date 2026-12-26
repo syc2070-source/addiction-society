@@ -11,15 +11,17 @@ import {
   indicatorName,
   loadStoreCountry,
   loadStoreIndex,
+  partialScope,
   valueText,
   type CardCounts,
   type StoreIndicator,
 } from '@/lib/addictStore';
 import { fieldToken } from '@/lib/countryFocus';
 import { countriesModel, countryNameOf, labelText, unitText } from '@/lib/countryPages';
-import { legalStatusNote } from '@/lib/legalStatusNote';
+import { isStatusGap, legalStatusNote, statusGap } from '@/lib/legalStatusNote';
 import { selfAlternates } from '@/lib/pageMeta';
 import { TILE_TYPES, loadStatoryExport } from '@/lib/statoryEvidence';
+import { middleDots, scopeFull } from '@/lib/storeText';
 import styles from '../countries.module.css';
 import FieldSections, { type FieldSection } from './FieldSections';
 
@@ -92,7 +94,7 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
 
   const sourceCell = (i: StoreIndicator) => {
     const label = locale === 'ko' ? i.source : enSafe(i.source);
-    const text = label ?? (i.source ? t('koreanTag') : null);
+    const text = (label && middleDots(label)) ?? (i.source ? t('koreanTag') : null);
     if (i.source_url) {
       return (
         <a href={i.source_url} target="_blank" rel="noopener noreferrer">
@@ -111,9 +113,19 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
     });
   const textCell = (s: string | null) => {
     if (!s) return '—';
-    if (locale === 'ko') return s;
-    return enSafe(s) ?? t('koreanTag');
+    if (locale === 'ko') return middleDots(s);
+    const en = enSafe(s);
+    return en ? middleDots(en) : t('koreanTag');
   };
+  // 일부만 잰 값: 자료 글의 앞말 대신 표시 하나 + 무엇만 잰 것인지
+  const populationCell = (s: string | null) =>
+    partialScope(s) ? (
+      <span className={styles.partialText}>
+        <span className={styles.partialMark}>{t('partial')}</span> {locale === 'ko' ? scopeFull(s!) : t('koreanTag')}
+      </span>
+    ) : (
+      textCell(s)
+    );
 
   return (
     <main className="page-container page-boxes">
@@ -157,7 +169,7 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                     const cell = country.cells.find((c) => c.field === field && c.layer === layer);
                     const view = cell ? cellView(cell, locale) : { rows: [], koreanOnly: 0 };
                     // en: 대상 · 「무엇을 잰 수인가」가 그 칸의 모든 줄에서 한국어뿐이면 그 열을 접는다(쪽 끝에 한 줄로 적는다)
-                    const showPopulation = locale === 'ko' || view.rows.some((i) => enSafe(i.population));
+                    const showPopulation = locale === 'ko' || view.rows.some((i) => enSafe(i.population) || partialScope(i.population));
                     const showMeasures = locale === 'ko' || view.rows.some((i) => enSafe(i.measures));
                     return (
                       <div key={layer} className={styles.cell}>
@@ -186,7 +198,8 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                                     {view.rows.map((i, k) => {
                                       const v = valueText(i, locale);
                                       const unit = unitText(i.unit, locale);
-                                      const note = legalStatusNote(i, locale);
+                                      const note = legalStatusNote(iso3, i, locale);
+                                      const gap = isStatusGap(i) ? statusGap(iso3, i.code, i.population!, locale) : null;
                                       return (
                                         <tr key={`${i.code}-${k}`} data-ind={indId.get(`${field}\u0000${layer}\u0000${i.code}`)}>
                                           <th scope="row">
@@ -196,7 +209,7 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                                           </th>
                                           <td className={styles.value} data-label={t('colValue')}>
                                             {v === null ? (
-                                              <span className={styles.none}>{t('noOfficial')}</span>
+                                              <span className={styles.none}>{gap?.label ?? t('noOfficial')}</span>
                                             ) : v === 'korean' ? (
                                               t('koreanTag')
                                             ) : (
@@ -212,7 +225,7 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                                             )}
                                           </td>
                                           <td data-label={t('colYear')}>{i.year ?? t('yearUnknown')}</td>
-                                          {showPopulation && <td data-label={t('colPopulation')}>{textCell(i.population)}</td>}
+                                          {showPopulation && <td data-label={t('colPopulation')}>{populationCell(i.population)}</td>}
                                           <td data-label={t('colSource')}>{sourceCell(i)}</td>
                                           {showMeasures && <td data-label={t('colMeasures')}>{textCell(i.measures)}</td>}
                                         </tr>

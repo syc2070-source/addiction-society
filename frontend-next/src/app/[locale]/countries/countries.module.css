@@ -501,6 +501,23 @@
   white-space: nowrap;
 }
 
+/* 무엇만 잰 것인지(첫 줄)와 나머지를 줄로 나눈다 */
+.partialText {
+  white-space: pre-line;
+}
+
+/* 일부만 잰 값 — 지구본의 점무늬와 같은 바탕 */
+.partialMark {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: radial-gradient(circle, rgba(42, 80, 120, 0.28) 1px, #e3ebf2 1.2px) 0 0 / 5px 5px;
+  color: var(--text-main);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
 .summary {
   font-size: var(--fs-sm);
   color: var(--text-muted);

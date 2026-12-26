@@ -37,6 +37,7 @@ export default async function SiteHeader() {
             <Link href="/countries">{t('countries')}</Link>
             <Link href="/timeline">{t('timeline')}</Link>
           </span>
+          <span className="nav-sep" aria-hidden="true" />
           <span className="nav-group">
             <span className="nav-group-label">{t('groupAnalysis')}</span>
             <Link href="/evidence-map">{t('evidenceMap')}</Link>
@@ -44,15 +45,18 @@ export default async function SiteHeader() {
             {/* SOC-R24 ■4: 정책 쪽 — 칸 넷 이상이 서서 쪽이 열릴 때만(결정 7) */}
             {pageOpens(standingSections()) && <Link href="/policy-map">{t('policyMap')}</Link>}
           </span>
+          <span className="nav-sep" aria-hidden="true" />
           <span className="nav-group">
             <span className="nav-group-label">{t('groupArchive')}</span>
             <Link href="/policy">{t('policy')}</Link>
             <Link href="/research">{t('research')}</Link>
           </span>
+          <span className="nav-sep" aria-hidden="true" />
           <span className="nav-group">
-            <Link href="/recovery">{t('recovery')}</Link>
+            <Link href="/recovery" className="nav-group-label">{t('recovery')}</Link>
           </span>
-          {/* 생태계 외부 링크 — 내부 nav와 시각 구분(↗ + 좌측 구분선) */}
+          <span className="nav-sep" aria-hidden="true" />
+          {/* 생태계 외부 링크 — 내부 nav와 시각 구분(↗ + 앞의 금) */}
           <a
             href="https://addictionnews.net"
             target="_blank"

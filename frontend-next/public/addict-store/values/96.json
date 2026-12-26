@@ -1,1 +1,1 @@
-{"code":"CHN-REG:turnover","field":"gambling","layer":"supply","values":{"CHN":[6279.69,2025]}}
+{"code":"CMP-GAMB:turnover_usd_per_capita","field":"gambling","layer":"supply","values":{"CHN":[62.09,2025,"일부만 잰 값 — 복권 판매액만(복지복권 + 체육복권) · 중국 본토 · 2025년 한 해 · 나눈 인구와 GDP 는 나라 전체의 값"],"JPN":[252.65,2026,"일부만 잰 값 — 경마만(중앙경마 + 지방경마) — 다른 공영 경기 · 복권 · 파친코는 빠진다 · 경마 売得金(마권 매출) — 중앙경마(2025년 한 해) + 경마 売得金(마권 매출) — 지방경마(2025년 4월 ~ 2026년 3월) · 나눈 인구와 GDP 는 나라 전체의 값"]}}

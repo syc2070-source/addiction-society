@@ -395,7 +395,7 @@
     "allUnit": "number of indicators",
     "allValue": "indicators: {v}",
     "cardsValue": "research cards: {v}",
-    "allNote": "Darker shading means more indicators with a value for that country. Pick an indicator to shade by its value.",
+    "allNote": "Darker shading means more indicators with a value for that country. Point at a country to see the number of indicators and the years of their values. Pick an indicator to shade by its value.",
     "manyLabel": "{name} ({n} countries)",
     "singleLabel": "{name} ({country})",
     "partial": "Partial coverage",

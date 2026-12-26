@@ -114,6 +114,7 @@
   /* ── 굵기 2단 ── */
   --fw-normal: 400;
   --fw-medium: 500;
+  --fw-strong: 700; /* 머리 띠의 묶음 이름에만(SOC-ADDICT-5 ■3) */
 
   /* ── 행간 ── */
   --lh-body: 1.7;
@@ -128,7 +129,7 @@
   --space-6: 64px;
 
   /* ── 형태 ── */
-  --content-max: 1120px;
+  --content-max: 1200px; /* SOC-ADDICT-5 ■2: 중독뉴스와 같은 너비(앞 1120) */
   /* 글 줄기의 좌우 여백(SOC-ADDICT-4 ■1): 창이 글 너비보다 조금 넓을 때도 칸 옆에 바탕이 보이게 한다.
    * 머리 띠의 글 · 칸 · 바닥이 모두 이 여백 하나를 쓴다. 폭마다의 값은 아래 @media 에. */
   --gutter: 48px;
@@ -136,12 +137,6 @@
   --radius-sm: 6px; /* 컨트롤 */
   --radius-xl: 10px; /* 구 별칭 — 과한 둥글기 폐지, 카드와 동일 */
   --shadow-soft: none; /* 그림자 폐지 (구 참조 호환용) */
-}
-
-@media (max-width: 1023px) {
-  :root {
-    --gutter: 24px;
-  }
 }
 
 @media (max-width: 599px) {
@@ -284,10 +279,8 @@ a {
   white-space: nowrap;
 }
 
-/* 외부(생태계) 링크 — 좌측 구분선으로만 구분 */
+/* 외부(생태계) 링크 — 앞의 금(.nav-sep)과 링크 색으로 구분 */
 .nav-external {
-  padding-left: var(--space-2);
-  border-left: 1px solid var(--border);
   color: var(--link);
 }
 
@@ -295,10 +288,24 @@ a {
   color: var(--text-main);
 }
 
-/* kicker류: 대문자 자간 벌리기 대신 작은 크기 + 흐린 색 */
-.nav-group-label {
-  font-size: var(--fs-caption);
-  color: var(--text-faint);
+/* 묶음 이름(SOC-ADDICT-5 ■3): 항목보다 굵고 진하게. 항목 없이 혼자 있는 「회복자원」도 같은 규칙 */
+.nav-group-label,
+.site-nav a.nav-group-label {
+  font-weight: var(--fw-strong);
+  color: var(--text-main);
+}
+
+.site-nav a.nav-group-label:hover {
+  color: var(--link);
+}
+
+/* 묶음 사이의 세로 금 */
+.nav-sep {
+  align-self: center;
+  width: 1px;
+  height: 16px;
+  background: var(--text-faint);
+  opacity: 0.6;
 }
 
 .locale-switch {
@@ -322,8 +329,8 @@ a {
   display: none;
 }
 
-/* 한 줄에 다 들어가지 않을 때(영어 화면 · 1200 아래)는 첫 줄에 로고와 언어, 둘째 줄에 차림표 */
-@media (min-width: 1100px) and (max-width: 1199px) {
+/* 한 줄에 다 들어가지 않을 때(영어 화면 · 1312 아래)는 첫 줄에 로고와 언어, 둘째 줄에 차림표. 두 줄 모두 칸의 왼끝에서 시작해 오른끝에서 끝난다 */
+@media (min-width: 1130px) and (max-width: 1311px) {
   .site-header-inner {
     row-gap: var(--space-1);
   }
@@ -342,7 +349,7 @@ a {
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1130px) {
   .site-header-inner:lang(en) {
     row-gap: var(--space-1);
   }
@@ -366,7 +373,18 @@ a {
   }
 }
 
-@media (max-width: 1099px) {
+/* 영어 차림표가 둘째 줄 하나에 들어가게 사이를 좁힌다 */
+@media (min-width: 1130px) and (max-width: 1311px) {
+  .site-header-inner:lang(en) .site-nav {
+    gap: var(--space-1) 4px;
+  }
+
+  .site-header-inner:lang(en) .nav-group {
+    gap: 0 5px;
+  }
+}
+
+@media (max-width: 1129px) {
   .site-header-inner {
     flex-wrap: nowrap;
     gap: var(--space-2);
@@ -430,9 +448,21 @@ a {
     align-items: center;
   }
 
-  .site-menu .nav-group-label {
+  .site-menu span.nav-group-label {
     flex-basis: 100%;
     padding-top: var(--space-1);
+    font-size: var(--fs-body);
+  }
+
+  /* 세로로 쌓이면 금은 가로로 눕는다 */
+  .site-menu .nav-sep {
+    align-self: stretch;
+    flex: none;
+    width: auto;
+    height: 1px;
+    margin: var(--space-1) 0;
+    background: var(--border);
+    opacity: 1;
   }
 
   .site-menu .site-nav a {
@@ -440,11 +470,6 @@ a {
     align-items: center;
     min-height: 44px;
     font-size: var(--fs-body);
-  }
-
-  .site-menu .nav-external {
-    padding-left: 0;
-    border-left: 0;
   }
 }
 

@@ -22,7 +22,9 @@ import {
 import { fieldToken } from './countryFocus.ts';
 import { CONTINENTS, WORLD_ISO3, continentOf, toIso2, type ContinentCode } from './countryCodes.ts';
 import { UNIT_EN } from './enLabels.ts';
+import { statusGap } from './legalStatusNote.ts';
 import { TILE_TYPES, type EvidenceCard, type TileType } from './statoryEvidence.ts';
+import { middleDots } from './storeText.ts';
 
 /** 나라 이름 — 파일의 이름 → 브라우저 · 서버의 지역 이름(Intl) → 부호 */
 export function countryNameOf(
@@ -180,6 +182,7 @@ export const STORE_UNIT_EN: Record<string, string> = {
   '천 발보아': 'thousand balboas',
   '십억 스웨덴 크로나': 'billion Swedish kronor',
   '십억 미국 달러': 'billion US dollars',
+  '십억 캐나다 달러': 'billion Canadian dollars',
 };
 
 /** 한글 · 한자 · 가나가 없는 글인가(en 화면에 그대로 실을 수 있는 단위) */
@@ -268,7 +271,10 @@ export interface GlobeDataset {
   /** 나라 이름 옆에 값을 적는 틀(「지표 {v}개」) — 없으면 「값 단위」 */
   valueLabel?: string;
   note: string;
-  values?: Record<string, number>;
+  /** 수 · 또는 [수, 해 글] */
+  values?: Record<string, number | [number, string]>;
+  /** 값은 없고 까닭만 있는 나라(ISO3) — 「값 없음」 무늬로 두고 글로 알린다 */
+  notes?: Record<string, { label: string; text: string; year: number | null }>;
   url?: string;
 }
 
@@ -322,10 +328,12 @@ export function globeDatasets(
     };
     for (const [fi, f] of index.meta.fields.entries()) {
       const group = labelText(index.meta.fields, f.code, locale, text.fieldN);
-      const all: Record<string, number> = {};
+      const all: Record<string, number | [number, string]> = {};
       for (const c of index.countries) {
         const n = c.fields[f.code]?.[0] ?? 0;
-        if (n > 0) all[c.iso3] = n;
+        // 지표 수 옆에 그 값들의 해를 적는다(하나면 그 해 · 여럿이면 가장 이른 해–가장 늦은 해)
+        const y = c.years?.[f.code];
+        if (n > 0) all[c.iso3] = y ? [n, y[0] === y[1] ? String(y[0]) : `${y[0]}–${y[1]}`] : n;
       }
       const allN = Object.keys(all).length;
       if (allN === 0) continue;
@@ -347,10 +355,16 @@ export function globeDatasets(
         .filter((i) => i.field === f.code && i.countries > 0)
         .sort((a, b) => b.countries - a.countries || layerPos(a.layer) - layerPos(b.layer) || a.id - b.id);
       for (const ind of own) {
-        const name = locale === 'ko' ? ind.name : ind.name_en;
-        if (!name) {
+        const raw = locale === 'ko' ? ind.name : ind.name_en;
+        if (!raw) {
           koreanOnly += 1;
           continue;
+        }
+        const name = middleDots(raw);
+        const notes: NonNullable<GlobeDataset['notes']> = {};
+        for (const [iso3, g] of Object.entries(ind.gaps ?? {})) {
+          const gap = statusGap(iso3, ind.code, g.population, locale);
+          if (gap) notes[iso3] = { ...gap, year: g.year };
         }
         const single = ind.countries === 1;
         datasets.push({
@@ -366,6 +380,7 @@ export function globeDatasets(
                 })),
               }
             : {}),
+          ...(Object.keys(notes).length ? { notes } : {}),
           group,
           bucket: single ? 'single' : 'many',
           label: single

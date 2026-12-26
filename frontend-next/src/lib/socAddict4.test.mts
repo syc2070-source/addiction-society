@@ -10,7 +10,7 @@ import { PARTIAL_PREFIX, STATUS_EN, STATUS_VALUES, partialScope, valueText, type
 import { columnAt, gutterAt, wideBands } from './bandCount.ts';
 import { EARLY_STYLE_ID, earlyFieldCss, earlyFieldScript } from './countryFocus.ts';
 import { withoutFieldCodes } from './policyText.ts';
-import { LEGAL_NOTE_EN, legalStatusNote } from './legalStatusNote.ts';
+import { LEGAL_TEXT_EN, legalStatusNote } from './legalStatusNote.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (...p: string[]) => readFileSync(join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
@@ -23,16 +23,16 @@ test('bands: the box the owner saw at a 1130 window counts as too wide; the old 
   assert.equal(wideBands(before, 1130, 1115).length, 1);
   assert.equal(columnAt(1130, 1115), 1019);
   assert.equal(wideBands([{ left: 48, width: 1019 }], 1130, 1115).length, 0);
-  // 넓은 창에서는 1120
-  assert.equal(columnAt(1366, 1351), 1120);
-  assert.equal(columnAt(1920, 1905), 1120);
-  assert.equal(wideBands([{ left: 0, width: 1905 }, { left: 393, width: 1120 }], 1920, 1905).length, 1);
+  // 넓은 창에서는 1200(SOC-ADDICT-5 에서 1120 → 1200)
+  assert.equal(columnAt(1366, 1351), 1200);
+  assert.equal(columnAt(1920, 1905), 1200);
+  assert.equal(wideBands([{ left: 0, width: 1905 }, { left: 353, width: 1200 }], 1920, 1905).length, 1);
 });
 
 test('bands: the page gutter in the stylesheet is the one the counter uses; the header lets nothing show through', () => {
   const css = read('src', 'app', 'globals.css');
   assert.match(css, new RegExp(`--gutter: ${gutterAt(1130)}px`));
-  assert.match(css, new RegExp(`max-width: 1023px\\) \\{\\n  :root \\{\\n    --gutter: ${gutterAt(1023)}px`));
+  assert.equal([...css.matchAll(/--gutter:/g)].length, 2);
   assert.match(css, new RegExp(`max-width: 599px\\) \\{\\n  :root \\{\\n    --gutter: ${gutterAt(599)}px`));
   for (const name of ['content-plate', 'site-header-inner', 'site-footer']) {
     const rule = css.match(new RegExp(`\\n\\.${name} \\{[^}]*\\}`))?.[0] ?? '';
@@ -126,19 +126,19 @@ test('narrow header: one button opens and closes the menu, says so, and Esc clos
 test('legal status: the circumstances written in the data file travel with the value, in Korean and English', (t) => {
   if (!existsSync(STORE)) return t.skip('no shipped data');
   const bra = JSON.parse(read('data', 'statory', 'addict_store', 'countries', 'BRA.json')) as {
-    cells: Array<{ indicators: Array<{ code: string; value_text: string | null; population: string | null }> }>;
+    cells: Array<{ indicators: Array<{ code: string; value: number | null; value_text: string | null; population: string | null }> }>;
   };
   const row = bra.cells.flatMap((c) => c.indicators).find((i) => i.code === 'CMP-GAMB:online_legal_status')!;
   // ko 는 「대상」 칸에 글이 그대로 보인다(칸을 접지 않는다)
   assert.match(row.population ?? '', /임시 조치/);
-  assert.equal(legalStatusNote(row, 'ko'), null);
+  assert.equal(legalStatusNote('BRA', row, 'ko'), null);
   const page = read('src', 'app', '[locale]', 'countries', '[iso3]', 'page.tsx');
   assert.match(page, /const showPopulation = locale === 'ko'/);
   assert.match(page, /i\.year \?\? t\('yearUnknown'\)/);
   for (const v of STATUS_VALUES) assert.equal(valueText({ ...row, value: null, value_text: v } as StoreIndicator, 'en'), STATUS_EN[v]);
-  assert.match(legalStatusNote(row, 'en') ?? '', /provisional measure/);
-  for (const en of Object.values(LEGAL_NOTE_EN)) assert.ok(!/[가-힣]/.test(en));
-  assert.equal(legalStatusNote({ value_text: '있음', population: 'x' }, 'en'), null);
+  assert.match(legalStatusNote('BRA', row, 'en') ?? '', /provisional measure/);
+  for (const en of Object.values(LEGAL_TEXT_EN)) assert.ok(!/[가-힣]/.test(`${en.label ?? ''}${en.text}`));
+  assert.equal(legalStatusNote('BRA', { ...row, code: 'x' }, 'en'), null);
 });
 
 test('policy list: the field codes used inside are not shown; the words beside them stay', () => {

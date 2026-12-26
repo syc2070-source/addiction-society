@@ -1,0 +1,34 @@
+/**
+ * 자료 파일의 글을 화면에 보이는 법 (SOC-ADDICT-5 ■2) — 자료는 고치지 않고 보일 때만 바꾼다. 순수 함수.
+ * 브라우저 코드가 읽으므로 파일 읽기(node:fs)가 든 addictStore.ts 와 나눠 둔다.
+ */
+
+/** 범위 글의 머리말 떼기 — 「일부만 잰 값: …」과 「일부만 잰 값 — …」 두 꼴. 같은 말은 옆의 표시가 이미 적는다. */
+export const withoutPartialPrefix = (scope: string): string => scope.replace(/^일부만 잰 값\s*[:：—–-]?\s*/, '');
+
+const QUOTE = '출처의 글: 「';
+
+/** 줄표( — )를 가운뎃점( · )으로. 출처 글을 그대로 옮긴 「출처의 글: 「…」」 안은 그대로 둔다. */
+export function middleDots(s: string): string {
+  const swap = (t: string) => t.replace(/\s*—\s*/g, ' · ');
+  let out = '';
+  let rest = s;
+  for (let at = rest.indexOf(QUOTE); at >= 0; at = rest.indexOf(QUOTE)) {
+    let end = at + QUOTE.length;
+    for (let depth = 1; end < rest.length && depth > 0; end += 1) {
+      if (rest[end] === '「') depth += 1;
+      else if (rest[end] === '」') depth -= 1;
+    }
+    out += swap(rest.slice(0, at)) + rest.slice(at, end);
+    rest = rest.slice(end);
+  }
+  return (out + swap(rest)).replace(/^ · | · $/g, '');
+}
+
+/** 무엇만 잰 것인가의 첫 마디(「네바다주」) — 지구본에 올리면 뜨는 글에 적는다 */
+export const scopeBrief = (scope: string): string => withoutPartialPrefix(scope).split(/\s+—\s+/)[0];
+/** 글 전체 — 첫 마디 뒤에서 줄을 바꾼다. 한 줄로 이으면 잰 것과 「…은 빠진다」의 목록이 섞여 읽힌다(캐나다). */
+export const scopeFull = (scope: string): string => {
+  const [brief, ...rest] = withoutPartialPrefix(scope).split(/\s+—\s+/);
+  return rest.length ? `${brief}\n${middleDots(rest.join(' — '))}` : brief;
+};

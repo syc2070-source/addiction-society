@@ -347,7 +347,7 @@ test('country list: store mode from the index; preparing mode from card country 
     // 분야의 첫 벌 = 자료가 있는 나라 모두(값 = 값이 있는 지표 수) — 분야를 고르면 이것부터 칠한다
     assert.deepEqual(
       g.datasets.filter((d) => d.bucket === 'all').map((d) => [d.key, d.label, d.values]),
-      [['f0', 'all [2]', { KOR: 3, USA: 1 }]],
+      [['f0', 'all [2]', { KOR: [3, '2021–2023'], USA: [1, '2020'] }]],
     );
     assert.equal(g.datasets[0].bucket, 'all');
     // 수 값이 있는 지표만 · en 은 영어 이름이 있는 것만 · 이름 옆에 나라 수
@@ -597,7 +597,7 @@ test('globe list: per field — all countries first, then indicators by country 
     ['Gambling', 'single', 'G USA <United States>'],
   ]);
   // 도박처럼 지표가 모두 「한 나라만」이어도 분야를 고르면 자료가 있는 나라가 모두 칠해진다
-  assert.deepEqual(g.datasets.find((d) => d.key === 'f1')?.values, { KOR: 1, USA: 1 });
+  assert.deepEqual(g.datasets.find((d) => d.key === 'f1')?.values, { KOR: [1, '2022'], USA: [1, '2022'] });
   // 대문 한 줄 — 파일에서 센 나라 수 · 전체의 4분의 1 보다 적으면 「채워 가는 중」
   const cov = fieldCoverage(index, 'en', text.fieldN);
   assert.equal(cov.total, 4);

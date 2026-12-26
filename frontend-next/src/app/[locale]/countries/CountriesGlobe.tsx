@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import { focusQuery } from '@/lib/countryFocus';
 import type { GlobeDataset } from '@/lib/countryPages';
+import { scopeBrief, scopeFull } from '@/lib/storeText';
 import styles from './countries.module.css';
 
 /**
@@ -95,8 +96,8 @@ export default function CountriesGlobe({
           hrefFor,
           onPick: (iso3: string) => router.push(`/countries/${iso3}${picked.current}`),
           // 범위 글(대상)은 한국어다 — 영어 화면에서는 「일부만 잰 값」 알림만 보인다
-          // 범위 글이 「일부만 잰 값 — …」으로 시작하면 그 머리말은 뗀다(알림 글과 겹친다)
-          scopeText: (scope: string) => (locale === 'ko' ? scope.replace(/^일부만 잰 값\s*[—–-]?\s*/, '') : ''),
+          scopeText: (scope: string) => (locale === 'ko' ? scopeFull(scope) : ''),
+          scopeBrief: (scope: string) => (locale === 'ko' ? scopeBrief(scope) : ''),
           labels: {
             aria: labels.aria,
             noData: labels.noData,
@@ -134,6 +135,7 @@ export default function CountriesGlobe({
         note: d.note,
         categories: d.categories,
         values,
+        notes: d.notes,
       });
     if (d.values) {
       paint(d.values);
