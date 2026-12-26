@@ -604,6 +604,9 @@ export function createGlobe(container, options) {
             .map((v) => v.value)
         : [];
       scale = vals.length ? makeScale(vals) : null;
+      // 올려 보기 글은 앞 벌의 값이다 — 벌이 바뀌면 지운다
+      hover = null;
+      tip.style.display = 'none';
       drawLegend();
       drawInfo();
       redraw();
