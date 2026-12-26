@@ -236,6 +236,7 @@ export const ISO2_TABLE: Record<string, readonly [string, ContinentCode]> = {
   VU: ['VUT', 'OC'],
   WF: ['WLF', 'OC'],
   WS: ['WSM', 'OC'],
+  XK: ['XKX', 'EU'],
   YE: ['YEM', 'AS'],
   ZA: ['ZAF', 'AF'],
   ZM: ['ZMB', 'AF'],

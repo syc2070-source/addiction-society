@@ -9,7 +9,7 @@
 //        10m 나라 표의 두 글자 부호 → 세 글자 부호 · 대륙 (모양은 읽지 않는다)
 //
 // 부호 칸은 ISO_A3_EH · ISO_A2_EH 를 쓴다(ISO_A3 는 프랑스 · 노르웨이가 -99).
-// ISO 부호가 없는 곳(110m: 북키프로스 · 소말릴란드 · 코소보)은 Natural Earth 의 ADM0_A3 을 쓰고 iso 를 false 로 적는다.
+// ISO 부호가 없는 곳(110m: 북키프로스 · 소말릴란드)은 Natural Earth 의 ADM0_A3 을 쓰고 iso 를 false 로 적는다. 코소보는 XKX.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,8 @@ const CONTINENT = {
   Antarctica: 'AN',
   'Seven seas (open ocean)': 'XX',
 };
-const iso3 = (p) => (/^[A-Z]{3}$/.test(p.ISO_A3_EH) ? p.ISO_A3_EH : null);
+// 코소보: Natural Earth 는 ISO_A3_EH 를 비우고 두 글자만 XK 로 준다 — 곳간 파일이 쓰는 세 글자 XKX 로 맞춘다(둘 다 ISO 의 사용자 지정 부호)
+const iso3 = (p) => (/^[A-Z]{3}$/.test(p.ISO_A3_EH) ? p.ISO_A3_EH : p.ISO_A2_EH === 'XK' ? 'XKX' : null);
 const iso2 = (p) => (/^[A-Z]{2}$/.test(p.ISO_A2_EH) ? p.ISO_A2_EH : null);
 const r2 = (n) => Math.round(n * 100) / 100;
 

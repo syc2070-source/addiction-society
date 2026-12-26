@@ -3,7 +3,7 @@
  *
  * DB 값(지표 관측치의 geo: KR · WORLD)과 근거 카드의 country(두 글자)는 그대로 둔다 — 여기서 읽을 때만 세 글자로 바꾼다.
  * 화면 글자는 바꾸지 않는다(이 표는 나라 쪽 주소와 지구본 칠하기에만 쓴다).
- *   KR → KOR · WORLD → WLD · 그 밖의 두 글자 = countryCodes.data.ts(Natural Earth 10m 나라 표에서 지은 238쌍)
+ *   KR → KOR · WORLD → WLD · 그 밖의 두 글자 = countryCodes.data.ts(Natural Earth 10m 나라 표에서 지은 239쌍 · 코소보 XK → XKX 포함)
  */
 import { ISO2_TABLE, type ContinentCode } from './countryCodes.data.ts';
 
