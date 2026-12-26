@@ -1,0 +1,156 @@
+SOC-ADDICT-3 · 2026-12-26 · 중독사회 · 구획과 고른 분야 잇기 판 — 보고
+
+사용자에게 달라진 것: 지구본에서 분야를 고르고 나라를 누르면 그 나라 페이지가 그 분야를 맨 위에 펼친 채로 열린다. 파란 바탕이 화면 끝까지 깔리지 않고 글 너비 안의 칸으로 묶였다. 도박 자료가 11곳에서 52곳으로 늘었고, 온라인 도박의 법적 지위가 색으로 보인다.
+
+────────────────────────────────────────
+통과선 — 실제 사이트(www.addictionsociety.net)에서 잰 것, 21:05~21:10
+────────────────────────────────────────
+① 도박을 고르고 나라를 누르면 그 나라 페이지 맨 위에 도박이 펼쳐져 있는가 — 통과
+   경우                                   연 주소                               맨 위 칸          아래 칸
+   대문 · 마우스 · ko                     /countries/KOR?field=gambling         도박(펼침·15개)   알코올·담배·마약류·게임 4개 모두 접힘
+   대문 · 마우스 · en                     /en/countries/KOR?field=gambling      Gambling(펼침)    4개 모두 접힘
+   /countries · 터치 390×844 · ko         /countries/KOR?field=gambling         도박(펼침)        4개 모두 접힘
+   /countries · 터치 390×844 · en         /en/countries/KOR?field=gambling      Gambling(펼침)    4개 모두 접힘
+   지표까지 고른 경우(법적 지위)          /countries/KOR?field=gambling&ind=33  도박(펼침)        그 지표 줄에 「지구본에서 고른 지표」 표시 1줄
+   6가지 경우 가운데 6가지 통과(ko 3 · en 3).
+
+② 머리 띠를 빼고 글 너비(1120px)보다 넓게 칠해진 색 띠 — 0개
+   크기         페이지 8곳(대문 · /countries · 한국 페이지 · 법적 지위 지구본, ko·en)
+   1920×1080    0개 (앞: 대문 10개 · /countries 는 바닥 띠 1개)
+   1366×768     0개 (앞: 대문 10개 · /countries 는 바닥 띠 1개)
+   390×844      0개
+   「앞」의 수는 첫 잣대(글이 놓인 너비보다 넓은 칠)로 잰 것이다. 그 잣대로 /countries 는 2개였는데, 하나는 글 너비 1070 을 감싼 1120 판이라 지금 잣대(1120보다 넓은 칠)로는 1개다.
+   구간 칸의 너비: 1920·1366 에서 모두 1120(대문 칸 8개), 390 에서 358.
+
+③ 화면 글의 작업 말 — 0개 (앞 판의 시험 3개가 그대로 지나감)
+
+────────────────────────────────────────
+■0 읽기와 치우기
+────────────────────────────────────────
+- SOC-ADDICT-2 보고를 읽었다. frontend-next/AGENTS.md 는 main 의 상태로 되돌렸다(이 판에서도 개발 서버가 다시 썼고, 커밋 전에 또 되돌렸다. 지금 작업 폴더는 깨끗하다).
+- 「앞」 화면 18장: SOC-ADDICT-3_samples\before_*.png (대문 · /countries · 한국 페이지, 세 크기, ko·en).
+
+■1 새 자료 파일 — 실음
+- export 파일의 exported_at 2026-12-26T11:33:48Z 가 실린 것(07:27:38Z)보다 새로워 실었다. 4,670,763 B · 나라 222 · 지표 줄 7,136 · 지표 194.
+- 분야별 자료 있는 나라 수: 알코올 211 · 담배 195 · 마약류 180 · 도박 52(앞 11) · 게임 213.
+- 대문의 수 한 줄이 따라 바뀌었다: 「도박 52곳(채워 가는 중)」. 대문의 수는 「값이 있는 지표가 하나라도 있는 나라」여서 마약류는 177곳으로 나온다(줄은 있고 값이 없는 나라 3곳).
+- 새 단위 11가지에 영어 이름을 붙였다. 영어 227페이지 한글 샘 0.
+
+■2 고른 분야를 나라 페이지로 잇기
+- 주소에 ?field=<분야>&ind=<지표 번호>를 붙여 보낸다. 주소에 한글이 들지 않는다.
+- 고른 분야는 맨 위에 펼치고 나머지는 접는다. 접힌 제목 옆에 지표 수(「알코올 지표 9개」). 제목을 누르면 펼쳐진다(확인).
+- 분야 없이 온 사람(/countries/KOR): 다섯 분야 모두 펼침(확인).
+- 나라 페이지 위에 분야 단추 줄(모든 분야 · 알코올 · 담배 · 마약류 · 도박 · 게임, 단추마다 지표 수). 누르면 그 자리에서 바뀐다(확인).
+- 자료가 없는 분야(/countries/PRK?field=gambling): 맨 위에 「이 나라는 이 분야의 자료가 아직 없습니다. 다른 분야의 자료를 아래에 펼쳤습니다.」가 나오고 다른 분야가 펼쳐진다(확인).
+- 한계: 나라 페이지는 미리 지어 둔 파일이라 주소의 분야는 브라우저에서 읽는다. 페이지가 뜨는 순간에는 모두 펼친 모습이었다가 곧 접힌다. 잰 것은 다 뜬 뒤의 모습이다.
+
+■3 지구본의 색
+- 다섯 묶음: 값의 차례로 같은 수의 나라씩 나눈다. 범례에 경계 값을 적는다. 보기(도박 순수입 1인당): 143.85–179.56 | 214.38–220.33 | 245.48–258.66 | 329.72–395.6 | 800.77–45,033.03.
+- 일부만 잰 값: 점무늬로 따로 칠하고 묶음 경계 셈에서 뺀다. 범례에 「일부만 잰 값」. 브라질에서 확인(「브라질 · 31.08 미국 달러(1인당) (2025) · 일부만 잰 값」).
+  「대상」이 「일부만 잰 값」으로 시작하는 줄은 16줄이다. 앞 판의 낱말 규칙(주 하나, 허가 업체만 등)도 그대로 두어 값 파일에 표시가 붙은 값은 모두 89개다.
+- 온라인 도박의 법적 지위: 다섯 값을 서로 다른 색으로 칠하고 범례에 모두 적는다(허용 초록 · 면허제 파랑 · 국영 독점 자주 · 금지 주황 · 규정 없음 회색). 올려 보거나 누르면 값이 글로 나온다(「대한민국 · 금지」, 「오스트레일리아 · 면허제 (2024)」).
+  색 넷은 색 검사 도구에서 색각 구분과 일반 구분을 통과했다. 초록과 주황은 바탕 대비가 3:1 아래라 범례 글과 누르면 나오는 글이 같이 간다.
+  지금 자료에는 면허제 35 · 금지 7 · 국영 독점 3곳만 있다. 「허용」과 「규정 없음」은 칠해진 나라가 없어 지도에서는 보지 못했다.
+- 영어 화면의 「일부만 잰 값」 알림: 영어로 나온다(「Partial coverage: one state, one sector or part of a year. See the country page for the scope.」). 범위 설명 원문은 한국어라 영어 화면에는 싣지 않는다.
+
+■4 구획
+- 화면 바탕은 모든 페이지에서 한 가지 옅은 색(#fbf9f4). 글 줄기 너비는 1120 하나(대문의 1240 을 없앴다).
+- 대문 · 연구 자료 · 정책 페이지: 구간마다 1120 안의 칸(테두리 + 둥근 모서리 + 파란 바탕), 칸 사이 24px.
+- 머리 띠만 화면 끝까지 간다. 바닥도 1120 안의 칸으로 바꿨다. 파란 페이지의 머리 띠는 다른 페이지와 같은 밝은 띠가 됐다.
+- 나라 페이지: 분야마다 테두리 칸.
+- 그 밖의 페이지(지표, 출처, 달력 등)는 페이지마다 흰 칸 하나이고 그 안의 구간은 줄로 나뉜다. 구간마다 칸으로 쪼개지는 않았다.
+- 글과 바탕의 밝기 차이: 4.5:1 아래인 글을 고쳤다 — 머리 띠의 묶음 이름 3곳(4.37 → 5.5), 바닥의 「함께 보기」(4.07 → 5.1), 출처 페이지의 꼬리표 20곳(4.31 → 5.28). 고친 뒤 20개 페이지(ko 16 · en 4)를 세 크기로 재어 4.5 아래 0곳. 987페이지를 모두 재지는 않았다.
+
+■5 구간 제목 — 앞과 뒤 (되돌릴 때 이 표를 쓴다)
+  자리                         앞 (ko)                                         뒤 (ko)
+  homeV3.title                 한국의 중독은 10년 동안 어디로 갔나             한국의 중독 추이(최근 10년)
+  homeV3.tilesLabel            오늘의 큰 수 셋                                 주요 지표 3개
+  homeV3.stripsLabel           나머지 다섯 유형                                그 밖의 유형 5개
+  homeV4.whoKicker             누가 맡고 있나                                  소관 부처
+  homeV4.whoTitle              한국의 중독 대응은 여섯 부처로 나뉘어 있다      중독 유형별 소관 부처
+  homeV4.whatKicker            무엇이 나왔나                                   최근 발표
+  homeV4.whatTitle             최근 발표와 방송, 그리고 다음 발표              최근 발표·방송과 발표 예정
+  homeV4.recentTitle           최근 다섯                                       최근 5건
+  homeV4.nextTitle             다음 발표                                       발표 예정
+  homeV4.helpKicker            어디서 도움을 받나                              회복 지원 기관
+  statory.kicker               연구는 무엇을 말하나                            연구
+  statory.title                연구는 무엇을 말하나 · Statory 서재             연구 자료
+  statory.pageMeta             {type} · 연구는 무엇을 말하나                   {type} · 연구 자료
+  policyMap.size.kicker        ① 얼마나                                        ① 규모
+  policyMap.who.kicker         ② 누가 맡고 있나                                ② 소관 부처
+  policyMap.changes.kicker     ③ 무엇이 바뀌었나                               ③ 제도 변화
+  policyMap.gaps.kicker        ④ 어디가 비어 있나                              ④ 치료 공백
+  policyMap.abroad.kicker      ⑤ 다른 나라는                                   ⑤ 해외 사례
+  policyMap.abroad.title       다른 나라가 합친 것                             해외의 통합 사례
+  policyMap.research.kicker    ⑥ 연구는 무엇을 말하나                          ⑥ 연구 근거
+  policyMap.local.kicker       ⑦ 지역은 지금 무엇을 하나                       ⑦ 지역 서비스
+  policyMap.researchKicker     정책 · 연구는 무엇을 말하나                     정책 · 연구 근거
+  homeV2.chartTitle            한국의 중독은 10년 동안 어디로 갔나             한국의 중독 추이(최근 10년)
+  homeV2.evidenceTitle         연구는 지금까지 무엇을 셌나                     연구 자료 현황
+  homeV2.timelineTitle         최근 발표와 방송 다섯                           최근 발표·방송 5건
+  homeV2.recoveryTitle         도움은 어디에 있나                              회복 지원 기관
+  homeV2.nextTitle             다음에 나올 것                                  발표 예정
+
+  자리                         앞 (en)                                                        뒤 (en)
+  homeV3.title                 Where did addiction in Korea go in ten years?                  Addiction trends in Korea (last 10 years)
+  homeV3.tilesLabel            Today's three numbers                                          Three key indicators
+  homeV4.whoKicker             Who is in charge                                               Responsible ministries
+  homeV4.whoTitle              Korea's response to addiction is split across six ministries   Responsible ministries by addiction type
+  homeV4.whatKicker            What has come out                                              Recent releases
+  homeV4.whatTitle             Recent releases and broadcasts, and what comes next            Recent releases, broadcasts and upcoming releases
+  homeV4.nextTitle             Next releases                                                  Upcoming releases
+  homeV4.helpKicker            Where to get help                                              Recovery support services
+  statory.kicker               What the research says                                         Research
+  statory.title                What the research says · Statory library                       Research library
+  statory.pageMeta             {type} · What the research says                                {type} · Research library
+  policyMap.size.kicker        1 · How large                                                  1 · Scale
+  policyMap.who.kicker         2 · Who is responsible                                         2 · Responsible bodies
+  policyMap.changes.kicker     3 · What changed                                               3 · Changes
+  policyMap.gaps.kicker        4 · Where the gaps are                                         4 · Gaps
+  policyMap.abroad.title       What other countries brought together                          Integrated approaches abroad
+  policyMap.research.kicker    6 · What research says                                         6 · Research evidence
+  policyMap.researchKicker     Policy · what research says                                    Policy · research evidence
+  homeV2.chartTitle            Where addiction in Korea went over ten years                   Addiction trends in Korea (last 10 years)
+  homeV2.evidenceTitle         What research has counted so far                               Research at a glance
+  homeV2.timelineTitle         The latest five releases and broadcasts                        Latest five releases and broadcasts
+  homeV2.recoveryTitle         Where to find help                                             Recovery support services
+  homeV2.nextTitle             What is coming out next                                        Upcoming releases
+  (en 에서 바뀌지 않은 자리: homeV3.stripsLabel · homeV4.recentTitle · policyMap.abroad.kicker · policyMap.local.kicker)
+
+  같은 글이 messages\preview\ 의 ko·en 파일에도 있어 같이 바꿨다.
+  제목과 작은 머리말 88개를 모두 뽑아 보았고 위 27자리(ko)를 바꿨다. 「세계의 중독, 나라별로 봅니다」는 그대로다.
+  바꾸지 않은 것: 한국어 페이지의 영어 머리말(About · Indicators · Analysis Lab · Data Sources · Publication Calendar · Policy Documents · Research · Recovery Resources · Activity Timeline · Evidence Map)과 「지금 도움이 필요하면」. 묻는 꼴도 꾸민 말도 아니어서 두었다. 영어 머리말을 한국어로 바꿀지는 정해 주시면 다음 판에 한다.
+
+■6 /countries 의 지구본 — 첫 화면에 다 들어온다
+  크기        언어   앞(위~아래 · 보이는 몫)     뒤(위~아래 · 보이는 몫)
+  1366×768    ko     567~1127 · 0.36             186~626 · 1.00
+  1366×768    en     615~1175 · 0.27             234~674 · 1.00
+  390×844     ko     888~1196 · 0                375~655 · 1.00
+  390×844     en     900~1208 · 0                399~679 · 1.00
+  1920×1080   ko/en  0.92 / 0.83                 1.00 / 1.00
+  지구본을 페이지 맨 위 칸(왼쪽 제목과 고르는 칸, 오른쪽 지구본)으로 올렸다. 지름은 560 → 440(좁은 화면 280).
+  대문의 지구본도 세 크기 · 두 언어에서 보이는 몫 1.00 그대로다(390 en 507~807).
+
+■7 검사 · 밀기
+- 형 검사 깨끗 · eslint 깨끗 · 프런트 시험 92개(통과 91 · 건너뜀 1 · 실패 0). 새 시험 9개(src/lib/fieldFocus.test.mts) — 시계와 시간대에 기대지 않는다.
+- 빌드 1번(마지막 코드 커밋 5a8a4c9 뒤). 지은 것을 띄워 영어 227페이지 한글 0, 지구본 동작 확인.
+- 밀기 전 main: 9232871 초록(Vercel success · build/deploy success), 도는 배포 없음. 21:04 밀기(9232871 → 5a8a4c9, 강제 밀기 없음). 21:05 배포 success.
+- 바뀐 파일은 frontend-next 와 docs\reports\202612\ 뿐이다. 백엔드 · DB 고침 0.
+
+────────────────────────────────────────
+해 본 것 / 못 본 것
+────────────────────────────────────────
+해 본 것(실제 사이트, 머리 없는 Chrome)
+- 세 크기(1920×1080 · 1366×768 · 390×844), ko·en: 대문 · /countries · 도박을 고른 한국 페이지 · 법적 지위를 고른 지구본 — after_*.png 24장.
+- 지구본을 눌러 간 화면(대문에서 한국 · 법적 지위 줄 표시 · 일부만 잰 값 · 자료 없는 분야 · 휴대전화 크기) — after_click_*.png 12장.
+- 영어 227페이지 한글 샘 0 · 200 아닌 응답 0 · 빈 칸 0. 콘솔 오류 0. 가로 넘침 0.
+
+못 본 것
+- 실제 휴대전화로는 해 보지 못했다(Chrome 의 터치 사건으로 흉내 냄).
+- 「허용」「규정 없음」으로 칠해진 나라(자료에 없음).
+- 4.5:1 대비는 20개 페이지만 쟀다.
+- 좁은 화면의 머리 띠가 높다(390 에서 약 265~346px). 이 판에서는 고치지 않았다.
+- 자료 파일 안의 설명 글에 있는 「쪽」(앞 판 보고의 23줄)은 그대로다. 사이트 코드의 글이 아니라 고치지 않았다.
+
+지시와 다르게 된 것
+- 한 줄에 여러 명령을 이어 쓴 곳이 있다.
