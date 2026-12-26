@@ -30,6 +30,7 @@ export default async function IndicatorsPage({
 
   const t = await getTranslations('indicatorsPage');
   const tc = await getTranslations('common');
+  const tn = await getTranslations('countries');
   const result = await fetchIndicators({ domain });
 
   return (
@@ -38,6 +39,12 @@ export default async function IndicatorsPage({
         <div className="page-kicker">{t('kicker')}</div>
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
+        {/* SOC-ADDICT-1 ■3: 지표 쪽에서 나라 목록으로 가는 길 하나 */}
+        <p className="page-desc">
+          <Link href="/countries" style={{ color: 'var(--link)', textDecoration: 'underline' }}>
+            {tn('indicatorsLink')}
+          </Link>
+        </p>
       </div>
 
       {!result ? (

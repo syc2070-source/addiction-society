@@ -108,6 +108,9 @@ function dynamicPaths(): string[] {
     '/en/research',
     '/en/sources',
     ...labIds.map((id) => `/en/lab/${id}`),
+    // SOC-ADDICT-1 ■3: 나라 목록 · 나라 쪽(한국은 곳간 파일이 없을 때도 근거 카드로 선다)
+    '/en/countries',
+    '/en/countries/KOR',
   ];
 }
 

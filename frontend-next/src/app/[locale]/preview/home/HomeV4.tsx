@@ -466,20 +466,28 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
               locale={l}
               className=""
               footer={
-                scale ? (
-                  <>
-                    <p className={v.scaleLine}>
-                      {t4('scaleLine', {
-                        studies: fmt(scale.studies),
-                        open: fmt(scale.openAccess),
-                        recent: fmt(scale.lastFive),
-                      })}
-                    </p>
-                    <p className={v.scaleNote}>
-                      {t4('scaleNote', { topics: scale.topics, names: topicNames.join(' · ') })}
-                    </p>
-                  </>
-                ) : null
+                <>
+                  {scale ? (
+                    <>
+                      <p className={v.scaleLine}>
+                        {t4('scaleLine', {
+                          studies: fmt(scale.studies),
+                          open: fmt(scale.openAccess),
+                          recent: fmt(scale.lastFive),
+                        })}
+                      </p>
+                      <p className={v.scaleNote}>
+                        {t4('scaleNote', { topics: scale.topics, names: topicNames.join(' · ') })}
+                      </p>
+                    </>
+                  ) : null}
+                  {/* SOC-ADDICT-1 ■3: 대문에서 나라 목록으로 가는 길 하나 */}
+                  <p className={v.more}>
+                    <Link href="/countries" className={v.link}>
+                      {t('countries.homeLink')}
+                    </Link>
+                  </p>
+                </>
               }
             />
           </div>

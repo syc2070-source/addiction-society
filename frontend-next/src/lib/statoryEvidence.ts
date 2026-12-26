@@ -70,7 +70,8 @@ export interface EvidenceCard {
   types: CardTypeKo[];
   title: string;
   authors_short: string;
-  year: number;
+  /** null = 해가 어긋나 「없음」으로 읽은 카드(SOC-ADDICT-1 ■1 · yearInRange) — 카드는 싣고 연도 범위 셈 · 출처 줄에서만 뺀다 */
+  year: number | null;
   /** ISO 3166-1 alpha-2 (KR · US …) · v1.1: 빈 글 허용 = 나라 미상(한국 셈에서 빠짐) */
   country: string;
   sample_n: number | null;
@@ -100,12 +101,32 @@ export interface LoadedExport {
   data: EvidenceExport;
   /** 꼴이 틀려 뺀 카드 수(보고용 · 화면에는 쓰지 않음) */
   dropped: number;
+  /** 해가 어긋나 「없음」으로 읽은 카드 수(보고용 · 카드는 실려 있다) */
+  yearless: number;
 }
 
 const str = (v: unknown): string | null =>
   typeof v === 'string' && v.trim() ? v.trim() : null;
 
-function toCard(v: unknown): EvidenceCard | null {
+/** 카드의 해가 이보다 작으면 「없음」(SOC-ADDICT-1 ■1) */
+export const YEAR_MIN = 1900;
+
+/** 묶음을 내보낸 해 — exported_at 의 앞 네 숫자. 시계는 읽지 않는다. 숫자로 시작하지 않으면 null(위쪽 검사 없음). */
+export function exportYear(exportedAt: string): number | null {
+  const m = /^(\d{4})/.exec(exportedAt);
+  return m ? Number(m[1]) : null;
+}
+
+/** 해가 1900 이상이고 묶음을 내보낸 해보다 크지 않은가 */
+export function yearInRange(year: number, maxYear: number | null): boolean {
+  return year >= YEAR_MIN && (maxYear === null || year <= maxYear);
+}
+
+/** 연도 내림 — 해 없는 카드는 맨 뒤 */
+export const byYearDesc = (a: { year: number | null }, b: { year: number | null }) =>
+  (b.year ?? 0) - (a.year ?? 0);
+
+function toCard(v: unknown, maxYear: number | null): EvidenceCard | null {
   if (!v || typeof v !== 'object') return null;
   const o = v as Record<string, unknown>;
   const id = str(o.card_id);
@@ -133,7 +154,7 @@ function toCard(v: unknown): EvidenceCard | null {
     types,
     title,
     authors_short: str(o.authors_short) ?? '',
-    year,
+    year: yearInRange(year, maxYear) ? year : null,
     country: (str(o.country) ?? '').toUpperCase(),
     sample_n:
       typeof o.sample_n === 'number' && Number.isFinite(o.sample_n) ? o.sample_n : null,
@@ -157,13 +178,14 @@ function toCard(v: unknown): EvidenceCard | null {
 }
 
 /** 묶음 꼴 검사 — 틀리면 null(섹션 0). 카드 하나가 틀리면 그 카드만 뺀다. */
-export function parseExport(body: unknown): { data: EvidenceExport; dropped: number } | null {
+export function parseExport(body: unknown): LoadedExport | null {
   if (!body || typeof body !== 'object') return null;
   const o = body as Record<string, unknown>;
   if (o.version !== EXPORT_VERSION || !Array.isArray(o.cards)) return null;
   const exportedAt = str(o.exported_at);
   if (!exportedAt) return null;
-  const cards = o.cards.map(toCard);
+  const maxYear = exportYear(exportedAt);
+  const cards = o.cards.map((c) => toCard(c, maxYear));
   const ok = cards.filter((c): c is EvidenceCard => c !== null);
   return {
     data: {
@@ -175,6 +197,7 @@ export function parseExport(body: unknown): { data: EvidenceExport; dropped: num
       cards: ok,
     },
     dropped: cards.length - ok.length,
+    yearless: ok.filter((c) => c.year === null).length,
   };
 }
 
@@ -271,6 +294,7 @@ export interface TypeTile {
   type: TileType;
   n: number;
   korea: number;
+  /** 해가 있는 카드만으로 센 범위 · 해 있는 카드가 없으면 둘 다 0(화면은 범위를 적지 않는다) */
   yearFrom: number;
   yearTo: number;
   /** 대표 카드 — 규칙: findings_ko 있음 · 발췌 허락 → 한국 우선 → approved_at 최신 → card_id */
@@ -315,13 +339,13 @@ export function typeTiles(
       }
       continue;
     }
-    const years = cards.map((c) => c.year);
+    const years = cards.map((c) => c.year).filter((y): y is number => y !== null);
     out.push({
       type,
       n: cards.length,
       korea: cards.filter(isKorea).length,
-      yearFrom: Math.min(...years),
-      yearTo: Math.max(...years),
+      yearFrom: years.length ? Math.min(...years) : 0,
+      yearTo: years.length ? Math.max(...years) : 0,
       lead: leadCard(cards, opts.locale),
     });
   }
@@ -334,7 +358,7 @@ export function cardsOfType(data: EvidenceExport, type: TileType): EvidenceCard[
     .filter((c) => slugOf(c) === type)
     .sort(
       (a, b) =>
-        b.year - a.year ||
+        byYearDesc(a, b) ||
         b.approved_at.localeCompare(a.approved_at) ||
         a.card_id.localeCompare(b.card_id),
     );

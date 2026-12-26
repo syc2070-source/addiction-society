@@ -1,0 +1,226 @@
+/* 나라 쪽 두 곳(/countries · /countries/<ISO3>) — SOC-ADDICT-1 ■3 · ■4. 밝은 목록 쪽 문법(globals.css 변수)만 쓴다. */
+
+.notice {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.notice p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+
+.head {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.section {
+  margin-bottom: var(--space-5);
+}
+
+.h2 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  margin: 0 0 var(--space-1);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--border);
+}
+
+.h3 {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+.count,
+.code {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-normal);
+  color: var(--text-muted);
+}
+
+.hint,
+.source {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  margin: var(--space-1) 0;
+  max-width: 60em;
+}
+
+.source a,
+.summary a,
+.plain a,
+.table a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* 지구본 */
+.globe {
+  margin: var(--space-2) 0;
+}
+
+.globeControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.globeControls label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.globeControls select {
+  max-width: min(70vw, 420px);
+}
+
+.globeMount {
+  min-height: 0;
+}
+
+.globeMount canvas:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* 나라 목록 */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-1);
+}
+
+.country {
+  display: block;
+  height: 100%;
+  padding: 12px var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+}
+
+.country:hover,
+.country:focus-visible {
+  border-color: var(--secondary);
+}
+
+.country:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+
+.countryName {
+  display: block;
+  font-weight: var(--fw-medium);
+  color: var(--text-main);
+}
+
+.countryMeta {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 나라 쪽 — 칸 */
+.cell {
+  margin-bottom: var(--space-2);
+}
+
+.none {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-1) 12px;
+  border-bottom: 1px solid var(--border);
+  font-weight: var(--fw-normal);
+}
+
+.table thead th {
+  background: var(--primary-soft);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody th {
+  color: var(--text-main);
+  min-width: 14em;
+}
+
+.value {
+  min-width: 9em;
+}
+
+.num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  color: var(--text-muted);
+}
+
+.reading {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-text-soft);
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+}
+
+.summary {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin: var(--space-1) 0 0;
+}
+
+.plain {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}

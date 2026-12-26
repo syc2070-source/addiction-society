@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { loadStatoryExport, CARD_TYPES } from '@/lib/statoryEvidence';
+import { byYearDesc, loadStatoryExport, CARD_TYPES } from '@/lib/statoryEvidence';
 import { cardsOfTheme, isTheme, themeCounts } from '@/lib/policyThemes';
 import { selfAlternates } from '@/lib/pageMeta';
 import CardList from '../../../evidence/CardList';
@@ -33,7 +33,7 @@ function themeCards(theme: string) {
   // 연도 내림 → approved_at 내림 → card_id (유형 쪽과 같은 차례)
   return cardsOfTheme(loaded.data.cards, theme).sort(
     (a, b) =>
-      b.year - a.year ||
+      byYearDesc(a, b) ||
       b.approved_at.localeCompare(a.approved_at) ||
       a.card_id.localeCompare(b.card_id),
   );

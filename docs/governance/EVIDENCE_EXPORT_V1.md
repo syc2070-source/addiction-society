@@ -47,6 +47,8 @@ SOC-R20 ■5 · 2026-11-02 · 운반 = 파일(받는 문 eco inbox 는 꺼진 �
 
 필수 칸: `card_id` · `type`(위 일곱 가운데) · `title` · `year`(정수) · `approved_at`. 없거나 틀리면 그 카드만 뺀다.
 묶음 머리(`version` · `exported_at` · `cards` 배열)가 틀리면 묶음 전체를 없는 것으로 본다.
+`year` 가 1900 보다 작거나 묶음 `exported_at` 의 해보다 크면 그 카드의 해를 「없음」으로 읽는다(SOC-ADDICT-1 · 카드는 싣고
+연도 범위 셈 · 출처 줄에서만 뺀다 · 시계는 읽지 않는다).
 `design` 이 목록 밖이면 `other`, `license` 가 목록 밖이면 가장 좁게 `quote_only` 로 읽는다.
 
 ## 읽기 규칙 (`frontend-next/src/lib/statoryEvidence.ts`)

@@ -46,6 +46,7 @@
     "title": "What the research says · Statory library",
     "desc": "For each type, approved cards are taken read-only from the Statory library. Sentences appear exactly as written on the card.",
     "tileCount": "{n} studies · {k} from Korea · {from}–{to}",
+    "tileCountNoYear": "{n} studies · {k} from Korea",
     "tileMore": "More →",
     "tileEmpty": "No cards yet",
     "countryUnknown": "Country not stated",

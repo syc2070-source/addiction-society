@@ -39,7 +39,8 @@ export function citeLine(
 ): string {
   const authors = locale === 'ko' ? c.authors_short : (enSafe(c.authors_short) ?? koreanAuthors);
   const country = c.country ? countryName(c.country, locale) : countryUnknown;
-  return [authors, String(c.year), country].filter(Boolean).join(' · ');
+  // 해가 어긋나 「없음」으로 읽은 카드는 해를 적지 않는다(SOC-ADDICT-1 ■1)
+  return [authors, c.year === null ? '' : String(c.year), country].filter(Boolean).join(' · ');
 }
 
 export default async function StatorySection({
@@ -89,12 +90,14 @@ export default async function StatorySection({
                 <p className={styles.typeCardCount}>{t('tileEmpty')}</p>
               ) : (
                 <p className={styles.typeCardCount}>
-                  {t('tileCount', {
-                    n: tile.n,
-                    k: tile.korea,
-                    from: tile.yearFrom,
-                    to: tile.yearTo,
-                  })}
+                  {tile.yearFrom > 0
+                    ? t('tileCount', {
+                        n: tile.n,
+                        k: tile.korea,
+                        from: tile.yearFrom,
+                        to: tile.yearTo,
+                      })
+                    : t('tileCountNoYear', { n: tile.n, k: tile.korea })}
                 </p>
               )}
               {lead && ex && (

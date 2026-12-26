@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { evidenceTopics } from '@/lib/evidenceMap';
 import { loadStatoryExport, typesWithCards } from '@/lib/statoryEvidence';
 import { pageOpens, standingSections } from '@/lib/policyMap';
+import { loadStoreIndex } from '@/lib/addictStore';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
@@ -18,6 +19,9 @@ const PATHS = [
   '/recovery',
   '/about',
   '/evidence-map',
+  // 나라 목록(SOC-ADDICT-1 ■3) — 나라 쪽은 곳간 파일이 실린 뒤에만(「자료 준비 중」 쪽은 넣지 않는다)
+  '/countries',
+  ...(loadStoreIndex()?.countries.map((c) => `/countries/${c.iso3}`) ?? []),
   // 정책 쪽 — 칸 일곱 가운데 넷 이상이 설 때만(SOC-R24 결정 7 · 주제 쪽은 noindex 라 넣지 않음)
   ...(pageOpens(standingSections()) ? ['/policy-map'] : []),
   // 근거 지도 주제는 index.json 에서 자동으로 (SOC-R2)
