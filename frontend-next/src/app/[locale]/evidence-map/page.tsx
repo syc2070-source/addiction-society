@@ -8,6 +8,7 @@ import {
 } from '@/lib/evidenceMap';
 import styles from './em.module.css';
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /** 근거 지도 목록 (/evidence-map, SOC-R2 ■2) — index.json 의 주제마다 카드 하나. */
 
@@ -35,9 +36,9 @@ export default async function EvidenceMapIndexPage({
   const fmt = (n: number) => n.toLocaleString(locale);
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t('kicker')}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
       </div>

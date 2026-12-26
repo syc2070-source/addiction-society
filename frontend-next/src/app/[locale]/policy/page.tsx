@@ -8,6 +8,7 @@ import {
   englishOrEmpty,
 } from '@/lib/enLabels';
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /** 정책문서 목록 (/policy) — 카드 + 검색 수준 이식 (관리자 기능 제외) */
 
@@ -41,9 +42,9 @@ export default async function PolicyPage({
       : d.summary || d.description || '';
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t('kicker')}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
       </div>

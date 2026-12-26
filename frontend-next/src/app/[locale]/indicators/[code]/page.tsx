@@ -11,6 +11,7 @@ import {
   observationNoteLabel,
   unitLabel,
 } from '@/lib/enLabels';
+import { indicatorType } from '@/lib/addictionTypes';
 import { selfAlternates } from '@/lib/pageMeta';
 
 /** 지표 상세 (/indicators/{code}) — 정의·읽는 법 + 추이(시계열 차트) + 분해 + 원본 딥링크(원칙3). */
@@ -123,6 +124,8 @@ export default async function IndicatorDetailPage({
 
   const t = await getTranslations('indicatorsPage');
   const tc = await getTranslations('common');
+  // 안에서 쓰는 분야 부호 대신 중독 유형의 이름(SOC-ADDICT-4 ■4)
+  const ta = await getTranslations('addictionType');
   const result = await fetchIndicator(code);
   const indicator = result?.indicator ?? null;
   const observations = result?.observations ?? [];
@@ -159,7 +162,7 @@ export default async function IndicatorDetailPage({
     : [];
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
         <Link href="/indicators" className="ext-link">
           {t('backToList')}
@@ -172,15 +175,24 @@ export default async function IndicatorDetailPage({
         ) : (
           <>
             <div className="page-kicker" style={{ marginTop: 'var(--space-2)' }}>
-              {indicator.domain}
-              {indicator.unit ? ` · ${unitLabel(indicator.unit, l)}` : ''}
+              {[
+                indicatorType(indicator.code) && ta(indicatorType(indicator.code)!),
+                indicator.unit && unitLabel(indicator.unit, l),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             </div>
             <h1 className="page-title">
               {l === 'en' && indicator.nameEn
                 ? indicator.nameEn
                 : indicator.nameKo}
             </h1>
+          </>
+        )}
+      </div>
 
+      {indicator && (
+          <>
             {/* 정의 + 이 지표 읽는 법 */}
             <section className="report-section">
               <h2>{t('definition')}</h2>
@@ -322,8 +334,7 @@ export default async function IndicatorDetailPage({
               )}
             </section>
           </>
-        )}
-      </div>
+      )}
     </main>
   );
 }

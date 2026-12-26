@@ -52,7 +52,7 @@ export default async function LabDetailPage({
   };
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
         <Link href="/lab" className="ext-link">
           {t('backToList')}
@@ -79,6 +79,12 @@ export default async function LabDetailPage({
               <p className="page-desc">{labSummaryLabel(report, l)}</p>
             )}
 
+          </>
+        )}
+      </div>
+
+      {report && (
+          <>
             {(report.sections_json ?? []).map((s, i) => {
               const text = sectionText(s);
               if (!text) return null;
@@ -96,10 +102,9 @@ export default async function LabDetailPage({
               </section>
             )}
           </>
-        )}
+      )}
 
-        <PoweredByStatory />
-      </div>
+      <PoweredByStatory />
     </main>
   );
 }

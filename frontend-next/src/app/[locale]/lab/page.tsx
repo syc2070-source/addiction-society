@@ -6,6 +6,7 @@ import { fetchReports, type Report } from '@/lib/api';
 import PoweredByStatory from '@/components/PoweredByStatory';
 import { labSummaryLabel, reportTitleLabel } from '@/lib/enLabels';
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /**
  * 분석실 (/lab) — statory 프록시(GET /api/reports) 결과물의 전시장.
@@ -34,9 +35,9 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
   const title = (r: Report) => reportTitleLabel(r, l);
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t('kicker')}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
       </div>

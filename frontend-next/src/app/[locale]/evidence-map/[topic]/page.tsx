@@ -99,15 +99,15 @@ export default async function EvidenceMapTopicPage({
 
   if (!m) {
     return (
-      <main className="page-container">
+      <main className="page-container page-boxes">
         <div className="page-header">
           <div className="page-kicker">{t('kicker')}</div>
           <h1 className="page-title">{topic}</h1>
           <p className="status-note">{t('pending')}</p>
+          <Link href="/evidence-map" className="ext-link">
+            {t('back')}
+          </Link>
         </div>
-        <Link href="/evidence-map" className="ext-link">
-          {t('back')}
-        </Link>
       </main>
     );
   }
@@ -119,7 +119,7 @@ export default async function EvidenceMapTopicPage({
     c === null ? null : t('cited', { count: fmt(c) });
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
         <div className="page-kicker">{t('kicker')}</div>
         <h1 className="page-title">{evidenceTitle(m, locale)}</h1>
@@ -182,7 +182,7 @@ export default async function EvidenceMapTopicPage({
         </section>
       )}
 
-      <div className={styles.two}>
+      <div className={`page-split ${styles.two}`}>
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>{t('instruments')}</h2>
           <PairList items={m.instruments} locale={locale} />
@@ -202,7 +202,7 @@ export default async function EvidenceMapTopicPage({
         )}
       </section>
 
-      <div className={styles.two}>
+      <div className={`page-split ${styles.two}`}>
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>
             {t('corePapers', { count: Math.min(10, m.corePapers.length) })}
@@ -284,6 +284,7 @@ export default async function EvidenceMapTopicPage({
         </section>
       )}
 
+      <div>
       <p className={styles.sourceLine}>
         {t('sourceLine', { date: (m.generatedAt ?? '').slice(0, 10) || '—' })}
         {m.source ? ` · ${m.source}` : ''}
@@ -291,6 +292,7 @@ export default async function EvidenceMapTopicPage({
       <Link href="/evidence-map" className="ext-link">
         {t('back')}
       </Link>
+      </div>
     </main>
   );
 }

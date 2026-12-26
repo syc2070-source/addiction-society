@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { fieldFocus, type FieldFocus } from '@/lib/countryFocus';
+import { useLayoutEffect, useReducer, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { EARLY_STYLE_ID, earlyFieldScript, fieldFocus, type FieldFocus } from '@/lib/countryFocus';
 import styles from '../countries.module.css';
 
 /**
@@ -11,6 +11,8 @@ import styles from '../countries.module.css';
  *   - 그 분야에 이 나라 자료가 없으면 맨 위에 알리고 다른 분야를 모두 펼친다.
  *   - 분야가 없으면(나라 목록 · 바깥 고리) 모든 분야를 펼친다.
  * 페이지는 빌드 때 지은 정적 파일이라 주소의 물음표 뒤는 브라우저에서만 읽는다 — 서버가 지은 것은 「모두 펼침」이다.
+ * 그래서 처음 그려지기 전에 짧은 글(earlyFieldScript)이 주소를 읽어 고른 분야만 펼친 꾸밈을 붙이고(SOC-ADDICT-4 ■5),
+ * 화면이 깨어나 주소대로 다시 그린 바로 그때 그 꾸밈을 뗀다 — 모두 펼친 모습은 한 번도 보이지 않는다.
  * 분야의 속(표)은 서버가 지은 것을 그대로 받는다(접혀도 문서에는 남는다).
  */
 
@@ -50,6 +52,12 @@ export default function FieldSections({ sections, labels }: { sections: FieldSec
     query,
     sections.map((s) => ({ code: s.code, rows: s.rows })),
   );
+  // 깨어날 때(서버가 지은 「모두 펼침」)와 지구본에서 넘어온 순간, 화면에 그려지기 전에 주소를 다시 읽는다
+  const [, reread] = useReducer((n: number) => n + 1, 0);
+  useLayoutEffect(() => {
+    if (search() !== query) reread();
+    else document.getElementById(EARLY_STYLE_ID)?.remove();
+  }, [query]);
   // 손으로 펼치거나 접은 것 — 분야를 바꾸면 처음으로
   const [manual, setManual] = useState<{
     key: string;
@@ -60,7 +68,7 @@ export default function FieldSections({ sections, labels }: { sections: FieldSec
   const root = useRef<HTMLDivElement>(null);
 
   // 지구본에서 고른 지표의 줄에 표시(그 줄은 서버가 지은 표 안에 있다)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
     const marked: Element[] = [];
@@ -90,11 +98,17 @@ export default function FieldSections({ sections, labels }: { sections: FieldSec
   const count = (n: number) => labels.count.replace('{n}', String(n));
 
   return (
-    <div ref={root}>
+    <div ref={root} className={styles.fields} data-fields>
+      <script
+        type={typeof window === 'undefined' ? 'text/javascript' : 'text/plain'}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: earlyFieldScript(sections.map((s) => ({ code: s.code, rows: s.rows }))) }}
+      />
       <nav className={styles.fieldNav} aria-label={labels.nav}>
         <button
           type="button"
           className={styles.fieldButton}
+          data-field-button=""
           aria-pressed={focus.field === null}
           onClick={() => choose(null)}
         >
@@ -105,6 +119,7 @@ export default function FieldSections({ sections, labels }: { sections: FieldSec
             key={s.code}
             type="button"
             className={styles.fieldButton}
+            data-field-button={s.code}
             aria-pressed={focus.field === s.code}
             onClick={() => choose(s.code)}
           >
@@ -113,11 +128,9 @@ export default function FieldSections({ sections, labels }: { sections: FieldSec
           </button>
         ))}
       </nav>
-      {focus.missing && (
-        <p className={styles.notice} role="status" data-field-missing>
-          {labels.none}
-        </p>
-      )}
+      <p className={styles.notice} role="status" data-field-missing hidden={!focus.missing}>
+        {labels.none}
+      </p>
       {ordered.map((s) => {
         const shown = isOpen(s.code);
         return (
@@ -136,19 +149,20 @@ export default function FieldSections({ sections, labels }: { sections: FieldSec
                 aria-controls={`field-${s.code}`}
                 onClick={() => toggle(s.code)}
               >
-                <span className={styles.fieldMark} aria-hidden="true">
+                <span className={styles.fieldMark} data-mark aria-hidden="true">
                   {shown ? '−' : '+'}
                 </span>
                 <span>{s.label}</span>
                 <span className={styles.fieldRows}>{count(s.rows)}</span>
               </button>
             </h2>
-            <div id={`field-${s.code}`} hidden={!shown}>
+            <div id={`field-${s.code}`} data-field-body hidden={!shown}>
               {s.body}
             </div>
           </section>
         );
       })}
+      <span data-fields-end hidden />
     </div>
   );
 }

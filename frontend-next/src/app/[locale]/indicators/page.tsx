@@ -4,7 +4,9 @@ import type { AppLocale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { fetchIndicators } from '@/lib/api';
 import { definitionLabel, unitLabel } from '@/lib/enLabels';
+import { ADDICTION_TYPES, indicatorType } from '@/lib/addictionTypes';
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /** 지표 목록 (/indicators) — 블루프린트 제2장: "숫자는 무엇인가". 지표당 1페이지(SEO). */
 
@@ -30,13 +32,19 @@ export default async function IndicatorsPage({
 
   const t = await getTranslations('indicatorsPage');
   const tc = await getTranslations('common');
+  // 안에서 쓰는 분야 부호 대신 중독 유형의 이름으로 묶는다 — 유형마다 칸 하나(SOC-ADDICT-4 ■4 · ■7)
+  const ta = await getTranslations('addictionType');
   const tn = await getTranslations('countries');
   const result = await fetchIndicators({ domain });
 
+  const groups = [...ADDICTION_TYPES, null]
+    .map((type) => ({ type, items: (result?.data ?? []).filter((i) => indicatorType(i.code) === type) }))
+    .filter((g) => g.items.length > 0);
+
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t('kicker')}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
         {/* SOC-ADDICT-1 ■3: 지표 쪽에서 나라 목록으로 가는 길 하나 */}
@@ -52,15 +60,17 @@ export default async function IndicatorsPage({
       ) : result.data.length === 0 ? (
         <p className="status-note">{tc('collectingEmpty')}</p>
       ) : (
+        groups.map((g) => (
+        <section key={g.type ?? 'other'}>
+        {g.type && <h2 className="group-heading">{ta(g.type)}</h2>}
         <div className="list-grid">
-          {result.data.map((ind) => (
+          {g.items.map((ind) => (
             <Link
               key={ind.id}
               href={`/indicators/${ind.code}`}
               className="list-item"
             >
               <div className="list-item-meta">
-                <span className="tag tag-org">{ind.domain}</span>
                 {ind.unit && <span className="tag">{unitLabel(ind.unit, l)}</span>}
                 {typeof ind.observationCount === 'number' && (
                   <span>{t('obsCount', { count: ind.observationCount })}</span>
@@ -78,6 +88,8 @@ export default async function IndicatorsPage({
             </Link>
           ))}
         </div>
+        </section>
+        ))
       )}
     </main>
   );

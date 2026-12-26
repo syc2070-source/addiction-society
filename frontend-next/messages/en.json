@@ -18,7 +18,9 @@
     "research": "Research",
     "recovery": "Recovery",
     "addictionNews": "Addiction News ↗",
-    "countries": "Countries"
+    "countries": "Countries",
+    "main": "Main",
+    "menu": "Menu"
   },
   "footer": {
     "tagline": "A data observatory reading addiction as a structural signal of society",
@@ -441,7 +443,7 @@
     "koreanTag": "(Korean)",
     "sourceLink": "Source",
     "sourceUnknown": "Source not stated",
-    "yearUnknown": "Year not stated",
+    "yearUnknown": "Reference year not stated",
     "policyLine": "Policy summary · {n} of {total} items have a value",
     "policyNone": "Policy summary · no official figure",
     "cardsHead": "Research cards on this site",

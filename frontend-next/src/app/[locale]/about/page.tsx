@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /** 소개 (/about) — 발행처 명칭·주소 + 플레이스홀더. 상세 소개문은 후속. */
 
@@ -22,9 +23,9 @@ export default async function AboutPage({
   const t = await getTranslations('aboutPage');
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t('kicker')}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
       </div>
 

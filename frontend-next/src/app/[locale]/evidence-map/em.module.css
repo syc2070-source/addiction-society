@@ -135,7 +135,6 @@
   color: var(--text-muted);
   border-top: 0.5px solid var(--border);
   padding-top: var(--space-2);
-  margin-top: var(--space-4);
 }
 
 .cards {

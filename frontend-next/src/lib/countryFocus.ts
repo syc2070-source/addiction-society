@@ -45,3 +45,41 @@ export function fieldFocus(search: string, sections: Array<{ code: string; rows:
   }
   return { field: hit.code, indicator: q.get('ind') || null, missing: false, order: [hit.code, ...rest], open: [hit.code] };
 }
+
+/** 처음 그려지기 전에 붙이는 꾸밈의 자리(<style> 의 id) — 화면이 주소를 읽고 나면 FieldSections 가 뗀다 */
+export const EARLY_STYLE_ID = 'field-early';
+const IND = '__IND__';
+
+/**
+ * 처음 그려질 때부터 고른 분야만 펼쳐져 보이게 하는 꾸밈 (SOC-ADDICT-4 ■5) — 분야마다 한 벌.
+ * 서버가 지은 것은 「모두 펼침」이라, 브라우저가 화면을 깨울 때까지 이 꾸밈이 fieldFocus 와 같은 모습을 만든다.
+ * 무엇을 펼치고 어떤 차례로 놓는지는 fieldFocus 가 정한다(규칙은 하나).
+ * 문서가 다 읽히기 전([data-fields-end] 가 아직 없을 때)에는 고르지 않은 칸을 감춘다 — 위로 끼어들며 밀리지 않게.
+ */
+export function earlyFieldCss(sections: Array<{ code: string; rows: number }>): Record<string, string> {
+  const root = '[data-fields]';
+  const box = (code: string) => `${root}>[data-field="${code}"]`;
+  return Object.fromEntries(
+    sections.map(({ code }) => {
+      const f = fieldFocus(`?field=${encodeURIComponent(code)}`, sections);
+      const closed = sections.filter((s) => !f.open.includes(s.code)).map((s) => s.code);
+      const css = [
+        `${box(code)}{order:-1}`,
+        `${root}:not(:has(>[data-fields-end]))>section:not([data-field="${code}"]){visibility:hidden}`,
+        ...closed.map((c) => `${box(c)}>[data-field-body]{display:none}${box(c)} [data-mark]{font-size:0}${box(c)} [data-mark]::before{content:"+";font-size:1.125rem}`),
+        `${root} [data-field-button]{background:var(--card-bg);border-color:var(--border);color:var(--text-main)}`,
+        `${root} [data-field-button="${code}"]{background:var(--primary);border-color:var(--primary);color:#fff}`,
+        f.missing
+          ? `${root}>[data-field-missing]{display:block}`
+          : `${box(code)}{border:2px solid var(--primary)}${box(code)} tr[data-ind="${IND}"] [data-picked-mark]{display:inline-block}${box(code)} tr[data-ind="${IND}"]>*{background:var(--primary-soft)}`,
+      ];
+      return [code, css.join('')];
+    }),
+  );
+}
+
+/** 분야 칸보다 앞에 놓는 짧은 글 — 주소의 분야가 이 페이지에 있을 때만 꾸밈을 붙인다(목록에 없는 말과 수가 아닌 지표 번호는 버린다) */
+export function earlyFieldScript(sections: Array<{ code: string; rows: number }>): string {
+  const map = JSON.stringify(earlyFieldCss(sections)).replace(/</g, '\\u003c');
+  return `(function(){try{var m=${map},q=new URLSearchParams(location.search),f=q.get("field"),i=q.get("ind")||"";if(!f||!Object.prototype.hasOwnProperty.call(m,f))return;var s=document.createElement("style");s.id="${EARLY_STYLE_ID}";s.textContent=m[f].split("${IND}").join(/^[0-9]+$/.test(i)?i:"none");document.head.appendChild(s)}catch(e){}})()`;
+}

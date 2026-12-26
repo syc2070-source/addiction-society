@@ -4,6 +4,7 @@ import type { AppLocale } from '@/i18n/routing';
 import { fetchTimeline, type TimelineEvent } from '@/lib/api';
 import { broadcastLineLabels, orgLabel } from '@/lib/enLabels';
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /** 관측소 활동 연대기 (/timeline) — 감지·감시 이력(source_events)을 시간순으로.
  *  발표달력이 "언제 나올까"라면 연대기는 "언제 무엇이 일어났나"의 집적. */
@@ -34,9 +35,9 @@ export default async function TimelinePage({
   const fmt = (iso: string) => iso.slice(0, 10);
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t('kicker')}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
       </div>

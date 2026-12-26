@@ -18,7 +18,9 @@
     "research": "연구자료",
     "recovery": "회복자원",
     "addictionNews": "중독뉴스 ↗",
-    "countries": "나라"
+    "countries": "나라",
+    "main": "주 메뉴",
+    "menu": "메뉴"
   },
   "footer": {
     "tagline": "중독을 사회 구조의 시그널로 읽는 데이터 관측소",
@@ -28,7 +30,7 @@
     "about": "소개"
   },
   "aboutPage": {
-    "kicker": "About",
+    "kicker": "소개",
     "title": "소개",
     "orgName": "라파중독연구소",
     "addressLabel": "주소",
@@ -36,7 +38,7 @@
     "placeholder": "상세 소개 준비 중입니다."
   },
   "timelinePage": {
-    "kicker": "Activity Timeline",
+    "kicker": "활동 연대기",
     "title": "관측소 활동 연대기",
     "desc": "언제 어느 기관이 무엇을 발표·갱신했는지 감지 이력을 시간순으로 봅니다. 발표 달력이 예정이라면, 연대기는 실제 일어난 기록입니다.",
     "publishedAt": "발간 {date}",
@@ -60,7 +62,7 @@
     "notRelease": "발간 아님"
   },
   "indicatorsPage": {
-    "kicker": "Indicators",
+    "kicker": "지표",
     "title": "지표",
     "desc": "중독 관련 핵심 지표를 정의·출처와 함께 봅니다. 모든 수치에는 원본 딥링크가 붙습니다.",
     "obsCount": "관측치 {count}건",
@@ -82,7 +84,7 @@
     "comparabilityWarning": "⚠️ 회차마다 조사대상이 달라 연도 간 직접 비교에는 주의가 필요합니다. 선의 오르내림이 실제 변화가 아닐 수 있습니다."
   },
   "labPage": {
-    "kicker": "Analysis Lab",
+    "kicker": "분석실",
     "title": "분석실",
     "desc": "statory 엔진으로 분석한 중독 데이터 결과물의 전시장입니다.",
     "sections": "섹션 {count}개",
@@ -102,7 +104,7 @@
     "unavailable": "데이터를 불러오지 못했습니다 — 수집 중"
   },
   "sources": {
-    "kicker": "Data Sources",
+    "kicker": "자료 출처",
     "title": "데이터 관측소 · 소스 레지스트리",
     "desc": "국제·미국·한국 기관의 중독 관련 정기 발간물 {total}건을 추적합니다. 발간 임박순으로 정렬됩니다.",
     "searchPlaceholder": "검색: 제목, 기관",
@@ -141,7 +143,7 @@
     }
   },
   "calendarPage": {
-    "kicker": "Publication Calendar",
+    "kicker": "발표 일정",
     "title": "발표 캘린더",
     "desc": "다음 발표가 예정된 소스를 월별로 정리합니다. ★는 기사화 우선순위(한국·1차 소스)입니다.",
     "month": "{year}년 {month}월",
@@ -161,13 +163,13 @@
     "star": "★ 기사화 우선"
   },
   "policyPage": {
-    "kicker": "Policy Documents",
+    "kicker": "정책문서",
     "title": "정책문서",
     "desc": "국가별 중독 정책 문서를 수집·분류합니다.",
     "searchPlaceholder": "검색: 제목, 국가, 내용"
   },
   "researchPage": {
-    "kicker": "Research",
+    "kicker": "연구자료",
     "title": "연구자료",
     "desc": "중독 관련 학술 연구를 메타데이터·요약과 함께 정리합니다.",
     "searchPlaceholder": "검색: 제목, 저자, 키워드",
@@ -181,7 +183,7 @@
     }
   },
   "recoveryPage": {
-    "kicker": "Recovery Resources",
+    "kicker": "회복자원",
     "title": "회복자원",
     "desc": "상담센터, 자조모임, 핫라인 등 회복을 위한 자원을 정리합니다.",
     "searchPlaceholder": "검색: 이름, 주소, 설명",
@@ -441,7 +443,7 @@
     "koreanTag": "(한국어)",
     "sourceLink": "출처",
     "sourceUnknown": "출처 미상",
-    "yearUnknown": "해 미상",
+    "yearUnknown": "기준 해 표기 없음",
     "policyLine": "정책 요약 · 항목 {total}개 가운데 값이 있는 것 {n}개",
     "policyNone": "정책 요약 · 공식 수 없음",
     "cardsHead": "이 사이트의 연구 카드",
@@ -459,7 +461,7 @@
     "pickedMark": "지구본에서 고른 지표"
   },
   "evidenceMap": {
-    "kicker": "Evidence Map",
+    "kicker": "근거 지도",
     "title": "근거 지도",
     "desc": "주제별로 지금까지 나온 연구를 셉니다 — 연도별 편수, 연구 설계, 척도, 핵심 논문과 리뷰, 원문 확보 정도.",
     "listEmpty": "준비 중인 주제가 없습니다.",

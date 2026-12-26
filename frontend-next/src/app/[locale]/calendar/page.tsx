@@ -9,6 +9,7 @@ import {
 } from "@/lib/api";
 import { orgLabel } from "@/lib/enLabels";
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /**
  * 발표 캘린더 (/calendar) — 기존 SourceCalendar.tsx 이식.
@@ -85,9 +86,9 @@ export default async function CalendarPage({
   const failed = scheduled === null && all === null;
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t("kicker")}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t("title")}</h1>
         <p className="page-desc">{t("desc")}</p>
       </div>
@@ -99,7 +100,7 @@ export default async function CalendarPage({
       ) : (
         <>
           {monthKeys.map((mk) => (
-            <div key={mk} style={{ marginBottom: "var(--space-3)" }}>
+            <section key={mk}>
               <h2 className="group-heading">{monthLabel(mk)}</h2>
               <div className="list-grid">
                 {groups[mk].map((s) => (
@@ -126,12 +127,12 @@ export default async function CalendarPage({
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           ))}
 
           {/* 지난 예정 · 미확인 (SOC-R3) — 없으면 줄을 숨긴다 */}
           {missed && missed.length > 0 && (
-            <div style={{ marginTop: "var(--space-2)" }}>
+            <section>
               <h2 className="group-heading">{t("missedGroup")}</h2>
               <p className="page-desc">{t("missedDesc")}</p>
               <div className="list-grid">
@@ -173,12 +174,12 @@ export default async function CalendarPage({
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
           {/* 미정 그룹 (next_expected_at null — irregular 및 발표시점 미상) */}
           {undated.length > 0 && (
-            <div style={{ marginTop: "var(--space-2)" }}>
+            <section>
               <h2 className="group-heading">{t("undatedGroup")}</h2>
               <div className="list-grid">
                 {undated.map((s) => (
@@ -205,7 +206,7 @@ export default async function CalendarPage({
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           )}
         </>
       )}

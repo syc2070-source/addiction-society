@@ -17,6 +17,7 @@ import {
 } from '@/lib/addictStore';
 import { fieldToken } from '@/lib/countryFocus';
 import { countriesModel, countryNameOf, labelText, unitText } from '@/lib/countryPages';
+import { legalStatusNote } from '@/lib/legalStatusNote';
 import { selfAlternates } from '@/lib/pageMeta';
 import { TILE_TYPES, loadStatoryExport } from '@/lib/statoryEvidence';
 import styles from '../countries.module.css';
@@ -115,7 +116,7 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
   };
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
         <p>
           <Link href="/countries">{t('back')}</Link>
@@ -170,7 +171,7 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                           <>
                             {view.rows.length > 0 && (
                               <div className={styles.tableWrap}>
-                                <table className={styles.table}>
+                                <table className={styles.table} role="table">
                                   <thead>
                                     <tr>
                                       <th scope="col">{t('colIndicator')}</th>
@@ -185,14 +186,15 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                                     {view.rows.map((i, k) => {
                                       const v = valueText(i, locale);
                                       const unit = unitText(i.unit, locale);
+                                      const note = legalStatusNote(i, locale);
                                       return (
                                         <tr key={`${i.code}-${k}`} data-ind={indId.get(`${field}\u0000${layer}\u0000${i.code}`)}>
                                           <th scope="row">
-                                            <span className={styles.pickedMark}>{t('pickedMark')}</span>
+                                            <span className={styles.pickedMark} data-picked-mark>{t('pickedMark')}</span>
                                             {indicatorName(i, locale)}
                                             {i.our_reading && <span className={styles.reading}>{t('ourReading')}</span>}
                                           </th>
-                                          <td className={styles.value}>
+                                          <td className={styles.value} data-label={t('colValue')}>
                                             {v === null ? (
                                               <span className={styles.none}>{t('noOfficial')}</span>
                                             ) : v === 'korean' ? (
@@ -203,11 +205,16 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                                                 {unit && <span className={styles.unit}> {unit}</span>}
                                               </>
                                             )}
+                                            {note && (
+                                              <span className={styles.valueNote}>
+                                                {note}
+                                              </span>
+                                            )}
                                           </td>
-                                          <td>{i.year ?? t('yearUnknown')}</td>
-                                          {showPopulation && <td>{textCell(i.population)}</td>}
-                                          <td>{sourceCell(i)}</td>
-                                          {showMeasures && <td>{textCell(i.measures)}</td>}
+                                          <td data-label={t('colYear')}>{i.year ?? t('yearUnknown')}</td>
+                                          {showPopulation && <td data-label={t('colPopulation')}>{textCell(i.population)}</td>}
+                                          <td data-label={t('colSource')}>{sourceCell(i)}</td>
+                                          {showMeasures && <td data-label={t('colMeasures')}>{textCell(i.measures)}</td>}
                                         </tr>
                                       );
                                     })}
@@ -274,10 +281,14 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
         <p className={styles.hint}>{t('evidenceNote')}</p>
       </section>
 
-      {country && country.not_carried_indicators > 0 && (
-        <p className={styles.hint}>{t('notCarriedCountry', { n: fmt(country.not_carried_indicators) })}</p>
+      {((country && country.not_carried_indicators > 0) || koreanNotes) && (
+        <div>
+          {country && country.not_carried_indicators > 0 && (
+            <p className={styles.hint}>{t('notCarriedCountry', { n: fmt(country.not_carried_indicators) })}</p>
+          )}
+          {koreanNotes && <p className={styles.hint}>{t('koreanNotes')}</p>}
+        </div>
       )}
-      {koreanNotes && <p className={styles.hint}>{t('koreanNotes')}</p>}
     </main>
   );
 }

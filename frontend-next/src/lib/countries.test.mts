@@ -553,7 +553,7 @@ test('globe list: per field — all countries first, then indicators by country 
     countries: [
       raw('KOR', [
         cell('alcohol', [ind('rare', { name_en: 'Rare', value: 1 }), ind('wide', { name_en: 'Wide', value: 2 })]),
-        cell('gambling', [ind('g_kor', { name_en: 'G Korea', value: 5, population: 'Nevada 주만(미국 전국이 아님)' })]),
+        cell('gambling', [ind('g_kor', { name_en: 'G Korea', value: 5, population: '일부만 잰 값 — Nevada 주만' })]),
       ]),
       raw('USA', [cell('alcohol', [ind('wide', { name_en: 'Wide', value: 3 })]), cell('gambling', [ind('g_usa', { name_en: 'G USA', value: 7 })])]),
       raw('JPN', [cell('alcohol', [ind('wide', { name_en: 'Wide', value: 4 }), ind('mid', { name_en: 'Mid', value: 4 })])]),
@@ -565,7 +565,7 @@ test('globe list: per field — all countries first, then indicators by country 
   // 한 나라만 가진 지표는 그 나라를 적는다 · 좁은 범위가 적힌 값은 셋째 칸에 그 글
   assert.equal(index.indicators.find((i) => i.code === 'g_kor')?.only, 'KOR');
   assert.equal(index.indicators.find((i) => i.code === 'wide')?.only, null);
-  assert.deepEqual(values.find((v) => v.body.code === 'g_kor')?.body.values, { KOR: [5, 2022, 'Nevada 주만(미국 전국이 아님)'] });
+  assert.deepEqual(values.find((v) => v.body.code === 'g_kor')?.body.values, { KOR: [5, 2022, '일부만 잰 값 — Nevada 주만'] });
   assert.deepEqual(values.find((v) => v.body.code === 'g_usa')?.body.values, { USA: [7, 2022] });
   const text = {
     cardsGroup: 'Cards',
@@ -604,29 +604,9 @@ test('globe list: per field — all countries first, then indicators by country 
   assert.deepEqual(cov.fields.map((f) => [f.label, f.countries, f.filling]), [['Alcohol', 4, false], ['Gambling', 2, false]]);
 });
 
-test('partial scope: one state, one licensed group, one body, part of a year, one branch — and nothing else', () => {
-  for (const s of [
-    'Nevada 주만(미국 전국이 아님) · 회계연도 2026',
-    '브라질 · 고정 배당 베팅의 허가 업체만 · 2025년 한 해',
-    '필리핀 · PAGCOR 한 기관 · 2025년',
-    '마카오 · 2026년 1~3분기 누계(한 해 전체가 아님)',
-    'Great Britain(북아일랜드는 이 기관의 범위가 아니다)',
-    'Great Britain · 기준일 원문 31/03/2026p',
-    '남아프리카공화국 · 회계연도 FY2025/26 · 갈래: Casinos',
-    '中央競馬(JRA · 전국 10개 경마장)',
-    'Country: X | Sex: Total | Coverage: Sub-national coverage. Data relates to',
-  ]) {
-    assert.equal(partialScope(s), s, s);
-  }
-  for (const s of [
-    null,
-    '',
-    '15세 이상 · 남녀 합(SEX_BTSX)',
-    '호주 전체(AUSTRALIA 칸 · 주와 준주의 합) · 회계연도 2024–25',
-    '계(일곱 업종 합)',
-    '남아프리카공화국 · 회계연도 FY2025/26 · 갈래: Total(네 갈래 합)',
-    'Country: Libya | Sex: Total | Reference year(원문): 2021',
-  ]) {
+test('partial scope: the marker of the data file, at the start of the text, and nothing else', () => {
+  assert.equal(partialScope('일부만 잰 값 — Nevada 주만'), '일부만 잰 값 — Nevada 주만');
+  for (const s of [null, '', '나라 전체', 'Nevada 주만(미국 전국이 아님)', '카지노 · 일부만 잰 값', '갈래: Casinos']) {
     assert.equal(partialScope(s), null, String(s));
   }
 });

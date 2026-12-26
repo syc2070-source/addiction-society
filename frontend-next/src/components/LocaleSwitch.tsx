@@ -9,7 +9,7 @@ export default function LocaleSwitch() {
   const locale = useLocale();
 
   return (
-    <nav className="locale-switch" aria-label="Language">
+    <nav className="locale-switch" aria-label={locale === 'en' ? 'Language' : '언어'}>
       <Link
         href={pathname}
         locale="ko"

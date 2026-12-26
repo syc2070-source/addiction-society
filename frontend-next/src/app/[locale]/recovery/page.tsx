@@ -10,6 +10,7 @@ import {
   recoveryNameLabel,
 } from "@/lib/enLabels";
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /** 회복자원 목록 (/recovery) — 카드 + 검색 수준 이식 */
 
@@ -42,9 +43,9 @@ export default async function RecoveryPage({
   const typeLabel = (type: string) => (th.has(type) ? th(type) : type);
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t("kicker")}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t("title")}</h1>
         <p className="page-desc">{t("desc")}</p>
       </div>

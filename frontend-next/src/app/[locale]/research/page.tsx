@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { fetchResearch } from '@/lib/api';
 import ListPagination from '@/components/ListPagination';
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /** 연구자료 목록 (/research) — 카드 + 검색 수준 이식 */
 
@@ -32,9 +33,9 @@ export default async function ResearchPage({
   const totalPages = result ? Math.ceil(result.total / result.limit) : 0;
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t('kicker')}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
       </div>

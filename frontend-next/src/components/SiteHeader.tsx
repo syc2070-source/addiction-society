@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import HeaderMenu from './HeaderMenu';
 import LocaleSwitch from './LocaleSwitch';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 
@@ -25,7 +26,8 @@ export default async function SiteHeader() {
           />
         </Link>
 
-        <nav className="site-nav" aria-label="Main">
+        <HeaderMenu label={t('menu')}>
+        <nav id="site-nav" className="site-nav" aria-label={t('main')}>
           <span className="nav-group">
             <span className="nav-group-label">{t('groupData')}</span>
             <Link href="/sources">{t('sources')}</Link>
@@ -60,6 +62,7 @@ export default async function SiteHeader() {
             {t('addictionNews')}
           </a>
         </nav>
+        </HeaderMenu>
 
         <LocaleSwitch />
       </div>

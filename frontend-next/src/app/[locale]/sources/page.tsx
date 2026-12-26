@@ -4,6 +4,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { fetchSources, type Source } from "@/lib/api";
 import { orgLabel } from "@/lib/enLabels";
 import { selfAlternates } from '@/lib/pageMeta';
+import PageKicker from '@/components/PageKicker';
 
 /**
  * 소스 지도 (/sources) — 기존 SourceList.tsx 기능 동등 이식.
@@ -67,9 +68,9 @@ export default async function SourcesPage({
   const subtitle = (s: Source) => (l === "en" ? s.titleKo : s.titleEn);
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       <div className="page-header">
-        <div className="page-kicker">{t("kicker")}</div>
+        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t("title")}</h1>
         <p className="page-desc">{t("desc", { total: result?.total ?? 0 })}</p>
       </div>

@@ -33,7 +33,7 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
   const groups = byContinent(model.rows);
 
   return (
-    <main className="page-container">
+    <main className="page-container page-boxes">
       {/* 맨 위 칸: 왼쪽 제목과 고르는 칸 · 오른쪽 지구본 — 지구본 전체가 첫 화면에 든다(SOC-ADDICT-3 ■6) */}
       <section aria-label={t('globeTitle')} className={styles.top}>
         <div className={styles.topText}>

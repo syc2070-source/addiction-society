@@ -242,17 +242,12 @@ export function parseStore(body: unknown): ParsedStore | null {
 }
 
 /**
- * 「대상」 글에 범위가 좁다고 적힌 값인가 (SOC-ADDICT-2 ■4 — 지구본이 「일부만 잰 값」이라고 알린다).
- * 낱말 규칙뿐이다(풀이 · 모델 0): 주 하나(「주만」) · 허가 업체만 · 한 기관 · 「아님/아니다」(전국 · 한 해 전체가 아님) ·
- * 갈래 하나(「갈래: 」 뒤가 Total 이 아님) · 경마만(競馬) · Great Britain(영국 전체가 아님) ·
- * UNODC 의 Coverage 칸에 일부 지역 · 일부 시설이라고 적힌 것. 규칙에 안 걸리는 좁은 범위는 놓친다.
+ * 자료 파일이 스스로 붙인 표시 — 「대상」이 이 말로 시작하면 일부만 잰 값이다(지구본이 알리고 색 묶음에서 뺀다).
+ * 이 표시만 쓴다. 「대상」 글의 낱말을 보고 짐작하던 옛 규칙은 SOC-ADDICT-4 ■3 에서 뺐다.
  */
-const PARTIAL =
-  /주만|업체만|한 기관|아님|아니다|갈래: (?!Total)|競馬|Great Britain|Coverage: [^|]*(sub-?national|infranationale|uniquement|facilit|regions)/i;
-/** 자료 파일이 스스로 붙인 표시 — 「대상」이 이 말로 시작하면 일부만 잰 값이다(SOC-ADDICT-3 ■3) */
 export const PARTIAL_PREFIX = '일부만 잰 값';
 export const partialScope = (population: string | null | undefined): string | null =>
-  population && (population.startsWith(PARTIAL_PREFIX) || PARTIAL.test(population)) ? population : null;
+  population && population.startsWith(PARTIAL_PREFIX) ? population : null;
 
 /**
  * 글자 값을 색으로 가르는 지표의 값 갈래(SOC-ADDICT-3 ■3 — 온라인 도박의 법적 지위).
@@ -319,7 +314,7 @@ export interface StoreIndex {
 
 /**
  * 지표 하나의 나라별 값 — ISO3 → [수, 해 또는 null] 또는 [수, 해 또는 null, 대상 글]. 갈래 지표는 수 자리에 갈래 표(STATUS_KEY).
- * 셋째 칸은 그 값의 「대상」에 좁은 범위가 적혀 있을 때만(partialScope) — 지구본이 「일부만 잰 값」이라고 알린다.
+ * 셋째 칸은 그 값의 「대상」이 「일부만 잰 값」으로 시작할 때만(partialScope) — 지구본이 「일부만 잰 값」이라고 알린다.
  * 한 나라에 줄이 여럿이면 해가 가장 늦은 줄(같으면 앞 줄).
  */
 export type IndicatorValue = [number | string, number | null] | [number | string, number | null, string];
@@ -545,6 +540,8 @@ export function valueText(i: StoreIndicator, locale: string): string | 'korean' 
   if (locale === 'ko') return i.value_text ?? (i.value !== null ? fmt(i.value) : null);
   if (i.value_text && !HANGUL.test(i.value_text)) return i.value_text;
   if (i.value !== null) return fmt(i.value);
+  // 법적 지위의 다섯 갈래는 영어 이름이 있다(SOC-ADDICT-4 ■8)
+  if (i.value_text && Object.hasOwn(STATUS_EN, i.value_text)) return STATUS_EN[i.value_text];
   return i.value_text ? 'korean' : null;
 }
 
