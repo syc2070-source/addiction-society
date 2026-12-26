@@ -340,7 +340,8 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
               locale={l}
               shapesUrl={GLOBE_SHAPES_URL}
               pointsUrl={GLOBE_POINTS_URL}
-              datasets={world.datasets}
+              // 대문은 가볍게: 분야 전체와 여러 나라가 가진 지표만 싣는다 — 한 나라만 가진 지표는 /countries 의 지구본에 있다
+              datasets={world.datasets.filter((x) => x.bucket !== 'single')}
               linkable={world.linkable}
               labels={world.labels}
             />

@@ -236,7 +236,8 @@ test('built home (ko · en) is v4, carries no sample text, and folds the library
   for (const f of pages) {
     const html = readFileSync(f, 'utf8');
     assert.ok(html.includes('blue-preview'), `${f}: v4 marker`);
-    for (const s of ['견본', 'Sample data', 'Sample card', '(합성)', 'synthetic', 'evidence_export']) {
+    // 견본 카드의 표식은 「(synthetic)」 — 낱말만으로는 보지 않는다: 대문 지구본의 지표 이름(UNODC 「synthetic opioids」)에 같은 낱말이 있다(SOC-ADDICT-2)
+    for (const s of ['견본', 'Sample data', 'Sample card', '(합성)', '(synthetic)', 'evidence_export']) {
       assert.ok(!html.includes(s), `${f}: ${s}`);
     }
     // 구간 글은 본 글(messages)에 있어 스크립트 짐에는 실린다 — 화면에 보이는 글만 본다(en 관문과 같은 잣대)
