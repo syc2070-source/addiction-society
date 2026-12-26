@@ -19,7 +19,7 @@
   /* ── 텍스트 ── */
   --text-main: #28323a; /* 본문 (12.4:1) */
   --text-muted: #575349; /* 보조 (7.3:1) */
-  --text-faint: #7a7568; /* 흐림 (4.4:1 — 장식 라벨 전용, 본문 금지) */
+  --text-faint: #6b665a; /* 흐림 (5.5:1 · 바닥 칸 위 5.1:1 — SOC-ADDICT-3 ■4 에서 4.5:1 위로 올림) */
 
   /* ── 주색: 옅은 슬레이트 블루 ── */
   --primary: #3a5a78; /* (6.9:1) 버튼 배경·강조 */
@@ -30,8 +30,8 @@
 
   /* ── 액센트: 앰버 ── */
   --accent: #c2703d; /* (3.5:1) 선·점용 */
-  --accent-text: #a85c30; /* 소형 텍스트 AA (4.7:1) */
-  --accent-text-soft: #9e5426; /* accent-soft 배경 위 (4.8:1) */
+  --accent-text: #96501f; /* 소형 텍스트 AA (흰 판 6.0:1 · 옅은 파랑 꼬리표 위 5.2:1 — SOC-ADDICT-3 ■4 에서 올림 · 앞 값 #a85c30 은 꼬리표 위 4.31) */
+  --accent-text-soft: #8a4a20; /* accent-soft 배경 위 (5.8:1 — SOC-ADDICT-3 ■4 에서 올림 · 앞 값 #9e5426 은 잰 값 4.31) */
   --accent-soft: #f6ede4;
 
   /* ── 관측소 카드(유일한 어두운 면) ── */
@@ -204,6 +204,13 @@ a {
   }
 }
 
+/* 좁은 화면: 머리 띠와 첫 칸 사이를 줄여 첫 화면에 더 담는다 */
+@media (max-width: 599px) {
+  .content-plate {
+    margin-top: var(--space-2);
+  }
+}
+
 /* ── 공용 레이아웃 (헤더·푸터) ── */
 
 .site-header {
@@ -292,11 +299,14 @@ a {
   font-weight: var(--fw-medium);
 }
 
+/* 바닥도 글 줄기 안의 칸 하나다(SOC-ADDICT-3 ■4 — 화면 끝까지 가는 것은 머리 띠뿐) */
 .site-footer {
-  border-top: 1px solid var(--border);
+  max-width: var(--content-max);
+  width: calc(100% - var(--space-4));
+  margin: 0 auto var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   background: var(--bg-alt);
-  /* 하단 여백은 .content-plate의 margin이 담당한다 (AS-UI-4) */
-  margin-top: 0;
 }
 
 .site-footer-inner {
@@ -342,7 +352,10 @@ a {
 /* ── 파랑 미리보기 쪽 (SOC-R21 ■1 · ■7) ──
  * .blue-preview 표식이 있는 쪽(/preview/home · /evidence/<유형>)에서만: 흰 판·아이보리·종이색 바탕 0.
  * 레이아웃 코드는 그대로 — 변수만 파랑으로 바꾸고 판(plate)을 판 끝까지 편다. 지금 대문에는 표식이 없어 바뀌는 것 0. */
-body:has(.blue-preview) {
+/* 구획 (SOC-ADDICT-3 ■4): 파랑은 화면 끝까지 깔지 않는다. 화면 바탕은 모든 페이지에서 같은 옅은 색(--bg)이고,
+ * 파랑 페이지의 구간은 글 줄기(--content-max) 안의 칸마다 파랑 바탕을 갖는다(칸은 그 페이지의 CSS 가 짓는다).
+ * 변수는 판(plate) 안에서만 파랑으로 바뀐다 — 머리 띠와 바닥 칸은 다른 페이지와 같다. */
+body:has(.blue-preview) .content-plate {
   --bg: var(--blue-deep);
   --bg-alt: var(--blue-deep);
   --card-bg: var(--blue-card);
@@ -351,27 +364,10 @@ body:has(.blue-preview) {
   --text-muted: var(--blue-muted);
   --text-faint: var(--blue-muted);
   --link: var(--blue-link);
-  background: var(--blue-deep);
-}
-
-body:has(.blue-preview) .content-plate {
-  max-width: none;
-  width: 100%;
-  margin: 0;
+  color: var(--blue-text);
   border: 0;
   border-radius: 0;
-  background: var(--blue-0);
-}
-
-body:has(.blue-preview) .site-header {
-  background: var(--blue-deep);
-  backdrop-filter: none;
-}
-
-/* 로고 그림(검정 글자)은 파랑 위에서 흰 글자로 */
-body:has(.blue-preview) .site-logo img,
-body:has(.blue-preview) .footer-brand img {
-  filter: brightness(0) invert(1);
+  background: transparent;
 }
 
 /* 회차별 조사대상 단서 (AS-PDF-RUN) — 추이 차트 아래 각주 */

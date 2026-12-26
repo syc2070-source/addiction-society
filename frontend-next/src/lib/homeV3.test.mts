@@ -243,13 +243,13 @@ test('built home (ko · en) is v4, carries no sample text, and folds the library
     // 구간 글은 본 글(messages)에 있어 스크립트 짐에는 실린다 — 화면에 보이는 글만 본다(en 관문과 같은 잣대)
     const shown = visibleTexts(html);
     if (!real) {
-      for (const s of ['연구는 무엇을 말하나 · Statory', 'What the research says · Statory', '아직 카드 없음', 'No cards yet']) {
+      for (const s of ['연구 자료', 'Research library', '아직 카드 없음', 'No cards yet']) {
         assert.ok(!shown.some((x) => x.includes(s)), `${f}: section should be folded — ${s}`);
       }
     } else {
       // R22 판 2 재실행: 실물이 들어오면 구간이 보인다
       assert.ok(
-        shown.some((x) => x.includes('연구는 무엇을 말하나') || x.includes('What the research says')),
+        shown.some((x) => x.includes('연구 자료') || x.includes('Research library')),
         `${f}: library section should be shown with real cards`,
       );
     }

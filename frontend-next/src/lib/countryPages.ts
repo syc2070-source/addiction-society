@@ -7,6 +7,9 @@
  * 순수 함수(파일을 읽지 않는다) — 읽은 것을 받아 화면 꼴로 바꾼다. 시험이 en 글의 한글 0 을 본다.
  */
 import {
+  STATUS_EN,
+  STATUS_KEY,
+  STATUS_VALUES,
   STORE_VALUES_PATH,
   cardCountsByCountry,
   cardTotal,
@@ -16,6 +19,7 @@ import {
   type StoreIndex,
   type StoreLabel,
 } from './addictStore.ts';
+import { fieldToken } from './countryFocus.ts';
 import { CONTINENTS, WORLD_ISO3, continentOf, toIso2, type ContinentCode } from './countryCodes.ts';
 import { UNIT_EN } from './enLabels.ts';
 import { TILE_TYPES, type EvidenceCard, type TileType } from './statoryEvidence.ts';
@@ -164,6 +168,18 @@ export const STORE_UNIT_EN: Record<string, string> = {
   '십억 필리핀 페소(Php billion)': 'Php billion',
   '미국 달러': 'US dollars',
   '랜드(R)': 'South African rand (R)',
+  '미국 달러(1인당)': 'US$ per person',
+  '건(인구 100명당)': 'subscriptions per 100 people',
+  '백만 칠레 페소': 'million Chilean pesos',
+  '억 위안': '100 million yuan',
+  '십억 체코 코루나': 'billion Czech koruna',
+  '백만 유로': 'million euros',
+  '십억 유로': 'billion euros',
+  '백만 노르웨이 크로네': 'million Norwegian kroner',
+  '백만 뉴질랜드 달러': 'million New Zealand dollars',
+  '천 발보아': 'thousand balboas',
+  '십억 스웨덴 크로나': 'billion Swedish kronor',
+  '십억 미국 달러': 'billion US dollars',
 };
 
 /** 한글 · 한자 · 가나가 없는 글인가(en 화면에 그대로 실을 수 있는 단위) */
@@ -213,8 +229,35 @@ export function fieldCoverage(
  * 지구본이 칠하는 한 벌 — values 가 있으면 바로, url 이면 고를 때 받는다.
  * bucket: all = 그 분야의 자료가 있는 나라 모두(지표 수로 짙기) · many = 두 나라 넘게 가진 지표 · single = 한 나라만 가진 지표
  */
+/**
+ * 갈래 글의 색 (SOC-ADDICT-3 ■3). 넷은 dataviz validate_palette(light · 바탕 #eef2f4 · 모든 쌍) PASS —
+ * 색각 ΔE 8.5 · 정상 16.5. 바탕 대비는 초록 2.5 · 주황 2.84 로 3:1 아래(WARN)여서 범례 글과 누르면 뜨는 글이 같이 간다.
+ * 「규정 없음」은 갈래가 아니라 「정한 것이 없다」는 뜻이라 채도 없는 회색으로 둔다(값 없음의 빗금과는 무늬로 갈린다).
+ */
+export const STATUS_COLORS: Record<string, string> = {
+  허용: '#1baf7a',
+  면허제: '#2a78d6',
+  '국영 독점': '#c44a8a',
+  금지: '#eb6834',
+  '규정 없음': '#8a8f96',
+};
+
+export interface GlobeCategory {
+  /** 값 파일에 든 갈래 표 */
+  value: string;
+  /** 화면 글 */
+  label: string;
+  color: string;
+}
+
 export interface GlobeDataset {
   key: string;
+  /** 분야 표(나라 페이지로 이어 줄 때 주소에 싣는다 — countryFocus.fieldToken) · 연구 카드 벌은 없다 */
+  field?: string;
+  /** 지표 번호(나라 페이지에서 그 줄을 표시한다) */
+  ind?: number;
+  /** 값이 갈래 글인 벌 — 갈래마다 다른 색 */
+  categories?: GlobeCategory[];
   group: string;
   bucket: 'all' | 'many' | 'single';
   /** 고르는 칸의 글(이름 + 나라 수 또는 나라 이름) */
@@ -237,6 +280,8 @@ export interface GlobeText {
   typeLabel: (t: TileType) => string;
   /** 지표 값으로 칠할 때의 풀이(영역 이름을 받는다) */
   latestNote: (layer: string) => string;
+  /** 갈래 글로 칠할 때의 풀이 */
+  categoryNote: string;
   /** 「자료가 있는 나라 모두 (n개 나라)」 */
   allLabel: (n: number) => string;
   /** 범례 머리 — 「알코올 · 자료가 있는 나라」 */
@@ -287,6 +332,7 @@ export function globeDatasets(
       datasets.push({
         // 열쇠는 분야의 차례 번호(분야 부호가 한글이어도 열쇠에 한글이 들지 않게)
         key: `f${fi}`,
+        field: fieldToken(f.code, fi),
         group,
         bucket: 'all',
         label: text.allLabel(allN),
@@ -309,6 +355,17 @@ export function globeDatasets(
         const single = ind.countries === 1;
         datasets.push({
           key: `s${ind.id}`,
+          field: fieldToken(f.code, fi),
+          ind: ind.id,
+          ...(ind.category
+            ? {
+                categories: STATUS_VALUES.map((value) => ({
+                  value: STATUS_KEY[value],
+                  label: locale === 'ko' ? value : STATUS_EN[value],
+                  color: STATUS_COLORS[value],
+                })),
+              }
+            : {}),
           group,
           bucket: single ? 'single' : 'many',
           label: single
@@ -316,7 +373,9 @@ export function globeDatasets(
             : text.manyLabel(name, ind.countries),
           title: `${group} · ${name}`,
           unit: unitText(ind.unit, locale),
-          note: text.latestNote(labelText(index.meta.layers, ind.layer, locale, text.layerN)),
+          note: ind.category
+            ? text.categoryNote
+            : text.latestNote(labelText(index.meta.layers, ind.layer, locale, text.layerN)),
           url: `${STORE_VALUES_PATH}/${ind.id}.json`,
         });
       }

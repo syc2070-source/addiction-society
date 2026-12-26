@@ -222,7 +222,7 @@
   "homeV2": {
     "metaTitle": "홈 v2 미리보기",
     "chartKicker": "한국 · 최근 10년",
-    "chartTitle": "한국의 중독은 10년 동안 어디로 갔나",
+    "chartTitle": "한국의 중독 추이(최근 10년)",
     "chartDesc": "유형마다 대표 국가 지표 하나를 발표된 값 그대로 그렸습니다. 그림마다 눈금이 다릅니다.",
     "scaleRaw": "원 값",
     "scaleIndex": "지수(첫 해 = 100)",
@@ -239,38 +239,38 @@
     "pointUnit": "%p",
     "tileOthers": "지표 {total}개 중 날마다 셋 →",
     "evidenceKicker": "근거",
-    "evidenceTitle": "연구는 지금까지 무엇을 셌나",
+    "evidenceTitle": "연구 자료 현황",
     "evidenceHead": "연구 {studies}편 · 열린 원문 {open}",
     "papersOpen": "논문 보기",
     "timelineKicker": "연대기",
-    "timelineTitle": "최근 발표와 방송 다섯",
+    "timelineTitle": "최근 발표·방송 5건",
     "eventPublished": "발간 감지",
     "eventBroadcast": "방송",
     "timelineMore": "연대기 전체 보기 →",
     "timelineEmpty": "아직 기록된 발표·방송이 없습니다.",
     "recoveryKicker": "회복자원",
-    "recoveryTitle": "도움은 어디에 있나",
+    "recoveryTitle": "회복 지원 기관",
     "recoveryBars": "지역별 곳 수",
     "nextKicker": "다음 발표",
-    "nextTitle": "다음에 나올 것",
+    "nextTitle": "발표 예정",
     "nextEmpty": "이번 달 예정된 발표가 없습니다.",
     "nextUpdatesMore": "최근 갱신은 연대기에서 →",
     "footerStats": "감시 소스 {sources} · 지표 {indicators} · 정책문서 {policy} · 회복자원 {recovery}"
   },
   "homeV3": {
     "kicker": "한국 · 최근 10년",
-    "title": "한국의 중독은 10년 동안 어디로 갔나",
+    "title": "한국의 중독 추이(최근 10년)",
     "lead": "중독은 개인의 도덕 실패가 아니라 사회 전체의 구조적 위험 신호입니다. 유형마다 대표 국가 지표 하나를 발표된 값 그대로 그렸습니다.",
     "heroMeta": "{points}점 · {from}~{to}",
     "heroRatio": "{lastYear}년 · {firstYear}년 {firstValue}{unit}의 {ratio}배",
     "heroMax": "{period} · {value}{unit} 최대",
     "heroIndexMax": "{period} · 지수 {value} 최대",
     "heroRule": "주인공 고르기: 여섯 대표 지표 가운데 첫 값 대비 바뀐 폭(|마지막 − 첫| ÷ 첫)이 가장 큰 유형. 조사 설계가 바뀐 계열은 단절 앞뒤를 비교하지 않아 후보에서 뺍니다.",
-    "tilesLabel": "오늘의 큰 수 셋",
+    "tilesLabel": "주요 지표 3개",
     "tileChange": "{year} · {from} 대비 {delta}",
     "tileChangeBreak": "{year} · {from} 뒤 조사 설계 변경 — 비교하지 않습니다",
     "tileChangeNone": "{year} · 첫 조사 — 비교할 앞 값이 없습니다",
-    "stripsLabel": "나머지 다섯 유형",
+    "stripsLabel": "그 밖의 유형 5개",
     "stripPoints": "{points}점 · {from}~{to}",
     "stripBreak": "{points}점 · 설계 변경 점선",
     "stripNotAddiction": "게임 이용률 · 중독 지표 아님",
@@ -279,14 +279,14 @@
   "homeV4": {
     "scaleLine": "중독 논문 {studies}편 · 원문 공개 {open}편 · 최근 5년 {recent}편",
     "scaleNote": "서재 규모 — Statory 서재가 Europe PMC 서지에서 센 수 · 주제 {topics}개({names})의 합계 · 두 주제에 함께 든 논문은 두 번 셀 수 있음",
-    "whoKicker": "누가 맡고 있나",
-    "whoTitle": "한국의 중독 대응은 여섯 부처로 나뉘어 있다",
-    "whatKicker": "무엇이 나왔나",
-    "whatTitle": "최근 발표와 방송, 그리고 다음 발표",
+    "whoKicker": "소관 부처",
+    "whoTitle": "중독 유형별 소관 부처",
+    "whatKicker": "최근 발표",
+    "whatTitle": "최근 발표·방송과 발표 예정",
     "whatDesc": "관측소가 감지한 발간과 방송 가운데 최근 다섯, 그리고 발표 달력의 다음 예정입니다.",
-    "recentTitle": "최근 다섯",
-    "nextTitle": "다음 발표",
-    "helpKicker": "어디서 도움을 받나",
+    "recentTitle": "최근 5건",
+    "nextTitle": "발표 예정",
+    "helpKicker": "회복 지원 기관",
     "helpTitle": "회복 자원 {total}곳 · {regions}개 지역",
     "helpDesc": "지역·기관 이름으로 찾거나 지역별 곳 수를 봅니다.",
     "topRegions": "곳 수가 많은 지역 {n}",
@@ -297,8 +297,8 @@
     "bottomRight": "자료 출처는 각 그림과 표에 · 추정 값 없음"
   },
   "statory": {
-    "kicker": "연구는 무엇을 말하나",
-    "title": "연구는 무엇을 말하나 · Statory 서재",
+    "kicker": "연구",
+    "title": "연구 자료",
     "desc": "유형마다 Statory 서재에서 판정된 카드를 읽기 전용으로 가져왔습니다. 문장은 카드에 있는 그대로입니다.",
     "tileCount": "{n}편 · 한국 {k}편 · {from}~{to}",
     "tileCountNoYear": "{n}편 · 한국 {k}편",
@@ -311,7 +311,7 @@
     "countryUnknown": "나라 미상",
     "alsoTypes": "함께 다룬 유형",
     "noExcerpt": "인용만 허용 — 발췌 없이 제목·출처만 싣습니다",
-    "pageMeta": "{type} · 연구는 무엇을 말하나",
+    "pageMeta": "{type} · 연구 자료",
     "pageHead": "Statory 서재에서 읽기 전용으로 가져옴 · 판정된 카드만 · 추정 0 · 가져온 날짜 {date}",
     "pageCount": "카드 {n}장 · 한국 {k}장 · 연도 내림차순",
     "back": "← 대문",
@@ -449,7 +449,14 @@
     "cardsLine": "연구 카드 {n}장",
     "cardsLink": "{type} 연구 카드 보기 →",
     "newsLine": "뉴스 {n}건",
-    "evidenceNote": "연구 카드 목록은 유형별입니다. 이 나라의 카드만 고른 목록은 아직 없습니다."
+    "evidenceNote": "연구 카드 목록은 유형별입니다. 이 나라의 카드만 고른 목록은 아직 없습니다.",
+    "categoryNote": "값이 글로 적힌 지표입니다. 값마다 다른 색으로 칠했고, 나라를 누르면 값이 글로 나옵니다.",
+    "partialNote": "일부만 잰 값입니다(주 하나, 업종 하나, 한 해의 일부). 나라 페이지에서 범위를 확인하세요.",
+    "fieldNav": "분야 고르기",
+    "fieldAll": "모든 분야",
+    "fieldRows": "지표 {n}개",
+    "fieldNone": "이 나라는 이 분야의 자료가 아직 없습니다. 다른 분야의 자료를 아래에 펼쳤습니다.",
+    "pickedMark": "지구본에서 고른 지표"
   },
   "evidenceMap": {
     "kicker": "Evidence Map",
@@ -518,7 +525,7 @@
       "common": "공통"
     },
     "size": {
-      "kicker": "① 얼마나",
+      "kicker": "① 규모",
       "title": "네 영역의 대표 수치",
       "desc": "영역마다 나라가 내는 대표 값 하나씩이다.",
       "measuredBy": "무엇으로 쟀나",
@@ -526,7 +533,7 @@
       "moreTitle": "더 보기 — 청소년 · 마약류 · 불법도박"
     },
     "who": {
-      "kicker": "② 누가 맡고 있나",
+      "kicker": "② 소관 부처",
       "title": "법률 · 국가 조사 · 전달체계 · 재원",
       "desc": "대문의 부처 표를 네 줄로 넓혔다. 영역 = 알코올 · 마약류 · 도박 · 디지털 기기.",
       "so": "그래서",
@@ -539,20 +546,20 @@
       }
     },
     "changes": {
-      "kicker": "③ 무엇이 바뀌었나",
+      "kicker": "③ 제도 변화",
       "title": "2022년 이후 제도 변화",
       "desc": "정부 발표 · 법령으로 확인한 것만 날짜 차례로 적었다.",
       "planned": "예정",
       "count": "모두 {n}건 — {list}."
     },
     "gaps": {
-      "kicker": "④ 어디가 비어 있나",
+      "kicker": "④ 치료 공백",
       "title": "치료에 닿는 비율과 치료 기관",
       "desc": "치료에 닿는 비율 · 전문병원 · 치료보호 기관 · 센터와 인력."
     },
     "abroad": {
-      "kicker": "⑤ 다른 나라는",
-      "title": "다른 나라가 합친 것",
+      "kicker": "⑤ 해외 사례",
+      "title": "해외의 통합 사례",
       "desc": "원문서를 찾은 나라만 적었다.",
       "merged": "무엇을",
       "basis": "근거 문서",
@@ -560,7 +567,7 @@
       "noEvaluation": "찾지 못함"
     },
     "research": {
-      "kicker": "⑥ 연구는 무엇을 말하나",
+      "kicker": "⑥ 연구 근거",
       "title": "정책의 근거가 되는 연구",
       "desc": "국제기구 문서와 학술 논문 다섯, 그리고 이 사이트의 근거 카드로 넘어가는 길.",
       "policyCardsTitle": "이 영역의 정책을 다룬 연구",
@@ -571,7 +578,7 @@
       "themeRule": "낱말 규칙으로 골랐다 — 사례관리: 「사례관리 · case management」 · 예방 프로그램: 「예방 프로그램 · 예방교육 · 예방 중재 · 학교 기반 예방 · prevention program/intervention/curriculum · school/family/community-based prevention」(재발 · 자살 · 감염 · 전파 예방은 뺌). 모델 판정 0."
     },
     "local": {
-      "kicker": "⑦ 지역은 지금 무엇을 하나",
+      "kicker": "⑦ 지역 서비스",
       "title": "중독관리통합지원센터",
       "desc": "공개 자료로 확인되는 사실만 적었다."
     },
@@ -584,7 +591,7 @@
       "prevention-program": "근거 카드 가운데 제목 · 서재 요약에 「예방 프로그램 · 예방교육 · 예방 중재 · 학교 기반 예방 · prevention program/intervention/curriculum · school/family/community-based prevention」이 들어 있는 카드다 — 재발 · 자살 · 감염 · 전파 예방은 뺐다(낱말 규칙 · 모델 판정 0)."
     },
     "themeCount": "카드 {n}장 · 유형 {types}가지",
-    "researchKicker": "정책 · 연구는 무엇을 말하나",
+    "researchKicker": "정책 · 연구 근거",
     "backToPolicy": "← 정책 페이지로",
     "referenceLabel": "참고",
     "backHome": "← 대문으로"

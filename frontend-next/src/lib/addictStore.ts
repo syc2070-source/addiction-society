@@ -249,8 +249,31 @@ export function parseStore(body: unknown): ParsedStore | null {
  */
 const PARTIAL =
   /주만|업체만|한 기관|아님|아니다|갈래: (?!Total)|競馬|Great Britain|Coverage: [^|]*(sub-?national|infranationale|uniquement|facilit|regions)/i;
+/** 자료 파일이 스스로 붙인 표시 — 「대상」이 이 말로 시작하면 일부만 잰 값이다(SOC-ADDICT-3 ■3) */
+export const PARTIAL_PREFIX = '일부만 잰 값';
 export const partialScope = (population: string | null | undefined): string | null =>
-  population && PARTIAL.test(population) ? population : null;
+  population && (population.startsWith(PARTIAL_PREFIX) || PARTIAL.test(population)) ? population : null;
+
+/**
+ * 글자 값을 색으로 가르는 지표의 값 갈래(SOC-ADDICT-3 ■3 — 온라인 도박의 법적 지위).
+ * 값 글이 모두 이 다섯 가운데 하나인 지표만 지구본에 「갈래」로 싣는다. 차례가 범례의 차례다.
+ */
+export const STATUS_VALUES = ['허용', '면허제', '국영 독점', '금지', '규정 없음'] as const;
+export const STATUS_EN: Record<string, string> = {
+  허용: 'Permitted',
+  면허제: 'Licensed',
+  '국영 독점': 'State monopoly',
+  금지: 'Prohibited',
+  '규정 없음': 'No regulation',
+};
+/** 값 파일에는 갈래 글 대신 이 표를 싣는다(영어 화면이 받는 파일에 한글이 들지 않게) */
+export const STATUS_KEY: Record<string, string> = {
+  허용: 'permitted',
+  면허제: 'licensed',
+  '국영 독점': 'monopoly',
+  금지: 'prohibited',
+  '규정 없음': 'unregulated',
+};
 
 /** 값이 있는 줄인가 — 수 또는 값 글 */
 export const hasValue = (i: StoreIndicator) => i.value !== null || i.value_text !== null;
@@ -278,10 +301,12 @@ export interface IndexIndicator {
   name: string;
   name_en: string | null;
   unit: string | null;
-  /** 수 값이 있는 나라 수 */
+  /** 값(수 · 또는 갈래 글)이 있는 나라 수 */
   countries: number;
-  /** 수 값이 있는 나라가 하나뿐이면 그 나라(ISO3) · 아니면 null */
+  /** 값이 있는 나라가 하나뿐이면 그 나라(ISO3) · 아니면 null */
   only: string | null;
+  /** 참 = 값이 수가 아니라 갈래 글(STATUS_VALUES)인 지표 */
+  category?: true;
 }
 
 export interface StoreIndex {
@@ -293,11 +318,11 @@ export interface StoreIndex {
 }
 
 /**
- * 지표 하나의 나라별 값 — ISO3 → [수, 해 또는 null] 또는 [수, 해 또는 null, 대상 글].
+ * 지표 하나의 나라별 값 — ISO3 → [수, 해 또는 null] 또는 [수, 해 또는 null, 대상 글]. 갈래 지표는 수 자리에 갈래 표(STATUS_KEY).
  * 셋째 칸은 그 값의 「대상」에 좁은 범위가 적혀 있을 때만(partialScope) — 지구본이 「일부만 잰 값」이라고 알린다.
  * 한 나라에 줄이 여럿이면 해가 가장 늦은 줄(같으면 앞 줄).
  */
-export type IndicatorValue = [number, number | null] | [number, number | null, string];
+export type IndicatorValue = [number | string, number | null] | [number | string, number | null, string];
 export interface IndicatorValues {
   code: string;
   field: string;
@@ -316,8 +341,11 @@ export function splitStore(
   sourceFile: { bytes: number; sha256: string } | null = null,
 ): SplitStore {
   const order = new Map<string, number>();
-  const metaOf = new Map<string, Omit<IndexIndicator, 'id' | 'countries' | 'only'>>();
+  const metaOf = new Map<string, Omit<IndexIndicator, 'id' | 'countries' | 'only' | 'category'>>();
   const valuesOf = new Map<string, Record<string, IndicatorValue>>();
+  // 수가 없는 줄의 값 글 — 지표의 모든 값 글이 STATUS_VALUES 안이면 갈래 지표로 싣는다
+  const textsOf = new Map<string, Record<string, IndicatorValue>>();
+  const offList = new Set<string>();
   const index: IndexCountry[] = [];
   for (const c of parsed.countries) {
     const fields: Record<string, [number, number]> = {};
@@ -338,10 +366,21 @@ export function splitStore(
             unit: ind.unit,
           });
           valuesOf.set(key, {});
+          textsOf.set(key, {});
         }
         const m = metaOf.get(key)!;
         if (!m.name_en && ind.name_en) m.name_en = ind.name_en;
-        if (ind.value === null) continue;
+        if (ind.value === null) {
+          if (ind.value_text === null) continue;
+          if (!(STATUS_VALUES as readonly string[]).includes(ind.value_text)) {
+            offList.add(key);
+            continue;
+          }
+          const texts = textsOf.get(key)!;
+          const before = texts[c.iso3];
+          if (!before || (ind.year ?? -Infinity) > (before[1] ?? -Infinity)) texts[c.iso3] = [STATUS_KEY[ind.value_text], ind.year];
+          continue;
+        }
         const vals = valuesOf.get(key)!;
         const prev = vals[c.iso3];
         if (!prev || (ind.year ?? -Infinity) > (prev[1] ?? -Infinity)) {
@@ -365,9 +404,18 @@ export function splitStore(
   const values: SplitStore['values'] = [];
   for (const [key, id] of order) {
     const m = metaOf.get(key)!;
-    const vals = valuesOf.get(key)!;
+    let vals = valuesOf.get(key)!;
+    const texts = textsOf.get(key)!;
+    const category = Object.keys(vals).length === 0 && Object.keys(texts).length > 0 && !offList.has(key);
+    if (category) vals = texts;
     const withValue = Object.keys(vals);
-    indicators.push({ id, ...m, countries: withValue.length, only: withValue.length === 1 ? withValue[0] : null });
+    indicators.push({
+      id,
+      ...m,
+      countries: withValue.length,
+      only: withValue.length === 1 ? withValue[0] : null,
+      ...(category ? { category: true as const } : {}),
+    });
     values.push({ id, body: { code: m.code, field: m.field, layer: m.layer, values: vals } });
   }
   return {

@@ -24,10 +24,12 @@
   --type-tobacco-dark: var(--type-tobacco-blue);
   --type-none-dark: var(--blue-muted);
 
-  background: var(--blue-0);
+  /* 구획(SOC-ADDICT-3 ■4): 페이지 바탕은 칠하지 않는다 — 구간마다 글 줄기 안의 칸 하나, 칸 사이는 같은 간격 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   color: var(--blue-text);
   font-size: 1rem;
-  overflow-x: clip;
 }
 
 .page :focus-visible {
@@ -38,12 +40,11 @@
 /* ── 구간 ── */
 
 .section {
-  padding: var(--space-6) var(--space-3);
-  border-top: 1px solid var(--blue-line);
-}
-
-.section:first-child {
-  border-top: 0;
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-lg);
+  background: var(--blue-0);
+  min-width: 0;
 }
 
 .tone0 {
@@ -59,8 +60,7 @@
 }
 
 .inner {
-  max-width: 1240px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .kicker {
@@ -392,15 +392,14 @@
 
 .bottom {
   background: var(--blue-deep);
-  padding: var(--space-3);
-  border-top: 1px solid var(--blue-line);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-lg);
   font-size: var(--fs-sm);
   color: var(--blue-muted);
 }
 
 .bottomInner {
-  max-width: 1240px;
-  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -409,9 +408,6 @@
 
 .stats {
   margin-top: 4px;
-  max-width: 1240px;
-  margin-left: auto;
-  margin-right: auto;
   font-size: var(--fs-caption);
   color: var(--blue-muted);
 }
@@ -420,7 +416,11 @@
 
 @media (max-width: 599px) {
   .section {
-    padding: var(--space-5) var(--space-2);
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .bottom {
+    padding: var(--space-2);
   }
 
   .title {
@@ -503,6 +503,8 @@
   padding-bottom: var(--space-4);
 }
 
+/* 맨 위 칸이 판의 위 여백에 바로 붙는다(머리 띠와의 간격은 판의 여백 하나) */
+
 .world {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
@@ -554,7 +556,7 @@
 
 @media (max-width: 860px) {
   .worldSection {
-    padding-top: var(--space-3);
+    padding-top: var(--space-2);
   }
 
   .world {
@@ -569,7 +571,8 @@
   }
 
   .worldTitle {
-    font-size: 1.625rem;
+    font-size: 1.5rem;
+    margin-top: 4px;
   }
 
   .worldLine {

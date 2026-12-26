@@ -15,10 +15,12 @@ import {
   type CardCounts,
   type StoreIndicator,
 } from '@/lib/addictStore';
+import { fieldToken } from '@/lib/countryFocus';
 import { countriesModel, countryNameOf, labelText, unitText } from '@/lib/countryPages';
 import { selfAlternates } from '@/lib/pageMeta';
 import { TILE_TYPES, loadStatoryExport } from '@/lib/statoryEvidence';
 import styles from '../countries.module.css';
+import FieldSections, { type FieldSection } from './FieldSections';
 
 /**
  * 나라 페이지 (/countries/<ISO3> · SOC-ADDICT-1 ■3 · SOC-ADDICT-2 ■5).
@@ -26,6 +28,8 @@ import styles from '../countries.module.css';
  * 분야 × 영역마다 지표: 값 · 단위 · 해 · 대상 · 출처 · 「무엇을 잰 수인가」. 수 옆에는 늘 해와 출처.
  * our_reading 이 참인 줄은 「우리 풀이」 · 값이 없는 줄과 지표가 없는 칸은 「공식 수 없음」(빈 칸 0).
  * en: 영어 이름이 있는 지표만 줄로 · 나머지는 수로만 · 한국어 글은 꼬리표로(한글 0 관문).
+ * 분야 묶음은 FieldSections 가 놓는다(SOC-ADDICT-3 ■2): 지구본에서 분야를 고르고 온 사람에게는 그 분야를 맨 위에 펼치고
+ * 나머지는 접는다 · 그냥 온 사람에게는 모두 펼친다. 분야의 속(표)은 여기서 짓는다.
  * 나라 파일 하나만 읽는다(통째 파일 0). 곳간 파일이 없으면 「자료 준비 중」 — 근거 카드 수만.
  * 빌드 때 정적 · 목록에 없는 부호는 404.
  */
@@ -75,6 +79,9 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
   // 머리의 분야 · 겹 차례 + 머리에 없는데 칸에 있는 것(뒤에)
   const fieldCodes = [...new Set([...fields.map((f) => f.code), ...(country?.cells.map((c) => c.field) ?? [])])];
   const layerCodes = [...new Set([...layers.map((l) => l.code), ...(country?.cells.map((c) => c.layer) ?? [])])];
+
+  // 지표 줄 → 지표 번호(지구본이 주소에 실어 보내는 번호와 같다)
+  const indId = new Map((index?.indicators ?? []).map((i) => [`${i.field}\u0000${i.layer}\u0000${i.code}`, i.id]));
 
   const cards: CardCounts = fromCards ?? {};
   const cardTypes = TILE_TYPES.filter((type) => (cards[type] ?? 0) > 0);
@@ -129,102 +136,120 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
         </div>
       )}
 
-      {country &&
-        fieldCodes.map((field, fi) => {
-          const fieldLabel = labelText(fields, field, locale, fieldN);
-          const policy = country.policy_summary.find((p) => p.field === field);
-          return (
-            <section key={field} className={styles.section} aria-labelledby={`f-${fi + 1}`}>
-              <h2 id={`f-${fi + 1}`} className={styles.h2}>
-                {fieldLabel}
-              </h2>
-              {layerCodes.map((layer) => {
-                const cell = country.cells.find((c) => c.field === field && c.layer === layer);
-                const view = cell ? cellView(cell, locale) : { rows: [], koreanOnly: 0 };
-                // en: 대상 · 「무엇을 잰 수인가」가 그 칸의 모든 줄에서 한국어뿐이면 그 열을 접는다(쪽 끝에 한 줄로 적는다)
-                const showPopulation = locale === 'ko' || view.rows.some((i) => enSafe(i.population));
-                const showMeasures = locale === 'ko' || view.rows.some((i) => enSafe(i.measures));
-                return (
-                  <div key={layer} className={styles.cell}>
-                    <h3 className={styles.h3}>{labelText(layers, layer, locale, layerN)}</h3>
-                    {!cell || cell.indicators.length === 0 ? (
-                      <p className={styles.none}>
-                        {t('noOfficial')}
-                        {cell && cell.not_carried > 0 && ` · ${t('notCarried', { n: fmt(cell.not_carried) })}`}
-                      </p>
-                    ) : (
-                      <>
-                        {view.rows.length > 0 && (
-                          <div className={styles.tableWrap}>
-                            <table className={styles.table}>
-                              <thead>
-                                <tr>
-                                  <th scope="col">{t('colIndicator')}</th>
-                                  <th scope="col">{t('colValue')}</th>
-                                  <th scope="col">{t('colYear')}</th>
-                                  {showPopulation && <th scope="col">{t('colPopulation')}</th>}
-                                  <th scope="col">{t('colSource')}</th>
-                                  {showMeasures && <th scope="col">{t('colMeasures')}</th>}
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {view.rows.map((i, k) => {
-                                  const v = valueText(i, locale);
-                                  const unit = unitText(i.unit, locale);
-                                  return (
-                                    <tr key={`${i.code}-${k}`}>
-                                      <th scope="row">
-                                        {indicatorName(i, locale)}
-                                        {i.our_reading && <span className={styles.reading}>{t('ourReading')}</span>}
-                                      </th>
-                                      <td className={styles.value}>
-                                        {v === null ? (
-                                          <span className={styles.none}>{t('noOfficial')}</span>
-                                        ) : v === 'korean' ? (
-                                          t('koreanTag')
-                                        ) : (
-                                          <>
-                                            <span className={i.value_text ? undefined : styles.num}>{v}</span>
-                                            {unit && <span className={styles.unit}> {unit}</span>}
-                                          </>
-                                        )}
-                                      </td>
-                                      <td>{i.year ?? t('yearUnknown')}</td>
-                                      {showPopulation && <td>{textCell(i.population)}</td>}
-                                      <td>{sourceCell(i)}</td>
-                                      {showMeasures && <td>{textCell(i.measures)}</td>}
+      {country && (
+        <FieldSections
+          labels={{
+            nav: t('fieldNav'),
+            all: t('fieldAll'),
+            count: t('fieldRows', { n: '{n}' }),
+            none: t('fieldNone'),
+          }}
+          sections={fieldCodes.map((field, fi): FieldSection => {
+            const policy = country.policy_summary.find((p) => p.field === field);
+            return {
+              code: fieldToken(field, fi),
+              label: labelText(fields, field, locale, fieldN),
+              rows: country.cells.filter((c) => c.field === field).reduce((n, c) => n + c.indicators.length, 0),
+              body: (
+                <>
+                  {layerCodes.map((layer) => {
+                    const cell = country.cells.find((c) => c.field === field && c.layer === layer);
+                    const view = cell ? cellView(cell, locale) : { rows: [], koreanOnly: 0 };
+                    // en: 대상 · 「무엇을 잰 수인가」가 그 칸의 모든 줄에서 한국어뿐이면 그 열을 접는다(쪽 끝에 한 줄로 적는다)
+                    const showPopulation = locale === 'ko' || view.rows.some((i) => enSafe(i.population));
+                    const showMeasures = locale === 'ko' || view.rows.some((i) => enSafe(i.measures));
+                    return (
+                      <div key={layer} className={styles.cell}>
+                        <h3 className={styles.h3}>{labelText(layers, layer, locale, layerN)}</h3>
+                        {!cell || cell.indicators.length === 0 ? (
+                          <p className={styles.none}>
+                            {t('noOfficial')}
+                            {cell && cell.not_carried > 0 && ` · ${t('notCarried', { n: fmt(cell.not_carried) })}`}
+                          </p>
+                        ) : (
+                          <>
+                            {view.rows.length > 0 && (
+                              <div className={styles.tableWrap}>
+                                <table className={styles.table}>
+                                  <thead>
+                                    <tr>
+                                      <th scope="col">{t('colIndicator')}</th>
+                                      <th scope="col">{t('colValue')}</th>
+                                      <th scope="col">{t('colYear')}</th>
+                                      {showPopulation && <th scope="col">{t('colPopulation')}</th>}
+                                      <th scope="col">{t('colSource')}</th>
+                                      {showMeasures && <th scope="col">{t('colMeasures')}</th>}
                                     </tr>
-                                  );
+                                  </thead>
+                                  <tbody>
+                                    {view.rows.map((i, k) => {
+                                      const v = valueText(i, locale);
+                                      const unit = unitText(i.unit, locale);
+                                      return (
+                                        <tr key={`${i.code}-${k}`} data-ind={indId.get(`${field}\u0000${layer}\u0000${i.code}`)}>
+                                          <th scope="row">
+                                            <span className={styles.pickedMark}>{t('pickedMark')}</span>
+                                            {indicatorName(i, locale)}
+                                            {i.our_reading && <span className={styles.reading}>{t('ourReading')}</span>}
+                                          </th>
+                                          <td className={styles.value}>
+                                            {v === null ? (
+                                              <span className={styles.none}>{t('noOfficial')}</span>
+                                            ) : v === 'korean' ? (
+                                              t('koreanTag')
+                                            ) : (
+                                              <>
+                                                <span className={i.value_text ? undefined : styles.num}>{v}</span>
+                                                {unit && <span className={styles.unit}> {unit}</span>}
+                                              </>
+                                            )}
+                                          </td>
+                                          <td>{i.year ?? t('yearUnknown')}</td>
+                                          {showPopulation && <td>{textCell(i.population)}</td>}
+                                          <td>{sourceCell(i)}</td>
+                                          {showMeasures && <td>{textCell(i.measures)}</td>}
+                                        </tr>
+                                      );
+                                    })}
+                                  </tbody>
+                                </table>
+                              </div>
+                            )}
+                            {view.koreanOnly > 0 && (
+                              <p className={styles.hint}>
+                                {t('koreanOnlyIndicators', {
+                                  n: fmt(view.koreanOnly),
                                 })}
-                              </tbody>
-                            </table>
-                          </div>
+                              </p>
+                            )}
+                            {cell.not_carried > 0 && (
+                              <p className={styles.hint}>{t('notCarried', { n: fmt(cell.not_carried) })}</p>
+                            )}
+                          </>
                         )}
-                        {view.koreanOnly > 0 && (
-                          <p className={styles.hint}>{t('koreanOnlyIndicators', { n: fmt(view.koreanOnly) })}</p>
-                        )}
-                        {cell.not_carried > 0 && (
-                          <p className={styles.hint}>{t('notCarried', { n: fmt(cell.not_carried) })}</p>
-                        )}
-                      </>
-                    )}
-                  </div>
-                );
-              })}
-              <p className={styles.summary}>
-                {policy
-                  ? t('policyLine', { total: fmt(policy.items_total), n: fmt(policy.items_with_value) })
-                  : t('policyNone')}
-              </p>
-              {country.news_counts[field] !== undefined && (
-                <p className={styles.summary}>{t('newsLine', { n: fmt(country.news_counts[field]) })}</p>
-              )}
-            </section>
-          );
-        })}
+                      </div>
+                    );
+                  })}
+                  <p className={styles.summary}>
+                    {policy
+                      ? t('policyLine', {
+                          total: fmt(policy.items_total),
+                          n: fmt(policy.items_with_value),
+                        })
+                      : t('policyNone')}
+                  </p>
+                  {country.news_counts[field] !== undefined && (
+                    <p className={styles.summary}>{t('newsLine', { n: fmt(country.news_counts[field]) })}</p>
+                  )}
+                </>
+              ),
+            };
+          })}
+        />
+      )}
 
       {/* 연구 카드 — 이 사이트의 카드에서 나라 부호로 센 수(유형마다) */}
-      <section className={styles.section} aria-labelledby="c-cards">
+      <section className={styles.fieldBox} aria-labelledby="c-cards">
         <h2 id="c-cards" className={styles.h2}>
           {t('cardsHead')}
         </h2>

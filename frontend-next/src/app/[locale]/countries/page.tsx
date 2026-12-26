@@ -34,28 +34,18 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
 
   return (
     <main className="page-container">
-      <div className="page-header">
-        <div className="page-kicker">{t('kicker')}</div>
-        <h1 className="page-title">{t('title')}</h1>
-        <p className="page-desc">{t('desc')}</p>
-      </div>
-
-      {model.mode === 'preparing' ? (
-        <div className={styles.notice} role="status">
-          <strong>{t('preparingTitle')}</strong>
-          <p>{t('preparingBody')}</p>
+      {/* 맨 위 칸: 왼쪽 제목과 고르는 칸 · 오른쪽 지구본 — 지구본 전체가 첫 화면에 든다(SOC-ADDICT-3 ■6) */}
+      <section aria-label={t('globeTitle')} className={styles.top}>
+        <div className={styles.topText}>
+          <div className="page-kicker">{t('kicker')}</div>
+          <h1 className="page-title">{t('title')}</h1>
+          <p className={`page-desc ${styles.topDesc}`}>{t('desc')}</p>
+          {model.mode === 'store' && (
+            <p className={`${styles.head} ${styles.topDesc}`}>
+              {t('storeHead', { n: fmt(model.rows.length), date: (model.exportedAt ?? '').slice(0, 10) })}
+            </p>
+          )}
         </div>
-      ) : (
-        <p className={styles.head}>
-          {t('storeHead', { n: fmt(model.rows.length), date: (model.exportedAt ?? '').slice(0, 10) })}
-        </p>
-      )}
-
-      <section aria-labelledby="countries-globe" className={styles.section}>
-        <h2 id="countries-globe" className={styles.h2}>
-          {t('globeTitle')}
-        </h2>
-        <p className={styles.hint}>{t('globeHint')}</p>
         <CountriesGlobe
           locale={locale}
           shapesUrl={GLOBE_SHAPES_URL}
@@ -64,14 +54,24 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
           linkable={linkable}
           labels={labels}
         />
-        {koreanOnly > 0 && <p className={styles.hint}>{t('koreanOnlyIndicators', { n: fmt(koreanOnly) })}</p>}
-        <p className={styles.source}>
-          {t('shapeSource', { n: fmt(dots) })}{' '}
-          <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">
-            naturalearthdata.com ↗
-          </a>
-        </p>
+        <div className={styles.topMore}>
+          <p className={styles.hint}>{t('globeHint')}</p>
+          {koreanOnly > 0 && <p className={styles.hint}>{t('koreanOnlyIndicators', { n: fmt(koreanOnly) })}</p>}
+          <p className={styles.source}>
+            {t('shapeSource', { n: fmt(dots) })}{' '}
+            <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">
+              naturalearthdata.com ↗
+            </a>
+          </p>
+        </div>
       </section>
+
+      {model.mode === 'preparing' && (
+        <div className={styles.notice} role="status">
+          <strong>{t('preparingTitle')}</strong>
+          <p>{t('preparingBody')}</p>
+        </div>
+      )}
 
       <section aria-labelledby="countries-list" className={styles.section}>
         <h2 id="countries-list" className={styles.h2}>

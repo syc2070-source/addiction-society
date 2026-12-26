@@ -1,5 +1,5 @@
 /**
- * addict-globe — 돌리는 지구본 (SOC-ADDICT-1 ■4 첫 판 · SOC-ADDICT-2 ■4 둘째 판)
+ * addict-globe — 돌리는 지구본 (SOC-ADDICT-1 ■4 첫 판 · SOC-ADDICT-2 ■4 둘째 판 · SOC-ADDICT-3 ■3 셋째 판)
  *
  * 정본은 이 파일: addiction-society 저장소 frontend-next/src/globe/addict-globe.mjs
  * 다른 사이트는 이 파일을 통째로 베껴 쓴다. 고칠 일이 있으면 정본을 고치고 다시 베낀다.
@@ -19,7 +19,7 @@
  *     hrefFor: (iso3) => `/countries/${iso3}`, // 나라 페이지 주소(안내 칸의 링크 · 누르면 가는 곳)
  *     linkable: (iso3) => true,                // 나라 페이지가 있는 나라만 눌린다
  *     onPick: (iso3) => {},                    // 주면 주소로 가는 대신 이것을 부른다
- *     labels: { aria, noData, partial, open }, // 화면 글(번역은 부르는 쪽이)
+ *     labels: { aria, noData, partial, partialNote, open }, // 화면 글(번역은 부르는 쪽이) · partialNote = 범위 글이 없을 때 안내 칸에 적는 풀이
  *     scopeText: (scope) => scope,             // 「일부만 잰 값」 옆에 적을 범위 글(빈 글이면 적지 않는다)
  *     center: [127.8, 36],                     // 처음 보는 곳 [경도, 위도] — 기본은 한국이 가운데
  *     maxWidth: 560,                           // 지구본의 가장 큰 너비(px)
@@ -29,6 +29,11 @@
  *   globe.destroy();
  *
  * 값 칸: 수 · [수, 해] · [수, 해, 범위 글]. 범위 글이 있으면 그 값은 「일부만 잰 값」(주 하나 · 업종 하나 등)이다.
+ *   일부만 잰 값은 다른 값과 같은 색으로 칠하지 않는다 — 점무늬로 따로 그리고, 색 묶음의 경계를 셀 때도 뺀다.
+ * 색 묶음: 값을 차례대로 세워 같은 수의 나라씩 다섯 묶음으로 나눈다(큰 값 하나에 나머지가 한 색으로 눌리지 않는다).
+ *   범례에 묶음마다 가장 작은 값과 가장 큰 값을 적는다.
+ * 갈래 값: setData 에 categories: [ { value, label, color } ] 를 주면 값 칸의 수 자리에 갈래 글(value)이 온다 —
+ *   갈래마다 그 색으로 칠하고 범례에 모두 적는다. 색만으로 가르지 않게 올려 보기와 안내 칸에 갈래 이름(label)이 글로 나온다.
  *
  * 누르기: 마우스 = 나라를 누르면 그 나라 페이지로 간다. 다만 그 값이 「일부만 잰 값」이면 먼저 지구본 아래 안내 칸에
  *   알리고(링크 포함), 같은 나라를 한 번 더 누르면 간다. 터치 = 올려 보기가 없으므로 늘 안내 칸을 먼저 보이고,
@@ -56,6 +61,9 @@ export const COLORS = {
   border: '#ffffff',
   hover: '#c2703d',
   grid: '#dde3e7',
+  // 일부만 잰 값 — 옅은 바탕에 짙은 점
+  partialBase: '#e3ebf2',
+  partialDot: '#2a5078',
 };
 
 /**
@@ -173,14 +181,13 @@ const el = (tag, style, text) => {
   return node;
 };
 
-/** 값 칸 읽기 — 수 · [수, 해] · [수, 해, 범위 글] */
+/** 값 칸 읽기 — 수 · [수, 해] · [수, 해, 범위 글]. 수 자리에 글이 오면 갈래 값이다. */
 export function readValue(v) {
+  const ok = (x) => Number.isFinite(x) || (typeof x === 'string' && x !== '');
   if (Array.isArray(v)) {
-    return Number.isFinite(v[0])
-      ? { value: v[0], year: v[1] ?? null, scope: typeof v[2] === 'string' ? v[2] : null }
-      : null;
+    return ok(v[0]) ? { value: v[0], year: v[1] ?? null, scope: typeof v[2] === 'string' ? v[2] : null } : null;
   }
-  return Number.isFinite(v) ? { value: v, year: null, scope: null } : null;
+  return ok(v) ? { value: v, year: null, scope: null } : null;
 }
 
 /**
@@ -216,6 +223,10 @@ export function createGlobe(container, options) {
   let lat0 = opt.center?.[1] ?? 36;
   let data = null;
   let scale = null;
+  /** 갈래 값 → { label, color } (갈래 벌일 때만) */
+  let cats = null;
+  /** 지금 벌에 「일부만 잰 값」이 하나라도 있는가(범례에 적는다) */
+  let anyPartial = false;
   let hover = null;
   let selected = null;
   let frame = 0;
@@ -256,6 +267,21 @@ export function createGlobe(container, options) {
     c.moveTo(-1, 7);
     c.lineTo(7, -1);
     c.stroke();
+    return ctx.createPattern(p, 'repeat');
+  })();
+
+  // 일부만 잰 값의 점무늬
+  const dots = (() => {
+    const p = document.createElement('canvas');
+    p.width = 5;
+    p.height = 5;
+    const c = p.getContext('2d');
+    c.fillStyle = COLORS.partialBase;
+    c.fillRect(0, 0, 5, 5);
+    c.fillStyle = COLORS.partialDot;
+    c.beginPath();
+    c.arc(2.5, 2.5, 1.1, 0, Math.PI * 2);
+    c.fill();
     return ctx.createPattern(p, 'repeat');
   })();
 
@@ -303,8 +329,19 @@ export function createGlobe(container, options) {
     return any;
   }
 
-  const valueOf = (c) => (data ? readValue(data.values[c.iso3]) : null);
-  const fillOf = (v) => (v && scale ? rampColor(scale.classOf(v.value), scale.bins.length) : COLORS.land);
+  const valueOf = (c) => {
+    const v = data ? readValue(data.values[c.iso3]) : null;
+    return known(v) ? v : null;
+  };
+  /** 그 값의 칠 — 갈래 색 · 일부만 잰 값은 점무늬 · 수는 묶음의 빛깔 · 없으면 땅 빛깔 */
+  const fillOf = (v) => {
+    if (!v) return COLORS.land;
+    if (cats) return cats.get(v.value)?.color ?? COLORS.land;
+    if (v.scope) return dots ?? COLORS.partialBase;
+    return scale && Number.isFinite(v.value) ? rampColor(scale.classOf(v.value), scale.bins.length) : COLORS.land;
+  };
+  /** 그 벌에서 값으로 치는가 — 갈래 벌에서는 아는 갈래만 */
+  const known = (v) => !!v && (cats ? cats.has(v.value) : Number.isFinite(v.value));
   /** 작은 나라 점의 반지름(px) — 지구본이 작으면 조금 작게 */
   const dotR = () => (size < 400 ? 3 : 3.5);
 
@@ -350,9 +387,20 @@ export function createGlobe(container, options) {
       const marked = p === hover || p === selected;
       ctx.beginPath();
       ctx.arc(cx + R * x, cy - R * y, marked ? r + 1.5 : r, 0, Math.PI * 2);
-      ctx.fillStyle = data ? (v ? fillOf(v) : '#ffffff') : COLORS.rim;
+      ctx.fillStyle = data ? (v ? (v.scope && !cats ? COLORS.partialBase : fillOf(v)) : '#ffffff') : COLORS.rim;
       ctx.fill();
-      ctx.strokeStyle = marked ? COLORS.hover : data && v ? '#ffffff' : '#8d8676';
+      if (data && v && v.scope && !cats) {
+        // 일부만 잰 값의 점 — 옅은 바탕 가운데 짙은 점 하나
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx + R * x, cy - R * y, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.partialDot;
+        ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(cx + R * x, cy - R * y, marked ? r + 1.5 : r, 0, Math.PI * 2);
+      }
+      ctx.strokeStyle = marked ? COLORS.hover : data && v && !(v.scope && !cats) ? '#ffffff' : '#8d8676';
       ctx.lineWidth = marked ? 2 : 1;
       ctx.stroke();
     }
@@ -423,7 +471,13 @@ export function createGlobe(container, options) {
     let text = nameOf(country);
     if (data) {
       // valueLabel 이 있으면 그 틀(「지표 {v}개」)로, 없으면 「값 단위」로
-      const shown = v && (data.valueLabel ? data.valueLabel.replace('{v}', format(v.value)) : `${format(v.value)}${data.unit ? ` ${data.unit}` : ''}`);
+      const shown =
+        v &&
+        (cats
+          ? cats.get(v.value).label
+          : data.valueLabel
+            ? data.valueLabel.replace('{v}', format(v.value))
+            : `${format(v.value)}${data.unit ? ` ${data.unit}` : ''}`);
       text += v ? ` · ${shown}${v.year ? ` (${v.year})` : ''}` : ` · ${labels.noData}`;
     }
     return text;
@@ -453,7 +507,7 @@ export function createGlobe(container, options) {
         el(
           'div',
           `margin-top:2px;padding:4px 8px;border-left:3px solid ${COLORS.hover};background:rgba(194,112,61,.1);`,
-          extra ? `${labels.partial} · ${extra}` : labels.partial,
+          extra ? `${labels.partial} · ${extra}` : (labels.partialNote ?? labels.partial),
         ),
       );
     }
@@ -584,10 +638,20 @@ export function createGlobe(container, options) {
       );
       return it;
     };
-    if (scale) {
+    if (cats) {
+      for (const c of cats.values()) row.append(item(c.color, c.label));
+    } else if (scale) {
       scale.bins.forEach(([lo, hi], i) => {
         row.append(item(rampColor(i, scale.bins.length), lo === hi ? format(lo) : `${format(lo)} – ${format(hi)}`));
       });
+    }
+    if (anyPartial && !cats) {
+      row.append(
+        item(
+          `radial-gradient(circle, ${COLORS.partialDot} 1.1px, ${COLORS.partialBase} 1.4px) 0 0 / 5px 5px`,
+          labels.partial,
+        ),
+      );
     }
     row.append(
       item(`repeating-linear-gradient(135deg, ${COLORS.land} 0 3px, ${COLORS.hatch} 3px 4px)`, labels.noData),
@@ -600,15 +664,17 @@ export function createGlobe(container, options) {
   drawLegend();
 
   return {
-    /** 값으로 칠하기 — { title, unit, note, values: { ISO3: 수 | [수, 해] | [수, 해, 범위 글] } } · null 이면 칠 없음 */
+    /** 값으로 칠하기 — { title, unit, note, values: { ISO3: 수 | [수, 해] | [수, 해, 범위 글] }, categories? } · null 이면 칠 없음 */
     setData(next) {
       data = next && next.values ? next : null;
-      const vals = data
-        ? Object.values(data.values)
-            .map(readValue)
-            .filter(Boolean)
-            .map((v) => v.value)
-        : [];
+      cats =
+        data && Array.isArray(data.categories) && data.categories.length
+          ? new Map(data.categories.map((c) => [c.value, { label: c.label ?? c.value, color: c.color }]))
+          : null;
+      const read = data ? Object.values(data.values).map(readValue).filter(known) : [];
+      anyPartial = read.some((v) => v.scope);
+      // 묶음의 경계는 나라 전체를 잰 값으로만 센다(일부만 잰 값은 점무늬로 따로)
+      const vals = cats ? [] : read.filter((v) => !v.scope).map((v) => v.value);
       scale = vals.length ? makeScale(vals) : null;
       // 올려 보기 글은 앞 벌의 값이다 — 벌이 바뀌면 지운다
       hover = null;

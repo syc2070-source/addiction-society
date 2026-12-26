@@ -63,11 +63,57 @@
   text-decoration: underline;
 }
 
-/* 지구본 — /countries(.globe)와 대문(.globeHome · 대문의 격자에 바로 끼도록 상자를 없앤다) */
-.globe {
-  margin: var(--space-2) 0;
+/* /countries 의 맨 위 칸 (SOC-ADDICT-3 ■6) — 왼쪽 제목 · 고르는 칸 · 풀이, 오른쪽 지구본.
+ * 좁은 화면은 제목 → 지구본 → 고르는 칸 → 풀이 차례(지구본 전체가 첫 화면에 들게 설명은 지구본 아래로). */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'text globe'
+    'controls globe'
+    'more globe';
+  column-gap: var(--space-5);
+  align-items: start;
+  padding: var(--space-4) 0 var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
 }
 
+.topText {
+  grid-area: text;
+}
+
+.topMore {
+  grid-area: more;
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'text'
+      'globe'
+      'controls'
+      'more';
+    row-gap: var(--space-2);
+    padding-top: var(--space-2);
+  }
+
+  .topText :global(.page-title) {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+
+  /* 좁은 화면의 첫 화면에는 제목과 지구본만 */
+  .topDesc {
+    display: none;
+  }
+}
+
+/* 지구본 — 부른 쪽의 격자(대문 · /countries)에 고르는 칸과 지구본을 바로 끼운다(상자를 없앤다) */
 .globeHome {
   display: contents;
 }
@@ -112,7 +158,7 @@
 /* 지구본이 뜨기 전의 자리 — 지구본과 같은 크기의 둥근 판(뜬 뒤에 화면이 밀리지 않게) */
 .globePlaceholder {
   width: 100%;
-  max-width: 560px;
+  max-width: 440px;
   aspect-ratio: 1 / 1;
   margin: 0 auto;
   border-radius: 50%;
@@ -124,10 +170,6 @@
   padding: 0 15%;
   font-size: var(--fs-caption);
   color: #55606a;
-}
-
-.globePlaceholder[data-variant='home'] {
-  max-width: 440px;
 }
 
 /* 범례 자리(이름 한 줄 + 단 한두 줄 + 풀이)를 미리 잡는다 */
@@ -148,6 +190,12 @@
   .globeHome .globeStage,
   .globeHome .globePlaceholder {
     max-width: 300px;
+  }
+
+  /* /countries 의 좁은 화면: 지구본 아래가 첫 화면 끝(844)을 넘지 않게 조금 작게 */
+  .globeHome[data-variant='page'] .globeStage,
+  .globeHome[data-variant='page'] .globePlaceholder {
+    max-width: 280px;
   }
 }
 
@@ -193,7 +241,120 @@
   margin-top: 2px;
 }
 
-/* 나라 쪽 — 칸 */
+/* 나라 페이지 — 분야 단추 줄 · 분야 칸 (SOC-ADDICT-3 ■2) */
+.fieldNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.fieldButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--text-main);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.fieldButton[aria-pressed='true'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.fieldButton:focus-visible,
+.fieldToggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.fieldCount {
+  font-size: var(--fs-caption);
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.fieldBox {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  background: var(--card-bg);
+}
+
+.fieldBox[data-picked-field='true'] {
+  border-color: var(--primary);
+  border-width: 2px;
+}
+
+.fieldBox[data-open='false'] {
+  background: var(--bg);
+}
+
+.fieldHead {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+}
+
+.fieldToggle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fieldMark {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.fieldRows {
+  margin-left: auto;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-normal);
+  color: var(--text-muted);
+}
+
+/* 지구본에서 고른 지표의 줄 — 색만이 아니라 글 표시가 붙는다 */
+.pickedMark {
+  display: none;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+}
+
+.table tr[data-picked] .pickedMark {
+  display: inline-block;
+}
+
+.table tr[data-picked] th,
+.table tr[data-picked] td {
+  background: var(--primary-soft);
+}
+
+/* 나라 페이지 — 칸 */
 .cell {
   margin-bottom: var(--space-2);
 }
