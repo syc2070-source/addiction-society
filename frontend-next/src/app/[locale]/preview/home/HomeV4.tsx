@@ -20,6 +20,7 @@ import {
   type Source,
 } from '@/lib/api';
 import { dayText, isProvisional, timeText, withoutShown } from '@/lib/asOf';
+import { yearAges } from '@/lib/observationText';
 import { loadAddedCards, newCardsOfType } from '@/lib/newCards';
 import { MINISTRY_MAP } from '@/data/ministry-map';
 import { pageOpens, standingSections } from '@/lib/policyMap';
@@ -191,7 +192,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
   const fmtValue = (val: string) => (val.includes('.') || Number(val) < 1000 ? val : fmt(Number(val)));
 
   // ① 유형별 대표 지표(값이 있는 것만 · 빈 그림 0)
-  const panels: Array<SeriesPanel & { indicator: Indicator; provisional: boolean }> = [];
+  const panels: Array<SeriesPanel & { indicator: Indicator; provisional: boolean; ages: string | null }> = [];
   for (const type of ADDICTION_TYPES) {
     const det = details.get(TYPE_REPRESENTATIVE[type]);
     if (!det) continue;
@@ -208,6 +209,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
       href: `/indicators/${det.indicator.code}`,
       indicator: det.indicator,
       provisional: isProvisional(series[series.length - 1]),
+      ages: yearAges(series[series.length - 1], l),
     });
   }
 
@@ -500,6 +502,8 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                 return [
                   NOT_ADDICTION_INDICATORS.has(p.code) ? t3('stripNotAddiction') : '',
                   base,
+                  // 그 해만 대상 나이가 다르면 값의 해와 함께 적는다
+                  last?.ages ? `${last.series[last.series.length - 1].period} ${last.ages}` : '',
                   last?.provisional
                     ? `${last.series[last.series.length - 1].period} ${t('releases.provisional')}`
                     : '',
@@ -553,6 +557,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                         : change.kind === 'break'
                           ? t3('tileChangeBreak', { year: last.period, from: change.fromPeriod })
                           : t3('tileChangeNone', { year: last.period })}
+                      {yearAges(last, l) && ` · ${yearAges(last, l)}`}
                       {isProvisional(last) && ` (${t('releases.provisional')})`}
                     </p>
                     {NOT_ADDICTION_INDICATORS.has(c.code) && (

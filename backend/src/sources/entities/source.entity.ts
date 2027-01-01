@@ -10,6 +10,8 @@ export interface LatestRelease {
   url: string;
   /** 마지막으로 읽는 데 성공한 때(ISO) */
   checkedAt: string;
+  /** 이 잠정 결과의 확정 통계집(있으면 · SOC-ADDICT-9 ■2) */
+  final?: { title: string; date: string | null; url: string };
 }
 
 /**

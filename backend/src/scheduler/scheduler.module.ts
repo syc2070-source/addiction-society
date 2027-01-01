@@ -4,6 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { SourcesModule } from '../sources/sources.module';
 import { DailyJobsScheduler } from './daily-jobs.scheduler';
 import { NewsSnapshot } from '../news/entities/news-snapshot.entity';
+import { Indicator } from '../indicators/entities/indicator.entity';
+import { Observation } from '../indicators/entities/observation.entity';
 import { JobRun } from './entities/job-run.entity';
 
 /**
@@ -22,7 +24,7 @@ import { JobRun } from './entities/job-run.entity';
   imports: [
     ScheduleModule.forRoot(),
     SourcesModule,
-    TypeOrmModule.forFeature([JobRun, NewsSnapshot]),
+    TypeOrmModule.forFeature([JobRun, NewsSnapshot, Indicator, Observation]),
   ],
   providers: [DailyJobsScheduler],
 })

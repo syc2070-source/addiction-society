@@ -17,7 +17,11 @@ import {
   sumJobCounts,
 } from '../common/job-counts';
 import { ecoInboxEnabled } from '../evidence/eco-inbox';
+import { Indicator } from '../indicators/entities/indicator.entity';
+import { Observation } from '../indicators/entities/observation.entity';
+import { seedIsAhead } from '../indicators/seed/data-files';
 import { SourcesNotifier } from '../sources/discord.notifier';
+import { WatchHealthService } from '../sources/watch-health.service';
 import { NewsSnapshot } from '../news/entities/news-snapshot.entity';
 import { JobRun } from './entities/job-run.entity';
 import {
@@ -118,13 +122,28 @@ export const FIRST_RUN_STEPS: readonly DailyStep[] = [
   DAILY_STEPS.find((s) => s.name === 'collect:indicators')!,
   ...NEWS_STEPS,
 ];
+/** 데이터 파일에 아직 안 실린 값이 있을 때(새 값을 실은 배포 뒤) 기동하고 한 번만 도는 단계 (SOC-ADDICT-9). */
+export const NEW_VALUE_STEPS: readonly DailyStep[] = [
+  DAILY_STEPS.find((s) => s.name === 'collect:indicators')!,
+  DAILY_STEPS[DAILY_STEPS.length - 1],
+];
 const FIRST_RUN_DELAY_MS = 60_000;
+
+/** 정해진 회차(한국 04:00 · 13:30)까지 10분이 안 남았나 */
+export function beforeScheduledRun(now: Date): boolean {
+  const m = (now.getUTCHours() * 60 + now.getUTCMinutes() + 9 * 60) % 1440;
+  return [4 * 60, 13 * 60 + 30].some((t) => m >= t - 10 && m <= t);
+}
+
+/** 잇단 실패를 따로 세는 단계 — 한 번 실패로는 알리지 않고 사흘 잇달으면 한 번만 알린다(watch-health). */
+const NEWS_STEP = 'collect:news';
 
 /** 회차 종류별 job_runs 시작·끝 표식과 알림 이름. */
 const RUN_KINDS = {
   nightly: { start: RUN_START, end: RUN_END, label: '매일 예약' },
   refresh: { start: REFRESH_START, end: REFRESH_END, label: '자정 홈 재굽기' },
   news: { start: REFRESH_START, end: REFRESH_END, label: '낮 소식 받기' },
+  values: { start: REFRESH_START, end: REFRESH_END, label: '새 지표 값 싣기' },
 } as const;
 export type RunKind = keyof typeof RUN_KINDS;
 
@@ -180,6 +199,13 @@ export class DailyJobsScheduler implements OnApplicationBootstrap {
     @Optional()
     @InjectRepository(NewsSnapshot)
     private readonly news?: Pick<Repository<NewsSnapshot>, 'count'>,
+    @Optional() private readonly health?: WatchHealthService,
+    @Optional()
+    @InjectRepository(Indicator)
+    private readonly indicators?: Pick<Repository<Indicator>, 'find'>,
+    @Optional()
+    @InjectRepository(Observation)
+    private readonly observations?: Pick<Repository<Observation>, 'find'>,
   ) {
     this.recorder = new JobRunRecorder(
       jobRuns ? { insert: (row) => jobRuns.insert(row) } : null,
@@ -252,14 +278,24 @@ export class DailyJobsScheduler implements OnApplicationBootstrap {
     setTimeout(() => void this.firstRun(), FIRST_RUN_DELAY_MS).unref();
   }
 
-  /** 받아 둔 기사가 하나도 없으면 다음 회차를 기다리지 않고 한 번 받는다. */
-  async firstRun(): Promise<boolean> {
+  /** 받아 둔 기사가 하나도 없거나 데이터 파일에 새 값이 있으면 다음 회차를 기다리지 않고 한 번 돈다. */
+  async firstRun(now: Date = new Date()): Promise<boolean> {
     try {
-      if (!this.news || (await this.news.count()) > 0) return false;
-      await this.runAll(FIRST_RUN_STEPS, undefined, 'news');
-      return true;
+      // 04:00 · 13:30 직전이면 하지 않는다 — 겹치면 그 회차가 통째로 건너뛰어지고, 그 회차나 다음 기동이 할 일이다
+      if (beforeScheduledRun(now)) return false;
+      if (this.news && (await this.news.count()) === 0) {
+        await this.runAll(FIRST_RUN_STEPS, undefined, 'news');
+        return true;
+      }
+      if (!this.indicators || !this.observations) return false;
+      const ahead = await seedIsAhead({
+        indicators: this.indicators,
+        observations: this.observations,
+      });
+      if (ahead) await this.runAll(NEW_VALUE_STEPS, undefined, 'values');
+      return ahead;
     } catch (e: unknown) {
-      this.logger.error(`[news] 첫 받기 예외(무시): ${String(e)}`);
+      this.logger.error(`[first-run] 예외(무시): ${String(e)}`);
       return false;
     }
   }
@@ -332,11 +368,15 @@ export class DailyJobsScheduler implements OnApplicationBootstrap {
       counts: sumJobCounts(results.map((r) => r.counts ?? null)),
       error: failed.length > 0 ? failed.map((f) => f.name).join(', ') : null,
     });
-    if (failed.length > 0) {
+    await this.recordNews(results);
+    const loud = this.health
+      ? failed.filter((f) => f.name !== NEWS_STEP)
+      : failed;
+    if (loud.length > 0) {
       await this.notifier.notifyText(
         [
-          `⚠️ 중독사회 ${marks.label} 실패 ${failed.length}/${results.length}`,
-          ...failed.map(
+          `⚠️ 중독사회 ${marks.label} 실패 ${loud.length}/${results.length}`,
+          ...loud.map(
             (f) => `- ${f.name} (exit ${f.code}): ${f.tail.slice(-300)}`,
           ),
           `기록: ${nightlyUrl()}`,
@@ -345,6 +385,16 @@ export class DailyJobsScheduler implements OnApplicationBootstrap {
       );
     }
     return results;
+  }
+
+  /** 소식 받기의 잇단 실패 — 사흘이 되면 한 번 알리고, 다시 되면 풀린다 (SOC-ADDICT-9 ■4). */
+  private async recordNews(results: StepResult[]): Promise<void> {
+    const r = results.find((x) => x.name === NEWS_STEP);
+    if (!r || !this.health) return;
+    if (r.ok) await this.health.ok('news');
+    else
+      await this.health.fail('news', '중독뉴스 소식 받기', r.tail.slice(-300));
+    await this.health.flush();
   }
 
   runStep(step: DailyStep): Promise<StepResult> {

@@ -22,6 +22,7 @@ import { toIso3 } from './countryCodes.ts';
 import { isStatusGap } from './legalStatusNote.ts';
 import { middleDots } from './storeText.ts';
 import { readableIndicatorEn } from './indicatorNameEn.ts';
+import { readableIndicatorKo } from './drugNameKo.ts';
 
 export const STORE_CONTRACT = 'addict_store_export_v1';
 export const STORE_DIR = 'addict_store';
@@ -551,7 +552,7 @@ export function cellView(cell: StoreCell, locale: string): CellView {
 }
 
 export const indicatorName = (i: { name: string; name_en: string | null }, locale: string) =>
-  middleDots(locale === 'ko' ? i.name : readableIndicatorEn(i.name_en ?? ''));
+  middleDots(locale === 'ko' ? readableIndicatorKo(i.name, i.name_en) : readableIndicatorEn(i.name_en ?? ''));
 
 /**
  * 값 글 — 파일의 값 글(value_text) → 수. 값이 없으면 null(부른 쪽이 「공식 수 없음」).

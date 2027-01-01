@@ -607,8 +607,12 @@
   },
   "releases": {
     "note": "{year} results have been published · the value will appear here once checked",
+    "final": "Final {year} results have been published · the value will be updated once checked",
     "original": "Original ↗",
     "provisional": "provisional",
+    "corrected": "The {period} value was corrected from {from} to {to} on {day} {month} {year}",
+    "confirmed": "The {period} value, {to}, was confirmed as final on {day} {month} {year}; it did not change",
+    "oldOriginal": "Source of the earlier value ↗",
     "asOf": "Values last added {values} · last checked for new releases {monitored}"
   },
   "news": {

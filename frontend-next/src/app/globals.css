@@ -1141,3 +1141,13 @@ body:has(.page-boxes) .content-plate {
     padding: 11px 0;
   }
 }
+
+/* 관리자 화면 맨 위 — 사흘 넘게 잇달아 실패한 감시 (SOC-ADDICT-9 ■4) */
+.watch-alert {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid #b42318;
+  background: #fef3f2;
+  color: #7a271a;
+  overflow-wrap: anywhere;
+}

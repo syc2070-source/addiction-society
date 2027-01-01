@@ -7,13 +7,16 @@
  *    만 10~64세 — 보고서가 같은 해 −11.5%p.
  *  - kcgp_youth_gambling_* 2020: 중1~고2 → 중1~고3(고3 첫 포함) · 온라인·우편(코로나19) ·
  *    2022: 초4~고3(4차 시범조사) — 모집단이 달라 직접 비교 불가.
+ *  - kocca_game_usage_rate 2026: 보고서가 10~69세 값만 적음(앞 해들은 10~64세 기준값) — SOC-ADDICT-9.
+ *  - kcgp_youth_v2 2026: 평생 경험을 도박 유형별로 물어 한 가지 이상이면 경험자로 셈(보고서 21쪽).
  *
  * 데이터 파일(seed json)의 breakYears 와 같아야 한다(시험이 대조). 새 DB 는 seed 가,
  * 이미 있는 지표 행은 migration 이 채운다(seed 는 넣기만이라 기존 행을 쓰지 않음).
  */
 export const INDICATOR_BREAK_YEARS: Record<string, number[]> = {
-  kocca_game_usage_rate: [2023],
+  kocca_game_usage_rate: [2023, 2026],
   kcgp_youth_gambling_problem_rate: [2020, 2022],
   kcgp_youth_gambling_atrisk_rate: [2020, 2022],
   kcgp_youth_gambling_problem_group_rate: [2020, 2022],
+  kcgp_youth_v2: [2026],
 };

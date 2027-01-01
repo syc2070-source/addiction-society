@@ -17,36 +17,17 @@
  *
  * 넣기만(SOC-R2 ■3): 지표는 code, 관측치는 (지표·소스·지역·기간·qualifier) 기준.
  * 있으면 쓰지 않는다 — 값·status·fetched_at 모두 그대로. 값이 다르면 seed_diff 로그만.
+ * 값을 고치려면 그 줄에 correction(까닭)을 적는다 — 앞 값이 고침 기록으로 남는다(SOC-ADDICT-9 ■2).
  * 원본 URL 없는·공식 도메인 아닌 관측치는 거절(indicator-seed.ts). 재실행해도 중복 0.
  */
 import 'reflect-metadata';
 import { AppDataSource } from '../../data-source';
 import { Indicator } from '../entities/indicator.entity';
 import { Observation } from '../entities/observation.entity';
-import kcgp from './kcgp-youth.data.json';
-import knhanes from './knhanes.data.json';
-import drugOffenders from './drug-offenders.data.json';
-import whoAlcohol from './who-alcohol.data.json';
-import niaSmartphone from './nia-smartphone.data.json';
-import koccaGame from './kocca-game.data.json';
-import unodcWdr from './unodc-wdr.data.json';
+import { DATA_FILES } from './data-files';
 import { SeedInsertOnly } from '../../common/seed-insert-only';
 import { printJobCounts } from '../../common/job-counts';
-import {
-  IndicatorDataFile,
-  SeedReport,
-  seedIndicatorFile,
-} from './indicator-seed';
-
-export const DATA_FILES = [
-  kcgp,
-  knhanes,
-  drugOffenders,
-  whoAlcohol,
-  niaSmartphone,
-  koccaGame,
-  unodcWdr,
-] as unknown as IndicatorDataFile[];
+import { type SeedReport, seedIndicatorFile } from './indicator-seed';
 
 async function run() {
   const ds = AppDataSource;
@@ -75,6 +56,8 @@ async function run() {
   console.log(
     `[collect:indicators] observations: 신규 ${obsSeed.inserted} / 기존 건너뜀 ${obsSeed.skipped} / 거절 ${rejected.length} (총 ${obsTotal})`,
   );
+  const corrected = report.corrected ?? [];
+  for (const c of corrected) console.log(`[collect:indicators] 고침 ${c}`);
   for (const r of rejected) {
     console.warn(`[collect:indicators] 거절 ${r.key}: ${r.reason}`);
   }
@@ -82,6 +65,7 @@ async function run() {
   obsSeed.print();
   printJobCounts({
     inserted: indSeed.inserted + obsSeed.inserted,
+    updated: corrected.length,
     skipped: indSeed.skipped + obsSeed.skipped + rejected.length,
     diff: indSeed.diffs.length + obsSeed.diffs.length,
   });
@@ -89,7 +73,9 @@ async function run() {
   await ds.destroy();
 }
 
-run().catch((e) => {
-  console.error('[collect:indicators] 실패:', e);
-  process.exit(1);
-});
+if (require.main === module) {
+  run().catch((e) => {
+    console.error('[collect:indicators] 실패:', e);
+    process.exit(1);
+  });
+}

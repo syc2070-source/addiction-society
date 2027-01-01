@@ -45,8 +45,13 @@ export class SourcesNotifier {
     await this.notifyText(this.buildMessage(source, reason), source.id);
   }
 
-  /** 임의 텍스트 알림(지표 추출 등 소스 외 용도). 웹훅 없으면 로그만, 실패해도 throw 안 함. */
-  async notifyText(content: string, tag = 'observatory'): Promise<void> {
+  /** 알림 통로가 있는가(관리자 화면 · 점검용) */
+  hasChannel(): boolean {
+    return !!this.config.get<string>('DISCORD_WEBHOOK_OBSERVATORY')?.trim();
+  }
+
+  /** 임의 텍스트 알림(지표 추출 등 소스 외 용도). 웹훅 없으면 로그만, 실패해도 throw 안 함. 실제로 보냈으면 참. */
+  async notifyText(content: string, tag = 'observatory'): Promise<boolean> {
     const webhook = this.config
       .get<string>('DISCORD_WEBHOOK_OBSERVATORY')
       ?.trim();
@@ -54,7 +59,7 @@ export class SourcesNotifier {
     if (!webhook) {
       // 웹훅 없음 → 전송 생략, 내용만 로그(무엇을 보낼지 확인 가능)
       this.logger.log(`[알림 생략: 웹훅 미설정] (${tag})\n${content}`);
-      return;
+      return false;
     }
 
     try {
@@ -69,8 +74,10 @@ export class SourcesNotifier {
       } else {
         this.logger.log(`Discord 전송 완료 — ${tag}`);
       }
+      return res.ok;
     } catch (e: any) {
       this.logger.warn(`Discord 전송 예외 — ${tag}: ${e?.message || e}`);
+      return false;
     }
   }
 }

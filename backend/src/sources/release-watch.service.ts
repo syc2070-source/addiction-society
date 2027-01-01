@@ -1,6 +1,7 @@
 import {
   Injectable,
   Logger,
+  Optional,
   type OnApplicationBootstrap,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -8,6 +9,7 @@ import { In, IsNull, Not, Repository } from 'typeorm';
 import { Source } from './entities/source.entity';
 import { SourceEventsService } from './source-events.service';
 import { SourcesNotifier } from './discord.notifier';
+import { WatchHealthService } from './watch-health.service';
 import { computeNextExpected } from './next-expected.util';
 import {
   RELEASE_WATCHES,
@@ -46,6 +48,7 @@ export class ReleaseWatchService implements OnApplicationBootstrap {
     @InjectRepository(Source) private readonly repo: Repository<Source>,
     private readonly events: SourceEventsService,
     private readonly notifier: SourcesNotifier,
+    @Optional() private readonly health?: WatchHealthService,
   ) {}
 
   onApplicationBootstrap(): void {
@@ -111,6 +114,7 @@ export class ReleaseWatchService implements OnApplicationBootstrap {
         }
         await this.repo.update(s.id, update);
         out.read.push(s.id);
+        await this.health?.ok(`release:${s.id}`);
         if (fresh) {
           await this.events.record({
             sourceId: s.id,
@@ -136,6 +140,12 @@ export class ReleaseWatchService implements OnApplicationBootstrap {
       } catch (e: unknown) {
         // 못 읽으면 앞서 읽은 것을 그대로 둔다
         out.failed.push(w.sourceId);
+        await this.health?.fail(
+          `release:${w.sourceId}`,
+          `결과 게시판 읽기 · ${s.titleKo}`,
+          e instanceof Error ? e.message : String(e),
+          now,
+        );
         this.logger.warn(
           `[release] ${w.sourceId} 못 읽음: ${e instanceof Error ? e.message : String(e)}`,
         );

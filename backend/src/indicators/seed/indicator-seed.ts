@@ -1,7 +1,10 @@
 import type { Repository } from 'typeorm';
 import { SeedInsertOnly } from '../../common/seed-insert-only';
 import { Indicator } from '../entities/indicator.entity';
-import { Observation } from '../entities/observation.entity';
+import {
+  Observation,
+  type ObservationRevision,
+} from '../entities/observation.entity';
 
 /**
  * 지표 데이터 파일 → indicators/observations 넣기만 (SOC-R2 ■3 · SOC-R3 ■3).
@@ -10,6 +13,7 @@ import { Observation } from '../entities/observation.entity';
  *  - 지표: code 기준. 없으면 넣고, 있으면 쓰지 않는다. 정의 없으면 넣지 않음(원칙4).
  *  - 관측치: (지표·소스·지역·기간·qualifier) 기준. 없으면 넣고, 있으면 쓰지 않는다 —
  *    값·status·fetched_at 그대로(예: 2022 행 변경 0). 값이 다르면 seed_diff 로그만.
+ *    다만 줄에 correction(까닭)이 있으면 그 값으로 고치고 앞 값을 revisions 에 남긴다(correctionFor).
  *  - 원본 URL 없는 관측치는 거절. 공식 도메인(정부·공공기관)이 아니어도 거절(원칙3).
  *  - 쪽 번호(page)가 있으면 PDF 주소에 #page=N 을 붙이고 note 에도 적는다.
  *  - 한 파일 안에서 같은 키가 두 번 나오면 두 번째는 거절(같은 값 중복 0).
@@ -28,6 +32,13 @@ export interface ObsRow {
   table?: string;
   /** 조사대상(모집단) 등 관측치 단서 */
   note?: string;
+  /** 잠정치 — 확정값으로 고칠 때 이 칸을 지운다 */
+  provisional?: boolean;
+  /**
+   * 이미 실린 값을 이 줄로 고친다는 뜻(SOC-ADDICT-9 ■2) — 까닭이 있을 때만 고친다.
+   * 앞 값은 revisions 에 남는다. 없으면 전처럼 기록(seed_diff)만 하고 값은 그대로다.
+   */
+  correction?: { reason: string; reasonEn?: string };
 }
 
 export interface IndicatorRow {
@@ -130,6 +141,8 @@ export function resolveObservation(
       qualifier,
       sourceUrl: sourceUrl.slice(0, 500),
       note,
+      // 잠정이 아닌 줄은 칸을 비워 DB 기본값(거짓)에 맡긴다
+      provisional: o.provisional ? true : undefined,
     },
   };
 }
@@ -138,6 +151,56 @@ export interface SeedReport {
   indicators: SeedInsertOnly;
   observations: SeedInsertOnly;
   rejected: { key: string; reason: string }[];
+  /** 고친 값(SOC-ADDICT-9 ■2) */
+  corrected?: string[];
+}
+
+/**
+ * 실린 값을 고칠 것 — 값 · 구간 · 잠정 여부 · 원문 · 단서 글 가운데 달라진 것이 있을 때만(같으면 null → 다시 돌려도 기록이 늘지 않음).
+ * 사람이 실은(approved) 값만 고친다. 기계가 읽어 검수를 기다리는 값은 여기서 건드리지 않는다.
+ */
+const num = (v: unknown) => (v == null ? null : Number(v));
+
+export function correctionFor(
+  existing: Observation,
+  next: Partial<Observation>,
+  correction: NonNullable<ObsRow['correction']>,
+  now: Date,
+): Partial<Observation> | null {
+  if (existing.status !== 'approved' || !correction.reason?.trim()) return null;
+  const same =
+    Number(existing.value) === Number(next.value) &&
+    Boolean(existing.provisional) === Boolean(next.provisional) &&
+    existing.sourceUrl === next.sourceUrl &&
+    num(existing.valueLow) === num(next.valueLow) &&
+    num(existing.valueHigh) === num(next.valueHigh) &&
+    (existing.note ?? null) === (next.note ?? null);
+  if (same) return null;
+  const revision: ObservationRevision = {
+    value: existing.value,
+    valueLow: existing.valueLow ?? null,
+    valueHigh: existing.valueHigh ?? null,
+    qualifier: existing.qualifier,
+    sourceUrl: existing.sourceUrl,
+    fetchedAt: new Date(existing.fetchedAt).toISOString(),
+    provisional: Boolean(existing.provisional),
+    note: existing.note ?? null,
+    changedAt: now.toISOString(),
+    reason: correction.reason.trim(),
+    reasonEn: correction.reasonEn?.trim() || null,
+    newValue: next.value,
+    newSourceUrl: next.sourceUrl,
+  };
+  return {
+    value: next.value,
+    valueLow: next.valueLow ?? null,
+    valueHigh: next.valueHigh ?? null,
+    sourceUrl: next.sourceUrl,
+    note: next.note ?? null,
+    provisional: Boolean(next.provisional),
+    fetchedAt: now,
+    revisions: [...(existing.revisions ?? []), revision],
+  };
 }
 
 export async function seedIndicatorFile(
@@ -185,16 +248,28 @@ export async function seedIndicatorFile(
       }
       seen.add(r.key);
       const { row: obs } = r;
+      const where = {
+        indicatorId: indicator.id,
+        sourceId: obs.sourceId ?? undefined,
+        geo: obs.geo,
+        period: obs.period,
+        qualifier: obs.qualifier,
+      };
+      if (o.correction) {
+        const existing = await repos.observations.findOne({ where });
+        const fix = existing && correctionFor(existing, obs, o.correction, now);
+        if (fix) {
+          await repos.observations.save({ ...existing, ...fix });
+          (report.corrected ??= []).push(
+            `${r.key}: ${existing.value} → ${fix.value}`,
+          );
+          continue;
+        }
+      }
       // 비교는 seed 가 정하는 값만(status·fetched_at·revisions·note 는 DB 의 일).
       await report.observations.insertOnly(
         repos.observations,
-        {
-          indicatorId: indicator.id,
-          sourceId: obs.sourceId ?? undefined,
-          geo: obs.geo,
-          period: obs.period,
-          qualifier: obs.qualifier,
-        },
+        where,
         {
           ...obs,
           indicatorId: indicator.id,

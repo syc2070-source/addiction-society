@@ -17,6 +17,7 @@ import { Repository } from 'typeorm';
 import { AppModule } from '../../app.module';
 import { Source } from '../entities/source.entity';
 import { SourcesScheduler } from '../sources.scheduler';
+import { WatchHealthService } from '../watch-health.service';
 
 const BAD_ID = '__test_bad_url__';
 
@@ -76,6 +77,7 @@ async function run() {
 
   // ── 원복 ──
   await repo.delete(BAD_ID);
+  await app.get(WatchHealthService).ok(`monitor:${BAD_ID}`);
   console.log('[monitor-test] 임시 소스 삭제(원복) 완료');
 
   await app.close();

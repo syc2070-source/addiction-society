@@ -9,6 +9,7 @@ import { Source } from './entities/source.entity';
 import { SourcesNotifier } from './discord.notifier';
 import { SourceEventsService } from './source-events.service';
 import { ReleaseWatchService } from './release-watch.service';
+import { WatchHealthService } from './watch-health.service';
 import { computeNextExpected, monthStartOf } from './next-expected.util';
 import {
   type HashFingerprint,
@@ -136,6 +137,7 @@ export class SourcesScheduler {
     private readonly notifier: SourcesNotifier,
     private readonly events: SourceEventsService,
     @Optional() private readonly releases?: ReleaseWatchService,
+    @Optional() private readonly health?: WatchHealthService,
   ) {}
 
   private sleep(ms: number) {
@@ -200,6 +202,7 @@ export class SourcesScheduler {
     // 지표가 걸린 조사는 예정일과 무관하게 날마다 「몇 년 결과까지 나왔나」를 읽는다(SOC-ADDICT-8 ■2).
     // 이월보다 먼저 — 여기서 발표를 잡으면 예정일이 그 자리에서 다시 계산된다.
     await this.releases?.runSafe();
+    await this.health?.flush();
     // 감시 후에 이월한다. 순서가 중요: 예정일이 지난 소스야말로 지금 확인해야 할
     // 대상이므로 먼저 감시하고(발간을 잡으면 그 자리에서 재계산됨),
     // 그래도 발간을 못 잡은 것만 다음 주기로 넘긴다.
@@ -242,6 +245,7 @@ export class SourcesScheduler {
       this.logger.log(`[cron:weekly] 예정일 미상 대상 ${irr.length}건`);
       const res = await this.monitorSources(irr);
       this.logger.log(`[cron:weekly] 완료 ${this.summarize(res)}`);
+      await this.health?.flush();
     } catch (e: any) {
       this.logger.error(`[cron:weekly] 최상위 예외(무시): ${e?.message || e}`);
     }
@@ -384,6 +388,7 @@ export class SourcesScheduler {
         this.logger.log(`[monitor] BLOCKED ${s.id} — 403/405, stale 판정 보류`);
         return { id: s.id, status: 'blocked', method: det.method };
       }
+      await this.health?.ok(`monitor:${s.id}`);
 
       // SOC-R9 ■2: 본문 해시 감시 출처에서 날짜·숫자 글자만 바뀌었으면(길이 차 <1%)
       // 발간 아님 — changed 를 쌓지 않고 확인 줄에 표식 + 감시 로그만. 해시는 새 값으로 둔다.
@@ -502,6 +507,12 @@ export class SourcesScheduler {
         detail: { message: String(e?.message || e), failCount },
         notified: false,
       });
+      await this.health?.fail(
+        `monitor:${s.id}`,
+        `발표 감시 · ${s.titleKo}`,
+        e instanceof Error ? e.message : String(e),
+        now,
+      );
       this.logger.warn(
         `[monitor] FAIL    ${s.id} (${e?.message || e}) — 연속 ${failCount}회${willStale ? ' → stale' : ''}`,
       );

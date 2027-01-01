@@ -270,8 +270,22 @@ export function toCountryCounts(body: unknown): CountryCount[] {
   });
 }
 
-/** 받아 둔 나라 묶음을 다시 받을 때 — 수가 바뀌었거나 받은 지 7일이 넘었을 때만(문을 덜 부른다) */
-export const COUNTRY_MAX_AGE_MS = 7 * 24 * 3600_000;
+const DAY_MS = 24 * 3600_000;
+/** 제 날을 놓쳤을 때(회차 실패) 그래도 다시 받는 나이 */
+export const COUNTRY_MAX_AGE_MS = 10 * DAY_MS;
+
+/**
+ * 나라마다 다시 받는 날(0~6) — 이레에 한 번, 나라마다 다른 날 (SOC-ADDICT-9 ■0).
+ * 「받은 지 7일」로 세면 첫 회에 함께 받은 54곳이 이레 뒤 한 회차에 몰린다.
+ */
+export const refreshSlot = (iso3: string): number =>
+  [...iso3].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1009, 7) % 7;
+
+/** 한국 날짜의 차례 수(하루에 1씩) */
+const kstDayNumber = (d: Date) =>
+  Math.floor((d.getTime() + 9 * 3600_000) / DAY_MS);
+
+/** 나라 묶음을 다시 받을 때 — 없거나, 수가 바뀌었거나, 그 나라의 날이거나(하루 한 번), 너무 오래됐을 때만 */
 
 export function countriesToFetch(
   counts: CountryCount[],
@@ -281,10 +295,11 @@ export function countriesToFetch(
   return counts
     .filter((c) => {
       const s = stored.get(c.iso3);
+      if (!s || s.total !== c.count) return true;
+      const age = now.getTime() - s.fetchedAt.getTime();
       return (
-        !s ||
-        s.total !== c.count ||
-        now.getTime() - s.fetchedAt.getTime() > COUNTRY_MAX_AGE_MS
+        age > COUNTRY_MAX_AGE_MS ||
+        (age > DAY_MS / 2 && kstDayNumber(now) % 7 === refreshSlot(c.iso3))
       );
     })
     .map((c) => c.iso3);

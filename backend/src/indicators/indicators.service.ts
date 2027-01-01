@@ -28,7 +28,7 @@ export class IndicatorsService {
     valuesUpdatedAt: string | null;
     monitoredAt: string | null;
   }> {
-    const [indicators, last, sources] = await Promise.all([
+    const [indicators, last, sources, provisional] = await Promise.all([
       this.indicatorRepo.find(),
       this.observationRepo
         .createQueryBuilder('o')
@@ -39,7 +39,14 @@ export class IndicatorsService {
         .groupBy('o.indicator_id')
         .getRawMany<{ indicatorId: number; period: string; fetchedAt: Date }>(),
       this.sourceRepo?.find() ?? Promise.resolve([] as Source[]),
+      this.observationRepo.find({
+        where: { status: 'approved', provisional: true, qualifier: 'total' },
+        select: { id: true, indicatorId: true, period: true },
+      }),
     ]);
+    const lastPeriod = new Map(
+      last.map((r) => [Number(r.indicatorId), r.period]),
+    );
     const latest = (v: (Date | string | null | undefined)[]) => {
       const t = v.flatMap((x) => (x ? [new Date(x).getTime()] : []));
       return t.length ? new Date(Math.max(...t)).toISOString() : null;
@@ -47,8 +54,13 @@ export class IndicatorsService {
     return {
       items: pendingReleases(
         indicators,
-        new Map(last.map((r) => [Number(r.indicatorId), r.period])),
+        lastPeriod,
         sources,
+        new Set(
+          provisional
+            .filter((o) => lastPeriod.get(o.indicatorId) === o.period)
+            .map((o) => o.indicatorId),
+        ),
       ),
       valuesUpdatedAt: latest(last.map((r) => r.fetchedAt)),
       // 실제로 읽어 낸 때만 센다(lastCheckedAt 은 읽기에 실패해도 바뀐다)

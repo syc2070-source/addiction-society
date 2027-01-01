@@ -27,6 +27,7 @@ import { Observation } from './indicators/entities/observation.entity';
 import { JobRun } from './scheduler/entities/job-run.entity';
 import { EcoInboxItem } from './evidence/entities/eco-inbox.entity';
 import { NewsSnapshot } from './news/entities/news-snapshot.entity';
+import { WatchFailure } from './sources/entities/watch-failure.entity';
 import { EvidenceModule } from './evidence/evidence.module';
 import { validateJwtEnvironment } from './auth/jwt.config';
 import { HealthController } from './health.controller';
@@ -69,6 +70,7 @@ import { HealthController } from './health.controller';
           JobRun,
           EcoInboxItem,
           NewsSnapshot,
+          WatchFailure,
         ],
         // 스키마 변경은 오직 마이그레이션으로만. DB_SYNCHRONIZE='true'를 명시한
         // 경우에만 켜짐(기본 false). 운영에서는 절대 금지(테이블 파괴 위험).

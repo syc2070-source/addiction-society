@@ -8,7 +8,10 @@ import {
 } from 'typeorm';
 import { Indicator } from './indicator.entity';
 
-/** 관측치 개정 이력 1건(revisions jsonb 배열 원소). 값이 바뀔 때 이전 값을 보존한다. */
+/**
+ * 고침 기록 1건(revisions jsonb 배열 원소) — 값이 바뀔 때 앞 값을 보존한다.
+ * 위 여섯 칸은 앞 값, 아래는 바꾼 일(SOC-ADDICT-9 ■2).
+ */
 export interface ObservationRevision {
   value: string;
   valueLow: string | null;
@@ -16,6 +19,18 @@ export interface ObservationRevision {
   qualifier: string | null;
   sourceUrl: string;
   fetchedAt: string; // ISO
+  /** 앞 값이 잠정치였나 */
+  provisional?: boolean;
+  /** 앞 값의 단서 글 */
+  note?: string | null;
+  /** 바꾼 때(ISO) */
+  changedAt?: string;
+  /** 까닭(한국어 · 영어) */
+  reason?: string;
+  reasonEn?: string | null;
+  /** 바꾼 뒤의 값과 원문 */
+  newValue?: string;
+  newSourceUrl?: string;
 }
 
 /**
@@ -116,6 +131,10 @@ export class Observation {
    */
   @Column({ type: 'varchar', length: 300, nullable: true })
   note: string | null;
+
+  /** 잠정치인가(SOC-ADDICT-9 ■2) — 확정값으로 고치면 거짓이 되고 화면의 「(잠정)」도 없어진다. */
+  @Column({ type: 'boolean', default: false })
+  provisional: boolean;
 
   /** 마지막 수집 시각(값 확인/갱신 시각). */
   @Column({ name: 'fetched_at', type: 'timestamptz', default: () => 'now()' })

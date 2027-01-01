@@ -226,6 +226,14 @@ export interface ObservationRevision {
   qualifier: string | null;
   sourceUrl: string;
   fetchedAt: string;
+  provisional?: boolean;
+  note?: string | null;
+  /** 고친 때 · 까닭 · 고친 뒤의 값(SOC-ADDICT-9 ■2) — 옛 기록에는 없다 */
+  changedAt?: string;
+  reason?: string;
+  reasonEn?: string | null;
+  newValue?: string;
+  newSourceUrl?: string;
 }
 
 export interface Observation {
@@ -243,6 +251,8 @@ export interface Observation {
   sourceUrl: string;
   /** 관측치별 단서 — 주로 조사대상(모집단). 회차 간 비교 주의 표시에 쓴다(AS-PDF-RUN). */
   note?: string | null;
+  /** 잠정치인가 */
+  provisional?: boolean;
 }
 
 export function fetchIndicators(params: { domain?: string } = {}) {
@@ -274,6 +284,8 @@ export interface PendingRelease {
   releasedAt: string | null;
   title: string;
   url: string;
+  /** new = 새 해의 결과 · final = 실린 잠정값의 확정 결과(서버가 옛 판이면 없음) */
+  kind?: 'new' | 'final';
 }
 
 export interface Releases {
@@ -286,6 +298,14 @@ export interface Releases {
 
 export function fetchReleases() {
   return get<Releases>("/api/indicators/releases");
+}
+
+/** 사흘 넘게 잇달아 실패한 감시 · 받기(관리자 화면) */
+export function fetchWatchFailures() {
+  return get<{
+    channel: boolean;
+    items: Array<{ label: string; days: number; since: string; notified: boolean }>;
+  }>("/api/health/watch");
 }
 
 /** 방송을 마지막으로 살핀 때 — 밤 회차의 방송 걸음이 끝난 때(없거나 실패면 null) */

@@ -286,7 +286,11 @@ describe('지표 관측치 넣기만', () => {
       (i) => i.code === 'kcgp_youth_v2',
     );
     expect(v2).toBeDefined();
-    expect(v2!.observations.map((o) => o.period)).toEqual(['2024', '2025']);
+    expect(v2!.observations.map((o) => o.period)).toEqual([
+      '2024',
+      '2025',
+      '2026',
+    ]);
     for (const o of v2!.observations) {
       expect(o.note).toContain('2022 이전과 비교 불가');
       expect(o.page).toBeDefined();
@@ -301,7 +305,7 @@ describe('지표 관측치 넣기만', () => {
 
   // SOC-R5 ■3 — 10-15 04:00 둘째 회차 뒤 운영 상태(지표 7 · 관측치 45 = R4 까지의 파일)에서
   // 다음 회차는 R5 새 파일의 지표·관측치만 넣는다. 기존 45 행 변경 0.
-  it('on the 10-15 production state (7 indicators · 45 rows) the next run inserts only the R5 files', async () => {
+  it('on the 10-15 production state (7 indicators) the next run inserts only the R5 files', async () => {
     const r4Files = [
       kcgp,
       knhanes,
@@ -311,7 +315,7 @@ describe('지표 관측치 넣기만', () => {
     const warm = report();
     for (const f of r4Files) await seedIndicatorFile(f, repos as never, warm);
     expect(repos.indicators.rows).toHaveLength(7);
-    expect(repos.observations.rows).toHaveLength(47);
+    expect(repos.observations.rows).toHaveLength(48);
     const before = repos.observations.rows.map((o) => ({ ...o }));
 
     const r = await runAll(repos as never);
@@ -322,9 +326,9 @@ describe('지표 관측치 넣기만', () => {
     expect(r.observations.inserted).toBe(
       r5Ind.flatMap((i) => i.observations).length,
     );
-    expect(r.observations.skipped).toBe(47);
+    expect(r.observations.skipped).toBe(48);
     expect(r.observations.diffs).toEqual([]);
-    expect(repos.observations.rows.slice(0, 47)).toEqual(before);
+    expect(repos.observations.rows.slice(0, 48)).toEqual(before);
   });
 
   it('international publishers are official; WHO values are exactly the GHO display (value [low - high])', () => {

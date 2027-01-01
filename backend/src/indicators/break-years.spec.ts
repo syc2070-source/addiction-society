@@ -25,7 +25,8 @@ describe('indicator break years (SOC-R6 ■2)', () => {
       }
     }
     expect(fromFiles).toEqual(INDICATOR_BREAK_YEARS);
-    expect(fromFiles.kocca_game_usage_rate).toEqual([2023]);
+    expect(fromFiles.kocca_game_usage_rate).toEqual([2023, 2026]);
+    expect(fromFiles.kcgp_youth_v2).toEqual([2026]);
     expect(fromFiles.kcgp_youth_gambling_problem_rate).toEqual([2020, 2022]);
 
     const sql: { q: string; p?: unknown[] }[] = [];
@@ -40,7 +41,7 @@ describe('indicator break years (SOC-R6 ■2)', () => {
       'ADD COLUMN IF NOT EXISTS "break_years" integer[]',
     );
     const updates = sql.slice(1);
-    expect(updates).toHaveLength(4);
+    expect(updates).toHaveLength(5);
     for (const u of updates) {
       expect(u.q).toMatch(/^UPDATE "indicators"/);
       expect(u.q).toContain('"break_years" IS NULL'); // 비어 있을 때만
@@ -48,7 +49,7 @@ describe('indicator break years (SOC-R6 ■2)', () => {
     }
     expect(updates.map((u) => u.p)).toContainEqual([
       'kocca_game_usage_rate',
-      [2023],
+      [2023, 2026],
     ]);
   });
 });

@@ -4,7 +4,8 @@
  *
  * 실행: npm run collect:news
  * 공개 문을 GET 으로만 읽는다(열쇠 0 · 기사 글을 만들거나 옮기지 않음). 한 회차에 부르는 것:
- *   주요 뉴스 1 + 최근 기사 목록 1 + 나라별 수 1 + 기사 수가 바뀐 나라마다 1(첫 회는 기사 있는 나라 모두)
+ *   주요 뉴스 1 + 최근 기사 목록 1 + 나라별 수 1 + 기사 수가 바뀐 나라와 오늘이 제 날인 나라마다 1
+ *   (이레에 한 번 · 나라마다 다른 날 · 첫 회는 기사 있는 나라 모두)
  *   + 목록에 없는 기사 낱개(많아야 LOOKUP_MAX).
  * 사이트는 이 표만 읽는다 — 손님이 와도 중독뉴스를 부르지 않는다.
  * 못 받은 묶음은 건드리지 않아 마지막 것이 날짜와 함께 남는다.
@@ -43,6 +44,8 @@ export interface SnapshotStore {
 export interface CollectResult {
   calls: number;
   homeOk: boolean;
+  /** 나라별 수를 읽었나 — 못 읽으면 나라 칸이 모두 그대로 남는다 */
+  countriesOk: boolean;
   inserted: number;
   updated: number;
   kept: number;
@@ -59,6 +62,7 @@ export async function collectNews(
   const res: CollectResult = {
     calls: 0,
     homeOk: false,
+    countriesOk: false,
     inserted: 0,
     updated: 0,
     kept: 0,
@@ -105,6 +109,7 @@ export async function collectNews(
     await call(`/articles/countries?days=${COUNTRY_DAYS}`),
   );
   if (counts.length === 0) return res;
+  res.countriesOk = true;
   const storedCountries = new Map(
     [...stored.values()]
       .filter((r) => r.key.startsWith(COUNTRY_PREFIX))
@@ -198,7 +203,8 @@ async function main() {
     skipped: res.kept,
   });
   await AppDataSource.destroy();
-  if (!res.homeOk) process.exit(1);
+  // 못 받은 것은 회차 실패로 남긴다 — 사흘 잇달으면 알린다(watch-health)
+  if (!res.homeOk || !res.countriesOk) process.exit(1);
 }
 
 if (require.main === module) {

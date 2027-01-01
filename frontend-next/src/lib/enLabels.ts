@@ -21,6 +21,8 @@ import {
 } from './enIndicators.ts';
 import { BROADCAST_NAMES_EN } from './broadcastNamesEn.ts';
 import { romanizeAddress } from './romanize.ts';
+import { isCorrected } from './observationText.ts';
+import type { ObservationRevision } from './api';
 
 const HANGUL = /[가-힣ㄱ-ㆎ]/;
 
@@ -91,11 +93,13 @@ export function methodNoteLabel(ind: IndicatorText, locale: string): string {
 /** 관측치 단서 — 지표 code · 기간으로 찾는다 */
 export function observationNoteLabel(
   code: string,
-  obs: { period: string; note?: string | null },
+  obs: { period: string; note?: string | null; revisions?: ObservationRevision[] | null },
   locale: string,
 ): string {
   if (locale !== 'en') return obs.note ?? '';
   if (!obs.note) return '';
+  // 고친 값의 단서는 새 글이라 앞 값에 맞춘 영어 표를 쓰지 않는다
+  if (isCorrected(obs)) return englishOnly(obs.note);
   return OBSERVATION_NOTE_EN[code]?.[obs.period] ?? englishOnly(obs.note);
 }
 

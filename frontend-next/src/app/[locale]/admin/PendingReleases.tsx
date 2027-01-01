@@ -28,7 +28,7 @@ export default async function PendingReleases() {
                 <tr key={i.code}>
                   <td>{i.nameKo}</td>
                   <td>{i.valueYear}년</td>
-                  <td>{i.releaseYear}년</td>
+                  <td>{i.releaseYear}년{i.kind === 'final' ? ' 확정' : ''}</td>
                   <td>{i.releasedAt ?? '모름'}</td>
                   <td>
                     <a href={i.url} target="_blank" rel="noopener noreferrer" className="ext-link">

@@ -13,6 +13,8 @@ export interface PendingRelease {
   releasedAt: string | null;
   title: string;
   url: string;
+  /** new = 새 해의 결과 · final = 실린 잠정값의 확정 결과 */
+  kind: 'new' | 'final';
 }
 
 const yearOf = (period: string | undefined) =>
@@ -30,6 +32,8 @@ export function pendingReleases(
   >[],
   lastPeriod: ReadonlyMap<number, string>,
   sources: Pick<Source, 'id' | 'latestRelease'>[],
+  /** 마지막 값이 잠정치인 지표 */
+  provisional: ReadonlySet<number> = new Set(),
 ): PendingRelease[] {
   const out: PendingRelease[] = [];
   for (const s of sources) {
@@ -40,6 +44,24 @@ export function pendingReleases(
       .map((i) => ({ i, year: yearOf(lastPeriod.get(i.id)) }))
       .filter((x) => x.year > 0);
     const newest = Math.max(0, ...own.map((x) => x.year));
+    // 확정 통계집이 나왔고 그 해의 값이 아직 잠정이면 「확정 결과」 줄 — 값을 확정으로 고치면 없어진다
+    if (r.final && r.year === newest) {
+      for (const { i, year } of own) {
+        if (year !== newest || !provisional.has(i.id)) continue;
+        out.push({
+          code: i.code,
+          nameKo: i.nameKo,
+          nameEn: i.nameEn ?? null,
+          sourceId: s.id,
+          valueYear: year,
+          releaseYear: r.year,
+          releasedAt: r.final.date,
+          title: r.final.title,
+          url: r.final.url,
+          kind: 'final',
+        });
+      }
+    }
     if (newest === 0 || r.year <= newest) continue;
     for (const { i, year } of own) {
       if (year !== newest) continue;
@@ -53,6 +75,7 @@ export function pendingReleases(
         releasedAt: r.date,
         title: r.title,
         url: r.url,
+        kind: 'new',
       });
     }
   }

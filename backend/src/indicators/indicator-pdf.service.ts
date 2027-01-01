@@ -616,7 +616,11 @@ export class IndicatorPdfService {
         signal: AbortSignal.timeout(60_000),
         redirect: 'follow',
       });
-      const buf = Buffer.from(await res.arrayBuffer());
+      // 첫 토막만 읽고 끊는다 — 큰 파일을 통째로 메모리에 올리지 않는다
+      const reader = res.body?.getReader();
+      const first = (await reader?.read())?.value;
+      await reader?.cancel();
+      const buf = Buffer.from(first ?? []);
       const head = buf.subarray(0, 4).toString('latin1');
       const disp = res.headers.get('content-disposition');
       const nameMatch = disp?.match(/filename\*?=(?:UTF-8'')?"?([^";]+)"?/i);
@@ -624,7 +628,7 @@ export class IndicatorPdfService {
         url,
         status: res.status,
         contentType: res.headers.get('content-type'),
-        bytes: buf.length,
+        bytes: Number(res.headers.get('content-length')) || buf.length,
         isPdf: head.startsWith('%PDF'),
         isZip: head.startsWith('PK'),
         fileName: nameMatch ? decodeURIComponent(nameMatch[1]) : null,

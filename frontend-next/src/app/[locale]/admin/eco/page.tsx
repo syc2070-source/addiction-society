@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import PendingReleases from '../PendingReleases';
+import WatchAlert from '../WatchAlert';
 import { Link } from '@/i18n/navigation';
 import EcoReviewWindow from './EcoReviewWindow';
 
@@ -49,6 +50,7 @@ export default async function AdminEcoPage({
 
   return (
     <main className="page-container">
+      <WatchAlert />
       <PendingReleases />
       <div className="page-header">
         <div className="page-kicker">Admin</div>

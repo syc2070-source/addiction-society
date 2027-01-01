@@ -23,6 +23,11 @@ export interface ReleaseWatch {
   match: string;
   /** 줄의 고리(href · onclick)에서 글 번호를 뽑아 주소를 짓는다. 없으면 href 그대로 */
   link?: { re: string; to: string };
+  /**
+   * 잠정 결과 뒤에 나오는 확정 통계집의 제목 꼴(같은 게시판). 제목에 해가 없어도 되도록
+   * 「잠정 결과 발표보다 뒤에 올라온 것」을 그 해의 확정으로 읽는다(SOC-ADDICT-9 ■2).
+   */
+  finalMatch?: string;
   /** 다른 발표(월간)를 보는 출처에 얹힌 연간 조사 — 발간일 · 예정일 · 연대기는 건드리지 않는다 */
   yearOnly?: boolean;
 }
@@ -39,6 +44,8 @@ export const RELEASE_WATCHES: readonly ReleaseWatch[] = [
     title: 'td.td-title strong',
     date: 'td.td-date',
     match: '(20\\d\\d)년 국민건강영양조사」?\\s*결과 발표',
+    // 실측: 「국민건강영양조사·청소년건강행태조사 통계집 발간 및 원시자료 공개(12.31.수)」(2025-12-31 · 2024년 결과의 확정)
+    finalMatch: '국민건강영양조사.*통계집.*(발간|공개)',
     link: {
       re: "jf_viewArtcl\\('kdca', '42', '(\\d+)'\\)",
       to: 'https://www.kdca.go.kr/bbs/kdca/42/$1/artclView.do',
@@ -98,21 +105,20 @@ const clean = (s: string) =>
     .replace(/\s*첨부파일 있음\s*$/, '')
     .trim();
 
-/** 목록 글 → 가장 새 해의 결과 한 줄(같은 해가 여럿이면 가장 늦게 올라온 것). 맞는 줄이 없으면 null */
-export function latestRelease(
-  html: string,
-  w: ReleaseWatch,
-  now: Date = new Date(),
-): LatestRelease | null {
+interface BoardRow {
+  title: string;
+  date: string | null;
+  url: string;
+}
+
+/** 목록 글의 줄들 — 제목 · 날 · 주소 */
+function boardRows(html: string, w: ReleaseWatch): BoardRow[] {
   const $ = load(html);
-  const re = new RegExp(w.match);
-  let best: LatestRelease | null = null;
+  const out: BoardRow[] = [];
   $(w.row).each((_, el) => {
     const row = $(el);
     const title = clean(row.find(w.title).first().text());
-    const year = Number(re.exec(title)?.[1]);
-    // 올 수 없는 해(잘못 적힌 제목)는 「새 발표」로 읽지 않는다
-    if (!year || year > now.getUTCFullYear() || NOT_RESULT.test(title)) return;
+    if (!title) return;
     const d = /(\d{4})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})/.exec(
       row.find(w.date).text(),
     );
@@ -130,21 +136,52 @@ export function latestRelease(
         }
       }
     }
+    out.push({ title, date, url });
+  });
+  return out;
+}
+
+/** 목록 글 → 가장 새 해의 결과 한 줄(같은 해가 여럿이면 가장 늦게 올라온 것). 맞는 줄이 없으면 null */
+export function latestRelease(
+  html: string,
+  w: ReleaseWatch,
+  now: Date = new Date(),
+): LatestRelease | null {
+  const rows = boardRows(html, w);
+  const re = new RegExp(w.match);
+  let best: LatestRelease | null = null;
+  for (const r of rows) {
+    const year = Number(re.exec(r.title)?.[1]);
+    // 올 수 없는 해(잘못 적힌 제목)는 「새 발표」로 읽지 않는다
+    if (!year || year > now.getUTCFullYear() || NOT_RESULT.test(r.title))
+      continue;
     if (
       !best ||
       year > best.year ||
-      (year === best.year && (date ?? '') > (best.date ?? ''))
+      (year === best.year && (r.date ?? '') > (best.date ?? ''))
     ) {
       best = {
         year,
-        title: title.slice(0, 200),
-        date,
-        url,
+        title: r.title.slice(0, 200),
+        date: r.date,
+        url: r.url,
         checkedAt: now.toISOString(),
       };
     }
-  });
-  return best;
+  }
+  if (!best || !w.finalMatch) return best;
+  const final = new RegExp(w.finalMatch);
+  const since = best.date;
+  const hit = rows
+    .filter((r) => final.test(r.title) && !NOT_RESULT.test(r.title))
+    .filter((r) => !!since && !!r.date && r.date > since)
+    .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''))[0];
+  return hit
+    ? {
+        ...best,
+        final: { title: hit.title.slice(0, 200), date: hit.date, url: hit.url },
+      }
+    : best;
 }
 
 /** 이 안에 올라온 것만 연대기에 「새 발표」로 남긴다 — 처음 읽을 때 옛 발표가 새 것으로 뜨지 않게 */

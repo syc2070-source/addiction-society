@@ -7,6 +7,7 @@
  * 순수 함수(파일을 읽지 않는다) — 읽은 것을 받아 화면 꼴로 바꾼다. 시험이 en 글의 한글 0 을 본다.
  */
 import { readableIndicatorEn } from './indicatorNameEn.ts';
+import { readableIndicatorKo } from './drugNameKo.ts';
 import {
   STATUS_EN,
   STATUS_KEY,
@@ -356,7 +357,7 @@ export function globeDatasets(
         .filter((i) => i.field === f.code && i.countries > 0)
         .sort((a, b) => b.countries - a.countries || layerPos(a.layer) - layerPos(b.layer) || a.id - b.id);
       for (const ind of own) {
-        const raw = locale === 'ko' ? ind.name : ind.name_en && readableIndicatorEn(ind.name_en, true);
+        const raw = locale === 'ko' ? readableIndicatorKo(ind.name, ind.name_en, true) : ind.name_en && readableIndicatorEn(ind.name_en, true);
         if (!raw) {
           koreanOnly += 1;
           continue;

@@ -4,7 +4,8 @@ import type { AppLocale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { fetchIndicator, fetchReleases, type Observation } from '@/lib/api';
 import ReleaseNote from '@/components/ReleaseNote';
-import { isProvisional } from '@/lib/asOf';
+import { isProvisional, monthName } from '@/lib/asOf';
+import { corrections, isCorrected, yearAges } from '@/lib/observationText';
 import { seriesBreakYears, splitAtBreaks } from '@/lib/seriesBreaks';
 import {
   definitionLabel,
@@ -131,7 +132,9 @@ export default async function IndicatorDetailPage({
   const tr = await getTranslations('releases');
   const [result, releases] = await Promise.all([fetchIndicator(code), fetchReleases()]);
   const pending = releases?.items.find((r) => r.code === result?.indicator.code);
-  const provisional = (o: Observation) => (isProvisional(o) ? ` (${tr('provisional')})` : '');
+  // 값 옆의 말 — 그 해만 다른 대상 나이 · 잠정
+  const beside = (o: Observation) =>
+    [yearAges(o, l), isProvisional(o) ? tr('provisional') : null].filter(Boolean).map((s) => ` (${s})`).join('');
   const indicator = result?.indicator ?? null;
   const observations = result?.observations ?? [];
 
@@ -154,9 +157,10 @@ export default async function IndicatorDetailPage({
 
   const hasTrend = totalSeries.length >= 2;
   // 회차마다 조사대상(note)이 다르면 추이 비교에 주의가 필요하다(AS-PDF-RUN).
+  // 확정값으로 고친 줄의 새 단서(쪽 · 책 이름)도 마찬가지다
   // 잠정치라는 단서는 조사대상이 달라진 것이 아니다 — 비교 주의에서 뺀다
   const seriesNotes = new Set(
-    totalSeries.filter((o) => !isProvisional(o)).map((o) => o.note ?? '').filter(Boolean),
+    totalSeries.filter((o) => !isProvisional(o) && !isCorrected(o)).map((o) => o.note ?? '').filter(Boolean),
   );
   const seriesBreak = hasTrend && seriesNotes.size > 1;
   // SOC-R6 ■2: 지표 메타의 조사 설계 변경 해 중 이 시계열 안에 드는 것
@@ -235,9 +239,9 @@ export default async function IndicatorDetailPage({
                   series={totalSeries}
                   breakYears={indicator.breakYears}
                 />
-                {totalSeries.some(isProvisional) && (
+                {totalSeries.some((o) => beside(o)) && (
                   <p className="status-note">
-                    {totalSeries.filter(isProvisional).map((o) => `${o.period} ${o.value}${indicator.unit ? unitLabel(indicator.unit, l) : ''}${provisional(o)}`).join(' · ')}
+                    {totalSeries.filter((o) => beside(o)).map((o) => `${o.period} ${o.value}${indicator.unit ? unitLabel(indicator.unit, l) : ''}${beside(o)}`).join(' · ')}
                   </p>
                 )}
                 {designBreaks.length > 0 && (
@@ -297,6 +301,26 @@ export default async function IndicatorDetailPage({
             {/* 전체 관측치 (원본 딥링크) */}
             <section className="report-section">
               <h2>{t('series')}</h2>
+              {corrections(observations, l).map((c) => {
+                const u = indicator.unit ? unitLabel(indicator.unit, l) : '';
+                const unit = u && u !== '%' && l !== 'ko' ? ` ${u}` : u;
+                return (
+                  <p key={c.key} className="status-note" data-corrected={c.period}>
+                    {tr(c.sameValue ? 'confirmed' : 'corrected', {
+                      period: c.qualifier && c.qualifier !== 'total' ? `${c.period} (${qualLabel(c.qualifier)})` : c.period,
+                      year: c.on.year,
+                      month: l === 'ko' ? c.on.month : monthName(Number(c.on.month)),
+                      day: c.on.day,
+                      from: `${c.from}${unit}${c.fromProvisional ? ` (${tr('provisional')})` : ''}`,
+                      to: `${c.to}${unit}`,
+                    })}
+                    {c.reason ? ` · ${c.reason}` : ''}{' · '}
+                    <a href={c.oldUrl} target="_blank" rel="noopener noreferrer" className="ext-link">
+                      {tr('oldOriginal')}
+                    </a>
+                  </p>
+                );
+              })}
               {observations.length === 0 ? (
                 <p className="status-note">{tc('collectingEmpty')}</p>
               ) : (
@@ -326,7 +350,7 @@ export default async function IndicatorDetailPage({
                             {o.valueLow && o.valueHigh
                               ? ` (${o.valueLow}–${o.valueHigh})`
                               : ''}
-                            {provisional(o)}
+                            {beside(o)}
                           </td>
                           <td className="cell-note">
                             {observationNoteLabel(indicator.code, o, l)}

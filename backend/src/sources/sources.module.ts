@@ -3,6 +3,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Source } from './entities/source.entity';
 import { SourceEvent } from './entities/source-event.entity';
 import { BroadcastItem } from './entities/broadcast-item.entity';
+import { WatchFailure } from './entities/watch-failure.entity';
+import { WatchHealthService } from './watch-health.service';
 import { SourcesService } from './sources.service';
 import { SourcesController } from './sources.controller';
 import { TimelineController } from './timeline.controller';
@@ -13,7 +15,14 @@ import { SourceEventsService } from './source-events.service';
 
 // ScheduleModule.forRoot()는 SchedulerModule에서 이미 등록됨 → 여기서 재등록하지 않는다.
 @Module({
-  imports: [TypeOrmModule.forFeature([Source, SourceEvent, BroadcastItem])],
+  imports: [
+    TypeOrmModule.forFeature([
+      Source,
+      SourceEvent,
+      BroadcastItem,
+      WatchFailure,
+    ]),
+  ],
   controllers: [SourcesController, TimelineController],
   providers: [
     SourcesService,
@@ -21,7 +30,13 @@ import { SourceEventsService } from './source-events.service';
     ReleaseWatchService,
     SourcesNotifier,
     SourceEventsService,
+    WatchHealthService,
   ],
-  exports: [SourcesService, SourceEventsService, SourcesNotifier],
+  exports: [
+    SourcesService,
+    SourceEventsService,
+    SourcesNotifier,
+    WatchHealthService,
+  ],
 })
 export class SourcesModule {}

@@ -6,6 +6,9 @@ import {
 } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { JobRun } from './scheduler/entities/job-run.entity';
+import { PDF_CHECK_STEP } from './indicators/indicators.scheduler';
+import { SourcesNotifier } from './sources/discord.notifier';
+import { WatchHealthService } from './sources/watch-health.service';
 import { nightlySummary, NightlySummary } from './scheduler/job-runs';
 import { Source } from './sources/entities/source.entity';
 import { SourceEvent } from './sources/entities/source-event.entity';
@@ -37,7 +40,42 @@ const REVIEW_COLUMNS = [
  */
 @Controller('api/health')
 export class HealthController {
-  constructor(@Optional() private readonly dataSource?: DataSource) {}
+  constructor(
+    @Optional() private readonly dataSource?: DataSource,
+    @Optional() private readonly watchHealth?: WatchHealthService,
+    @Optional() private readonly notifier?: SourcesNotifier,
+  ) {}
+
+  /**
+   * 사흘 넘게 잇달아 실패한 감시 · 받기 (SOC-ADDICT-9 ■4) — 관리자 화면의 붉은 줄이 읽는다.
+   * 이름 · 날짜만. 오류 글은 내보내지 않는다. channel = 알림 통로가 있는가.
+   */
+  @Get('watch')
+  async watch() {
+    if (!this.watchHealth) throw new ServiceUnavailableException('not ready');
+    const rows = await this.watchHealth.failing();
+    return {
+      channel: this.notifier?.hasChannel() ?? false,
+      items: rows.map((r) => ({
+        label: r.label,
+        days: r.days,
+        since: r.firstFailedOn,
+        notified: r.alertedAt !== null,
+      })),
+    };
+  }
+
+  /** PDF 점검 결과(SOC-ADDICT-9 ■5) — 한 번 돈 기록. 없으면 null. */
+  @Get('pdf')
+  async pdf() {
+    if (!this.dataSource?.isInitialized)
+      throw new ServiceUnavailableException('db not ready');
+    const row = await this.dataSource.getRepository(JobRun).findOne({
+      where: { step: PDF_CHECK_STEP },
+      order: { startedAt: 'DESC' },
+    });
+    return { checkedAt: row?.startedAt ?? null, result: row?.counts ?? null };
+  }
 
   @Get()
   async get() {

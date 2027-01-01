@@ -18,6 +18,9 @@ const MONTHS = [
   'December',
 ];
 
+/** 달의 영어 이름(1~12) */
+export const monthName = (m: number): string => MONTHS[m - 1];
+
 /** ko 「1월 2일」 · en 「2 January」 */
 export function dayText(iso: string | null | undefined, locale: string): string | null {
   const d = iso ? kst(iso) : null;
@@ -33,8 +36,9 @@ export function timeText(iso: string | null | undefined, locale: string): string
   return locale === 'ko' ? `${day} ${hm}` : `${day}, ${hm} KST`;
 }
 
-/** 값이 잠정치인가 — 값을 옮길 때 단서 글에 「잠정」을 적는다 */
-export const isProvisional = (o: { note?: string | null }): boolean => /잠정/.test(o.note ?? '');
+/** 값이 잠정치인가 — 값의 속성(provisional). 서버가 옛 판이면 단서 글의 「잠정」으로 읽는다 */
+export const isProvisional = (o: { note?: string | null; provisional?: boolean }): boolean =>
+  o.provisional ?? /잠정/.test(o.note ?? '');
 
 /** 이미 보이는 줄(주소 · 제목)과 겹치지 않는 것만 n줄 */
 export function withoutShown<T extends { url: string; title: string }>(

@@ -53,9 +53,9 @@ export const METHOD_NOTE_EN: Record<string, string> = {
   kcgp_youth_gambling_atrisk_rate:
     'Korea Problem Gambling Agency, Youth Gambling (Problem) Survey. Statistics Korea approval No. 469001. The at-risk group is defined by the survey\'s gambling problem screening scale.',
   kcgp_youth_v2:
-    'Korea Problem Gambling Agency "Youth Gambling Survey" (2024 onward · approved national statistics No. 469001). Because the survey design changed, its figures cannot be compared with the 2015–2022 "Youth Gambling Problem Survey" (2024 report, explanatory note 10) — so it is kept as a separate indicator from kcgp_youth_gambling_*. Weighted values.',
+    'Korea Problem Gambling Agency "Youth Gambling Survey" (2024 onward · approved national statistics No. 469001). Because the survey design changed, its figures cannot be compared with the 2015–2022 "Youth Gambling Problem Survey" (2024 report, explanatory note 10) — so it is kept as a separate indicator from kcgp_youth_gambling_*. Weighted values. From 2026 the lifetime question changed (one question on ever having gambled → asked for each type of gambling, and anyone with one or more counts) — not compared with earlier years (2026 report p.21).',
   kocca_game_usage_rate:
-    'KOCCA "Game User Survey" (approved national statistics). 2016–2022 ages 10–65 (the 2022 report also says 10–64 in places) · 2023 ages 10–64 · 2024 onward ages 10–69; this series uses the ages 10–64 value the reports give. The method changed a little every year (2023 sample 3,000 → 10,000 · 2024 larger online share) — compare years with caution. The −11.5%p in 2023 falls in the year of the design change.',
+    'KOCCA "Game User Survey" (approved national statistics). 2016–2022 ages 10–65 (the 2022 report also says 10–64 in places) · 2023 ages 10–64 · 2024 onward ages 10–69; this series uses the ages 10–64 value the reports give. The method changed a little every year (2023 sample 3,000 → 10,000 · 2024 larger online share) — compare years with caution. The −11.5%p in 2023 falls in the year of the design change. 2026 is the ages 10–69 value, because that report gives no ages 10–64 value — it is not compared with earlier years.',
   nia_smartphone_overdependence_rate:
     'Ministry of Science and ICT and National Information Society Agency (NIA) "Smartphone Overdependence Survey" (approved national statistics). Face-to-face interviews in 10,000 households nationwide · 20,000–30,000 household members. One "smartphone overdependence scale" since 2016 · ages 3–69 — not comparable with values before 2015 (2025 report p.38). Only the overall values stated in press releases and reports; no calculation here.',
 };
@@ -195,6 +195,8 @@ export const OBSERVATION_NOTE_EN: Record<string, Record<string, string>> = {
       'Not comparable with 2022 or earlier · 13,368 student respondents, elementary grade 4 to high school year 3 (population 3,936,614) · lifetime · p.23 · "2024 Youth Gambling Survey" (2025-02 · PDF p.45) Table 2-1 total "(13,368) 4.3" · "4.3% of youth have gambled at least once in their lifetime"',
     '2025':
       'Not comparable with 2022 or earlier · 13,481 student respondents, elementary grade 4 to high school year 3 (population 3,941,153) · lifetime · p.25 · "2025 Youth Gambling Survey results report" (PDF p.47) Table 2-1 "The 2025 lifetime gambling experience rate was 4.0%, slightly down from the previous year (4.3%)"',
+    '2026':
+      'Not comparable with 2022 or earlier · question changed: students were asked about each online and offline type of gambling, and those with one or more were counted as having gambled (p.21) · 13,404 student respondents, elementary grade 4 to high school year 3 · p.33 · "2026 Youth Gambling Survey" (PDF p.55) Table 2-7 total "(13,404) 4.9"',
   },
   kocca_game_usage_rate: {
     '2016':
@@ -217,6 +219,8 @@ export const OBSERVATION_NOTE_EN: Record<string, Record<string, string>> = {
       'Ages 10–64 basis (survey covers 10–69 · headline 59.9) · online for ages 15+ · p.13 · "2024 Game User Survey" (PDF p.35) Table 2-1 footnote "The 2024 game usage rate for ages 10–64 is 62.8%"',
     '2025':
       'Ages 10–64 basis (survey covers 10–69 · headline 50.2) · p.15 · "2025 Game User Survey" (PDF p.41) Figure 2-1 note "The game usage rate for ages 10–64 was 62.8% in 2024 and 52.7% in 2025"',
+    '2026':
+      'Ages 10–69 this year, n=10,335 · earlier years are ages 10–64 values, so not compared · arcade now explicitly includes crane machines · p.19 · "2026 Game User Survey" (PDF p.41) "the 2026 game usage rate was 48.2%, down 2.0%p from the previous year (50.2%)" — that 50.2% is also an ages 10–69 value',
   },
   nia_smartphone_overdependence_rate: {
     '2016': `${NIA_PREFIX}${MSIT} 2017-01-23 "The overall smartphone overdependence risk group (high-risk + potential-risk) was 17.8% (7,426 thousand people)" · NIA report printed p.28 · first year of the unified scale`,
