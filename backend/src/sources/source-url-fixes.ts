@@ -31,6 +31,22 @@ export const KOCCA_GAME_BOARD = {
   date: 'td[data-label="등록일"]',
 };
 
+/**
+ * SOC-ADDICT-8 ■2 — 조사 이름이 바뀌었다: 2025 까지 「게임이용자 실태조사」, 2026 은 「게임 이용자 조사」.
+ * 옛 검색 목록에는 2026 보고서(2026-12-22)가 나오지 않아 감시가 놓쳤다(2027-01-01 「발간 미확인」 이월).
+ * 「게임 이용자」 로 찾고, 같은 목록의 「해외 시장의 한국 게임 이용자 조사」 같은 다른 조사는 match 로 건너뛴다.
+ */
+export const KOCCA_GAME_URL_A8 =
+  'https://www.kocca.kr/kocca/bbs/list/B0000147.do?menuNo=204153&searchCnd=1&searchWrd=%EA%B2%8C%EC%9E%84%20%EC%9D%B4%EC%9A%A9%EC%9E%90';
+
+export const KOCCA_GAME_MATCH =
+  '^(20\\d\\d)년?\\s*게임\\s?이용자\\s?(실태\\s?)?조사';
+
+export const KOCCA_GAME_BOARD_A8 = {
+  ...KOCCA_GAME_BOARD,
+  match: KOCCA_GAME_MATCH,
+};
+
 export const EUDA_STATBULLETIN_URL =
   'https://www.euda.europa.eu/data/stats2026_en';
 
@@ -58,6 +74,17 @@ export const SOURCE_URL_FIXES_R6: SourceUrlFix[] = [
     to: EUDA_STATBULLETIN_URL,
     reason:
       'euda_edr 과 같은 EDR 주소였음 — 통계공보 고유 주소(Statistical Bulletin 2026 home)로',
+  },
+];
+
+export const SOURCE_URL_FIXES_A8: SourceUrlFix[] = [
+  {
+    id: 'kocca_game',
+    from: KOCCA_GAME_URL,
+    to: KOCCA_GAME_URL_A8,
+    accessDetail: { board: KOCCA_GAME_BOARD_A8 },
+    reason:
+      '조사 이름이 2026년부터 「게임 이용자 조사」 로 바뀌어 옛 검색 목록에 안 나옴 — 「게임 이용자」 목록에서 제목이 맞는 첫 줄로 감시',
   },
 ];
 
@@ -101,14 +128,17 @@ export function updatedCount(res: unknown): number {
 }
 
 /** source_updated 사건 1건 SQL. detail = {from,to,reason,reset} */
-export function fixEventSql(f: SourceUrlFix): [string, unknown[]] {
+export function fixEventSql(
+  f: SourceUrlFix,
+  by = 'SOC-R6',
+): [string, unknown[]] {
   const detail = {
     from: f.from,
     to: f.to,
     reason: f.reason,
     reset: ['contentHash', 'etag', 'lastModified', 'lastCheckedAt'],
     ...(f.accessDetail !== undefined ? { accessDetail: f.accessDetail } : {}),
-    by: 'SOC-R6',
+    by,
   };
   return [
     `INSERT INTO source_events (source_id, event_type, detail, notified) VALUES ($1, 'source_updated', $2::jsonb, false)`,

@@ -10,6 +10,7 @@ import { AuthModule } from './auth/auth.module';
 import { SchedulerModule } from './scheduler/scheduler.module';
 import { ReportsModule } from './reports/reports.module';
 import { SourcesModule } from './sources/sources.module';
+import { NewsModule } from './news/news.module';
 import { IndicatorsModule } from './indicators/indicators.module';
 
 import { User } from './auth/entities/user.entity';
@@ -25,6 +26,7 @@ import { Indicator } from './indicators/entities/indicator.entity';
 import { Observation } from './indicators/entities/observation.entity';
 import { JobRun } from './scheduler/entities/job-run.entity';
 import { EcoInboxItem } from './evidence/entities/eco-inbox.entity';
+import { NewsSnapshot } from './news/entities/news-snapshot.entity';
 import { EvidenceModule } from './evidence/evidence.module';
 import { validateJwtEnvironment } from './auth/jwt.config';
 import { HealthController } from './health.controller';
@@ -66,6 +68,7 @@ import { HealthController } from './health.controller';
           Observation,
           JobRun,
           EcoInboxItem,
+          NewsSnapshot,
         ],
         // 스키마 변경은 오직 마이그레이션으로만. DB_SYNCHRONIZE='true'를 명시한
         // 경우에만 켜짐(기본 false). 운영에서는 절대 금지(테이블 파괴 위험).
@@ -88,6 +91,7 @@ import { HealthController } from './health.controller';
     SchedulerModule,
     ReportsModule,
     SourcesModule,
+    NewsModule,
     IndicatorsModule,
     EvidenceModule,
   ],

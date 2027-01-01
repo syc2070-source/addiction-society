@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fingerprint, storeTextEn, templateOf, toTable, wdrParts, type StoreTextRow } from './storeTextEn.ts';
 import { middleDots, scopeFull } from './storeText.ts';
+import { NAME_WITH_NUMBER } from './storeTextEn.ts';
 import type { StoreCountry } from './addictStore.ts';
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
@@ -48,7 +49,8 @@ test('numbers, years, ages and units come from the Korean text, none added and n
       .replace(/(\d{1,2})월/g, (_, m) => MONTH[Number(m) - 1])
       .replace(/(?<=\d),(?=\d{3})/g, '')
       .match(new RegExp(`\\d+(?:\\.\\d+)?|${MONTH.join('|')}`, 'g')) ?? []).sort();
-  const numsEn = (s: string) => (s.replace(/(?<=\d),(?=\d{3})/g, '').match(new RegExp(`\\d+(?:\\.\\d+)?|${MONTH.join('|')}`, 'g')) ?? []).sort();
+  // 기관 이름 속의 수(스페인 부처 「… Agenda 2030」)는 자료의 수가 아니다
+  const numsEn = (s: string) => (s.replaceAll(NAME_WITH_NUMBER, '').replace(/(?<=\d),(?=\d{3})/g, '').match(new RegExp(`\\d+(?:\\.\\d+)?|${MONTH.join('|')}`, 'g')) ?? []).sort();
   for (const x of TEXTS) {
     const en = storeTextEn(TABLE, x.code, x.ko)!;
     assert.ok(!HANGUL.test(en), en);

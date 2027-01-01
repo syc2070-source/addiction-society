@@ -59,6 +59,10 @@ export const DESIGNS = [
   'qualitative',
   'systematic_review',
   'meta_analysis',
+  'experimental',
+  'longitudinal',
+  'quasi_experimental',
+  'mixed',
   'other',
 ] as const;
 export type Design = (typeof DESIGNS)[number];

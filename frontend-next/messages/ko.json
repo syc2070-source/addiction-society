@@ -282,7 +282,7 @@
   },
   "homeV4": {
     "scaleLine": "연구 카드 {cards}장 · 한국 {korea}장 · 나라·지역 {countries}곳",
-    "scaleNote": "{date} 기준 · 나라가 적히지 않은 카드는 나라·지역 수에서 뺐습니다.",
+    "scaleNote": "{date}에 실은 연구 카드 기준 · 나라가 적히지 않은 카드는 나라·지역 수에서 뺐습니다.",
     "whoKicker": "소관 부처",
     "whoTitle": "중독 유형별 소관 부처",
     "whatKicker": "최근 발표",
@@ -339,6 +339,10 @@
       "qualitative": "질적 연구",
       "systematic_review": "체계적 문헌고찰",
       "meta_analysis": "메타분석",
+      "experimental": "실험 연구",
+      "longitudinal": "종단 연구",
+      "quasi_experimental": "준실험 연구",
+      "mixed": "혼합 연구",
       "other": "기타"
     },
     "license": {
@@ -600,5 +604,40 @@
     "backToPolicy": "← 정책 페이지로",
     "referenceLabel": "참고",
     "backHome": "← 첫 화면으로"
+  },
+  "releases": {
+    "note": "{year}년 결과가 발표되었습니다 · 값은 확인 뒤 싣습니다",
+    "original": "원문 ↗",
+    "provisional": "잠정",
+    "asOf": "값을 마지막으로 옮긴 날 {values} · 새 발표를 마지막으로 살핀 때 {monitored}"
+  },
+  "news": {
+    "kicker": "중독뉴스",
+    "title": "중독뉴스에서 온 소식",
+    "desc": "중독뉴스의 주요 뉴스와 정책·회복 기사 가운데 새로 실린 것입니다. 제목을 누르면 기사 원문으로 갑니다.",
+    "asOf": "{at} 기준",
+    "more": "중독뉴스에서 더 보기 →",
+    "countryTitle": "이 나라의 최근 중독 기사",
+    "countryMore": "중독뉴스에서 이 나라 기사 모두 보기 →",
+    "englishOnly": "제목이 영어인 기사만 보입니다",
+    "top": "주요 뉴스",
+    "field": {
+      "policy": "정책",
+      "substance": "알코올·약물",
+      "recovery": "사회와 회복",
+      "gambling": "도박",
+      "digital": "게임·디지털"
+    },
+    "countryJump": "이 나라의 최근 중독 기사 ↓"
+  },
+  "newCards": {
+    "title": "새로 실린 연구",
+    "asOf": "{date}에 실은 연구 {n}편 가운데 유형마다 가장 새로운 것입니다.",
+    "typeAsOf": "{date}에 실은 이 유형의 연구 {n}편 가운데 가장 새로운 것입니다.",
+    "loaded": "{date}에 실음"
+  },
+  "checked": {
+    "releases": "발표는 {releases}, 방송은 {broadcasts}에 마지막으로 살폈습니다.",
+    "releasesOnly": "발표는 {releases}에 마지막으로 살폈습니다."
   }
 }

@@ -20,8 +20,8 @@ import { SeedInsertOnly } from '../../common/seed-insert-only';
 import { printJobCounts } from '../../common/job-counts';
 import {
   EUDA_STATBULLETIN_URL,
-  KOCCA_GAME_BOARD,
-  KOCCA_GAME_URL,
+  KOCCA_GAME_BOARD_A8,
+  KOCCA_GAME_URL_A8,
 } from '../source-url-fixes';
 
 const M_ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; // 월간 소스용 1~12월
@@ -486,8 +486,8 @@ const SOURCES: Row[] = [
     // SOC-R6 ■1: welcon.kocca.kr 은 JS 이동만 주는 「콘텐츠수출마케팅플랫폼」이라 감시가
     // 빈 본문 해시만 보았다. 실태조사가 실제로 올라오는 연구보고서 게시판(B0000147)을
     // 「게임이용자 실태조사」로 검색한 목록 첫 행(제목+등록일)으로 본다.
-    url: KOCCA_GAME_URL,
-    accessDetail: { board: KOCCA_GAME_BOARD },
+    url: KOCCA_GAME_URL_A8,
+    accessDetail: { board: KOCCA_GAME_BOARD_A8 },
     titleKo: '게임이용자 실태조사',
     titleEn: 'Game User Survey',
     lastPublishedAt: '2025-12-18',

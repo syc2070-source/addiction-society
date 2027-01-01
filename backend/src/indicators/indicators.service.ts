@@ -1,8 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Indicator } from './entities/indicator.entity';
 import { Observation } from './entities/observation.entity';
+import { Source } from '../sources/entities/source.entity';
+import { pendingReleases, type PendingRelease } from './pending-releases';
 import { IndicatorQueryDto, ObservationQueryDto } from './dto/indicator.dto';
 
 @Injectable()
@@ -12,7 +14,47 @@ export class IndicatorsService {
     private readonly indicatorRepo: Repository<Indicator>,
     @InjectRepository(Observation)
     private readonly observationRepo: Repository<Observation>,
+    @Optional()
+    @InjectRepository(Source)
+    private readonly sourceRepo?: Repository<Source>,
   ) {}
+
+  /**
+   * 발표는 나왔는데 값이 아직 안 옮겨진 지표 (SOC-ADDICT-8 ■2) — 값이 옮겨지면 저절로 빠진다.
+   * 함께: 값을 마지막으로 옮긴 때 · 발표 감시가 마지막으로 읽은 때(화면의 「언제 기준」 줄).
+   */
+  async releases(): Promise<{
+    items: PendingRelease[];
+    valuesUpdatedAt: string | null;
+    monitoredAt: string | null;
+  }> {
+    const [indicators, last, sources] = await Promise.all([
+      this.indicatorRepo.find(),
+      this.observationRepo
+        .createQueryBuilder('o')
+        .select('o.indicator_id', 'indicatorId')
+        .addSelect('MAX(o.period)', 'period')
+        .addSelect('MAX(o.fetched_at)', 'fetchedAt')
+        .where("o.status = 'approved'")
+        .groupBy('o.indicator_id')
+        .getRawMany<{ indicatorId: number; period: string; fetchedAt: Date }>(),
+      this.sourceRepo?.find() ?? Promise.resolve([] as Source[]),
+    ]);
+    const latest = (v: (Date | string | null | undefined)[]) => {
+      const t = v.flatMap((x) => (x ? [new Date(x).getTime()] : []));
+      return t.length ? new Date(Math.max(...t)).toISOString() : null;
+    };
+    return {
+      items: pendingReleases(
+        indicators,
+        new Map(last.map((r) => [Number(r.indicatorId), r.period])),
+        sources,
+      ),
+      valuesUpdatedAt: latest(last.map((r) => r.fetchedAt)),
+      // 실제로 읽어 낸 때만 센다(lastCheckedAt 은 읽기에 실패해도 바뀐다)
+      monitoredAt: latest(sources.map((s) => s.latestRelease?.checkedAt)),
+    };
+  }
 
   /** 지표 목록(+관측치 개수). domain 필터. */
   async findAll(query: IndicatorQueryDto): Promise<{

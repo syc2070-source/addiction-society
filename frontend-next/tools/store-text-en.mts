@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fingerprint, storeTextEn, templateOf, toTable, wdrParts, type StoreTextRow } from '../src/lib/storeTextEn.ts';
+import { NAME_WITH_NUMBER, fingerprint, storeTextEn, templateOf, toTable, wdrParts, type StoreTextRow } from '../src/lib/storeTextEn.ts';
 import type { StoreCountry } from '../src/lib/addictStore.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,7 +46,7 @@ const lookedUp = (code: string, ko: string) => (code.startsWith('WDR2026') && /C
 /** 영어 글의 수 · 날짜를 자리로 — 어긋나면 글로 까닭 */
 function toSlots(ko: string, en: string): { en: string } | { error: string } {
   const { template, slots } = templateOf(ko);
-  let out = en;
+  let out = en.replaceAll(NAME_WITH_NUMBER, '\u0001');
   const left = slots.map((v, i) => ({ v, i }));
   // 출처 원문 인용(한글이 든 인용은 자리가 아니라 옮긴 글이다)
   const q = template.includes('「{q}」') ? (template.slice(0, template.indexOf('{q}')).match(/\{[a-z]\}/g) ?? []).length : -1;
@@ -70,7 +70,7 @@ function toSlots(ko: string, en: string): { en: string } | { error: string } {
   });
   if (extra) return { error: `number not in the Korean text: ${extra}` };
   if (left.length) return { error: `missing: ${left.map((x) => x.v).join(' / ')}` };
-  return { en: out.replace('\u0000', `{${q}}`) };
+  return { en: out.replace('\u0000', `{${q}}`).replaceAll('\u0001', NAME_WITH_NUMBER) };
 }
 
 const [cmd, arg] = process.argv.slice(2);

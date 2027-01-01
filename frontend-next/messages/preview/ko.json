@@ -80,6 +80,10 @@
       "qualitative": "질적 연구",
       "systematic_review": "체계적 문헌고찰",
       "meta_analysis": "메타분석",
+      "experimental": "실험 연구",
+      "longitudinal": "종단 연구",
+      "quasi_experimental": "준실험 연구",
+      "mixed": "혼합 연구",
       "other": "기타"
     },
     "license": {

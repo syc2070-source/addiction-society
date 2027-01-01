@@ -608,3 +608,33 @@
     line-height: 44px;
   }
 }
+
+/* ── 새로 실린 연구 · 새 발표 줄 · 언제 기준 (SOC-ADDICT-8) ── */
+
+.newCard {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--blue-line);
+}
+
+.newBlock {
+  margin-top: var(--space-4);
+}
+
+.asOf {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  color: var(--blue-muted);
+}
+
+.releaseNote {
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 3px solid var(--blue-accent);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--blue-text);
+}

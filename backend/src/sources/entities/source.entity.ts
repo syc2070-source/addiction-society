@@ -1,5 +1,17 @@
 import { Entity, PrimaryColumn, Column } from 'typeorm';
 
+/** 기관 게시판에서 찾은 가장 새 결과 한 건 */
+export interface LatestRelease {
+  /** 몇 년 조사 결과인가 — 제목에서 읽은 해 */
+  year: number;
+  title: string;
+  /** 게시판에 올라온 날 YYYY-MM-DD */
+  date: string | null;
+  url: string;
+  /** 마지막으로 읽는 데 성공한 때(ISO) */
+  checkedAt: string;
+}
+
 /**
  * 중독 데이터 관측소 - 데이터 소스 레지스트리
  * 국제/미국/한국 기관의 정기 발간물을 추적하기 위한 메타데이터 테이블.
@@ -106,6 +118,13 @@ export class Source {
   /** 마지막 알림 전송 시각. 쿨다운 기준(change 7일 / manual 30일) */
   @Column({ type: 'timestamptz', name: 'last_notified_at', nullable: true })
   lastNotifiedAt: Date | null;
+
+  /**
+   * 지표가 걸린 조사의 가장 새 결과(SOC-ADDICT-8 ■2) — release-watch.ts 가 기관 게시판에서 읽는다.
+   * 어느 해 결과인지(year)를 알아 「값이 아직 안 옮겨진 새 발표」를 말할 수 있다. 읽은 적 없으면 null.
+   */
+  @Column({ type: 'jsonb', name: 'latest_release', nullable: true })
+  latestRelease: LatestRelease | null;
 
   /** 운영 메모 */
   @Column({ type: 'text', nullable: true })

@@ -75,6 +75,12 @@ export class IndicatorsController {
     return this.indicatorsService.approvePending(body?.code);
   }
 
+  /** 발표는 나왔고 값은 아직인 지표 · 값을 옮긴 날 · 감시가 돈 날 (indicators/:idOrCode 보다 먼저) */
+  @Get('indicators/releases')
+  releases() {
+    return this.indicatorsService.releases();
+  }
+
   @Get('indicators/:idOrCode')
   findOne(@Param('idOrCode') idOrCode: string) {
     return this.indicatorsService.findOne(idOrCode);

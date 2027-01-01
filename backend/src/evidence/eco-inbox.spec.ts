@@ -543,13 +543,13 @@ describe('스위치 — 꺼 둔다 (SOC-R15 ■4)', () => {
     expect(ecoInboxEnabled({ ECO_LINK1_INBOX_ENABLED: 'true' })).toBe(true);
   });
 
-  it('off: the nightly nine steps stay as they are; on: import:eco runs just before refresh:home', () => {
+  it('off: the nightly steps stay as they are; on: import:eco runs just before refresh:home', () => {
     expect(dailySteps({})).toBe(DAILY_STEPS);
     expect(DAILY_STEPS.map((s) => s.name)).not.toContain('import:eco');
     const on = dailySteps({ ECO_LINK1_INBOX_ENABLED: 'true' });
-    expect(on).toHaveLength(10);
-    expect(on[8]).toEqual(ECO_IMPORT_STEP);
-    expect(on[9].name).toBe('refresh:home');
+    expect(on).toHaveLength(11);
+    expect(on[9]).toEqual(ECO_IMPORT_STEP);
+    expect(on[10].name).toBe('refresh:home');
   });
 
   it('the step has an npm script of the same name', () => {

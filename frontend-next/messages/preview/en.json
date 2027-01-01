@@ -80,6 +80,10 @@
       "qualitative": "Qualitative",
       "systematic_review": "Systematic review",
       "meta_analysis": "Meta-analysis",
+      "experimental": "Experimental",
+      "longitudinal": "Longitudinal",
+      "quasi_experimental": "Quasi-experimental",
+      "mixed": "Mixed methods",
       "other": "Other"
     },
     "license": {

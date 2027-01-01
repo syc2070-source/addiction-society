@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import PendingReleases from '../PendingReleases';
 import { Link } from '@/i18n/navigation';
 import ActivityWindow from './ActivityWindow';
 
@@ -47,6 +48,7 @@ export default async function AdminActivityPage({
 
   return (
     <main className="page-container">
+      <PendingReleases />
       <div className="page-header">
         <div className="page-kicker">Admin</div>
         <h1 className="page-title">운영 로그</h1>

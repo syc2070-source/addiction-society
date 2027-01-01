@@ -110,6 +110,10 @@ const KNHANES_YEARS = [
   '2020', '2021', '2022', '2023', '2024',
 ];
 
+/** 2025 는 보도자료의 잠정치(확정 보고서가 나오면 바뀔 수 있다) */
+const KDCA_2025 =
+  'KDCA press release on the 2025 survey results, 2026-09-30 · provisional · aged 19 and over · age-standardized (%)';
+
 const KCGP_2018_ANNEX =
   'Center press release 2021-03-11, Annex 2 "[Past 3 months] Gambling problem level among all enrolled youth"';
 
@@ -152,14 +156,20 @@ export const OBSERVATION_NOTE_EN: Record<string, Record<string, string>> = {
     '2025':
       'p.1 · SPO 2025 White Paper press release 2026-07-28 (PDF p.1): "In 2025 drug offenders apprehended numbered 23,403, up 1.7% from the previous year (23,022)" · korea.kr 2026-06-02 "23,403"',
   },
-  knhanes_high_risk_drinking_rate: sameNote(
-    KNHANES_YEARS,
-    'KOSIS table DT_11702_N018 · aged 19 and over (standardized) · rate (%)',
-  ),
-  knhanes_current_smoking_rate: sameNote(
-    KNHANES_YEARS,
-    'e-Nara Indicators table 277103 "Current smoking rate" · total · age-standardized (%)',
-  ),
+  knhanes_high_risk_drinking_rate: {
+    ...sameNote(
+      KNHANES_YEARS,
+      'KOSIS table DT_11702_N018 · aged 19 and over (standardized) · rate (%)',
+    ),
+    '2025': `${KDCA_2025} · p.2 "high-risk drinking rate 12.6% in 2025, slightly down from 2024 (↓1.0 pp)"`,
+  },
+  knhanes_current_smoking_rate: {
+    ...sameNote(
+      KNHANES_YEARS,
+      'e-Nara Indicators table 277103 "Current smoking rate" · total · age-standardized (%)',
+    ),
+    '2025': `${KDCA_2025} · p.2 "change over ten years: current smoking rate down 29% (23.9%→17.0%)"`,
+  },
   unodc_global_drug_users: {
     '2017': `${UNODC_PREFIX}p.11 · WDR 2019 Booklet 2 printed p.9 "In 2017, an estimated 271 million people worldwide aged 15-64 had used drugs at least once in the previous year (range: 201 million to 341 million)"`,
     '2018': `${UNODC_PREFIX}p.12 · WDR 2020 Booklet 2 printed p.10 "In 2018, an estimated 269 million people worldwide had used drugs at least once in the previous year (range: 166 million to 373 million)"`,

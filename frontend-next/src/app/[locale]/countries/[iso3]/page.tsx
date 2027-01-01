@@ -24,6 +24,7 @@ import { middleDots, scopeFull } from '@/lib/storeText';
 import { storeTextEn } from '@/lib/storeTextEn';
 import { storeTextTable } from '@/lib/storeTextTable';
 import styles from '../countries.module.css';
+import CountryNews, { countryNews } from './CountryNews';
 import FieldSections, { type FieldSection } from './FieldSections';
 
 /**
@@ -35,6 +36,7 @@ import FieldSections, { type FieldSection } from './FieldSections';
  * 분야 묶음은 FieldSections 가 놓는다(SOC-ADDICT-3 ■2): 지구본에서 분야를 고르고 온 사람에게는 그 분야를 맨 위에 펼치고
  * 나머지는 접는다 · 그냥 온 사람에게는 모두 펼친다. 분야의 속(표)은 여기서 짓는다.
  * 나라 파일 하나만 읽는다(통째 파일 0). 곳간 파일이 없으면 「자료 준비 중」 — 근거 카드 수만.
+ * 「이 나라의 최근 중독 기사」(CountryNews)만 서버에서 받아 한 시간마다 새로 그린다(SOC-ADDICT-8 ■4).
  * 빌드 때 정적 · 목록에 없는 부호는 404.
  */
 
@@ -132,6 +134,9 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
     );
   };
 
+  const tn = await getTranslations({ locale, namespace: 'news' });
+  const hasNews = (await countryNews(iso3, locale)) !== null;
+
   return (
     <main className="page-container page-boxes">
       <div className="page-header">
@@ -145,6 +150,13 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
         {index && country ? (
           <p className="page-desc">{t('countryHead', { date: index.meta.exported_at.slice(0, 10) })}</p>
         ) : null}
+        {hasNews && (
+          <p>
+            <a href="#c-news" className="ext-link tap">
+              {tn('countryJump')}
+            </a>
+          </p>
+        )}
       </div>
 
       {!country && (
@@ -273,6 +285,8 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
           })}
         />
       )}
+
+      <CountryNews iso3={iso3} locale={locale} />
 
       {/* 연구 카드 — 이 사이트의 카드에서 나라 부호로 센 수(유형마다) */}
       <section className={styles.fieldBox} aria-labelledby="c-cards">

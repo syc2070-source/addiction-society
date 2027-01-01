@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -8,6 +8,7 @@ import { Agent, fetch as undiciFetch } from 'undici';
 import { Source } from './entities/source.entity';
 import { SourcesNotifier } from './discord.notifier';
 import { SourceEventsService } from './source-events.service';
+import { ReleaseWatchService } from './release-watch.service';
 import { computeNextExpected, monthStartOf } from './next-expected.util';
 import {
   type HashFingerprint,
@@ -70,6 +71,8 @@ interface BoardSelectors {
   row: string;
   title: string;
   date: string;
+  /** 제목이 이 꼴인 첫 줄만 본다(정규식 · SOC-ADDICT-8 ■2) — 없으면 첫 줄 */
+  match?: string;
 }
 
 /**
@@ -132,6 +135,7 @@ export class SourcesScheduler {
     private readonly repo: Repository<Source>,
     private readonly notifier: SourcesNotifier,
     private readonly events: SourceEventsService,
+    @Optional() private readonly releases?: ReleaseWatchService,
   ) {}
 
   private sleep(ms: number) {
@@ -193,6 +197,9 @@ export class SourcesScheduler {
       // 최상위 격리: 절대 throw 하지 않음
       this.logger.error(`[cron:daily] 최상위 예외(무시): ${e?.message || e}`);
     }
+    // 지표가 걸린 조사는 예정일과 무관하게 날마다 「몇 년 결과까지 나왔나」를 읽는다(SOC-ADDICT-8 ■2).
+    // 이월보다 먼저 — 여기서 발표를 잡으면 예정일이 그 자리에서 다시 계산된다.
+    await this.releases?.runSafe();
     // 감시 후에 이월한다. 순서가 중요: 예정일이 지난 소스야말로 지금 확인해야 할
     // 대상이므로 먼저 감시하고(발간을 잡으면 그 자리에서 재계산됨),
     // 그래도 발간을 못 잡은 것만 다음 주기로 넘긴다.
@@ -563,13 +570,15 @@ export class SourcesScheduler {
     if (!get.ok) throw new Error(`GET HTTP ${get.status}`);
 
     const $ = load(await get.text());
-    const row = $(sel.row).first();
-    const title = row
-      .find(sel.title)
-      .first()
-      .text()
-      .replace(/\s+/g, ' ')
-      .trim();
+    const titleOf = (el: Parameters<typeof $>[0]) =>
+      $(el).find(sel.title).first().text().replace(/\s+/g, ' ').trim();
+    const re = sel.match ? new RegExp(sel.match) : null;
+    const row = re
+      ? $(sel.row)
+          .filter((_, el) => re.test(titleOf(el)))
+          .first()
+      : $(sel.row).first();
+    const title = row.length > 0 ? titleOf(row) : '';
     const dateRaw = row.find(sel.date).first().text().trim();
     if (!title) {
       // 셀렉터가 빗나감(사이트 개편 등) → 실패로 취급해 failCount 경로로

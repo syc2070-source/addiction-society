@@ -39,11 +39,12 @@ describe('자정 홈 재굽기 (SOC-R7 ■1)', () => {
     return { s, rows, notifier };
   }
 
-  it('00:05 KST cron runs only refresh:home; the 04:00 nine steps stay as they are', () => {
+  it('00:05 KST cron runs only refresh:home; the 04:00 run carries ten steps (news added before refresh)', () => {
     expect(MIDNIGHT_STEPS).toEqual([
       { name: 'refresh:home', entry: 'scheduler/refresh-home' },
     ]);
-    expect(DAILY_STEPS).toHaveLength(9);
+    expect(DAILY_STEPS).toHaveLength(10);
+    expect(DAILY_STEPS[DAILY_STEPS.length - 2].name).toBe('collect:news');
     expect(DAILY_STEPS[DAILY_STEPS.length - 1].name).toBe('refresh:home');
 
     const src = readFileSync(

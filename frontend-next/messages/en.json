@@ -282,7 +282,7 @@
   },
   "homeV4": {
     "scaleLine": "{cards} research cards · {korea} from Korea · {countries} countries and territories",
-    "scaleNote": "As of {date} · cards with no country stated are not counted in the number of countries and territories.",
+    "scaleNote": "As of the cards added on {date} · cards with no country stated are not counted in the number of countries and territories.",
     "whoKicker": "Responsible ministries",
     "whoTitle": "Responsible ministries by addiction type",
     "whatKicker": "Recent releases",
@@ -339,6 +339,10 @@
       "qualitative": "Qualitative",
       "systematic_review": "Systematic review",
       "meta_analysis": "Meta-analysis",
+      "experimental": "Experimental",
+      "longitudinal": "Longitudinal",
+      "quasi_experimental": "Quasi-experimental",
+      "mixed": "Mixed methods",
       "other": "Other"
     },
     "license": {
@@ -600,5 +604,40 @@
     "backToPolicy": "← Back to policy",
     "referenceLabel": "Reference",
     "backHome": "← Home"
+  },
+  "releases": {
+    "note": "{year} results have been published · the value will appear here once checked",
+    "original": "Original ↗",
+    "provisional": "provisional",
+    "asOf": "Values last added {values} · last checked for new releases {monitored}"
+  },
+  "news": {
+    "kicker": "Addiction News",
+    "title": "From Addiction News",
+    "desc": "Recent top, policy and recovery stories on Addiction News. Only stories whose original title is in English are listed; each title links to the original article.",
+    "asOf": "As of {at}",
+    "more": "More on Addiction News →",
+    "countryTitle": "Recent addiction news from this country",
+    "countryMore": "All stories from this country on Addiction News →",
+    "englishOnly": "only stories with an English title are shown",
+    "top": "Top story",
+    "field": {
+      "policy": "Policy",
+      "substance": "Alcohol and drugs",
+      "recovery": "Society and recovery",
+      "gambling": "Gambling",
+      "digital": "Gaming and digital"
+    },
+    "countryJump": "Recent addiction news from this country ↓"
+  },
+  "newCards": {
+    "title": "Newly added research",
+    "asOf": "The most recent study of each type among the {n} added on {date}.",
+    "typeAsOf": "The most recent among the {n} studies of this type added on {date}.",
+    "loaded": "added {date}"
+  },
+  "checked": {
+    "releases": "Releases last checked {releases}; broadcasts {broadcasts}.",
+    "releasesOnly": "Releases last checked {releases}."
   }
 }

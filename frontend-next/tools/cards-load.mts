@@ -13,10 +13,13 @@ import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkCards, type CardsReport } from '../src/lib/cardsCheck.ts';
+import { addedIds } from '../src/lib/newCards.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const target = join(root, 'data', 'statory', 'evidence_export_v1.json');
-const TESTS = ['cardsCheck', 'evidencePages', 'countries', 'homeV3', 'homeV4'].map((n) => `src/lib/${n}.test.mts`);
+/** 이번에 새로 들어온 카드의 목록 — 사이트의 「새로 실린 연구」가 읽는다 */
+const addedFile = join(root, 'data', 'statory', 'cards_added.json');
+const TESTS = ['newCards', 'cardsCheck', 'evidencePages', 'countries', 'homeV3', 'homeV4'].map((n) => `src/lib/${n}.test.mts`);
 
 const args = process.argv.slice(2);
 const mode = args.shift();
@@ -102,9 +105,19 @@ const leftover = () => {
   }
 };
 
+/** 새 카드 목록을 커밋된 것으로 — 밀지 않은 앞 판이나 끊긴 번의 목록이 남지 않게 */
+function resetAdded(): void {
+  const head = spawnSync('git', ['show', 'HEAD:./data/statory/cards_added.json'], { cwd: root });
+  if (head.status === 0) writeFileSync(addedFile, head.stdout);
+  else rmSync(addedFile, { force: true });
+}
+
 // 줄바꿈만 다른 것(git 이 바꾼 것)은 같은 파일로 본다
 if (sameJson(now, next)) {
-  if (mode === 'load' && leftover()) putOrStop(now);
+  if (mode === 'load') {
+    if (leftover()) putOrStop(now);
+    resetAdded();
+  }
   console.log('→ 통과. 지금 실린 것과 같은 파일이라 실을 것이 없습니다.');
   finish(0, { sha256: digest, result: 'same_file', loaded: false, report });
 }
@@ -113,9 +126,17 @@ if (mode === 'check') {
   finish(0, { sha256: digest, result: 'passed', loaded: false, report });
 }
 
+resetAdded();
+const ids = addedIds(JSON.parse(now.toString('utf8')), JSON.parse(next.toString('utf8')));
 putOrStop(next);
+// 새 카드가 없는 판(고친 것만 있는 판)이면 앞 목록을 그대로 둔다
+if (ids.length) {
+  const loadedAt = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  writeFileSync(addedFile, `${JSON.stringify({ loaded_at: loadedAt, card_ids: ids }, null, 1)}\n`);
+}
 const t = spawnSync(process.execPath, ['--test', ...TESTS], { cwd: root, encoding: 'utf8' });
 if (t.status !== 0) {
+  resetAdded();
   putOrStop(now);
   console.log((t.stdout ?? '').split('\n').filter((l) => /^(✖|ℹ (pass|fail))/.test(l)).join('\n'));
   console.log('→ 멈춤. 시험이 통과하지 않아 앞의 파일로 되돌렸습니다.');

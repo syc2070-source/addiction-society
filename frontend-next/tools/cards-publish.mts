@@ -1,4 +1,4 @@
-// SOC-ADDICT-7 ■1 — 실은 카드 파일 하나만 커밋하고 main 에 민다: npm run cards:publish
+// SOC-ADDICT-7 ■1 — 실은 카드 파일과 새 카드 목록만 커밋하고 main 에 민다: npm run cards:publish
 // 다른 것이 함께 밀리지 않게, 아래가 모두 맞을 때만 한다. 문서: docs/CARDS_LOAD.md
 //   main 위 · 카드 파일 말고 고친 것 없음 · 밀지 않은 커밋 없음(HEAD = origin/main) · 마지막 결과가 loaded 이고 파일이 그 파일
 // 끝내는 값: 0 밀었음(또는 밀 것이 없음) · 1 멈춤(밀기가 거절되면 방금 한 커밋만 되돌린다)
@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CARD = 'data/statory/evidence_export_v1.json';
+/** 새로 들어온 카드의 목록 — 카드 파일과 늘 함께 간다 */
+const ADDED = 'data/statory/cards_added.json';
 const git = (...a: string[]) => {
   const r = spawnSync('git', a, { cwd: root, encoding: 'utf8' });
   return { ok: r.status === 0, out: (r.stdout ?? '').trim(), err: (r.stderr ?? '').trim() };
@@ -22,7 +24,7 @@ const head = () => git('rev-parse', 'HEAD').out;
 
 const branch = git('branch', '--show-current').out;
 if (branch !== 'main') stop(`main 이 아닙니다(지금 ${branch || '가지 없음'}).`);
-const dirty = git('status', '--porcelain', '--untracked-files=no', '--', ':/').out.split('\n').filter((l) => l && !l.endsWith(CARD));
+const dirty = git('status', '--porcelain', '--untracked-files=no', '--', ':/').out.split('\n').filter((l) => l && !l.endsWith(CARD) && !l.endsWith(ADDED));
 if (dirty.length) stop(`카드 파일 말고 고친 것이 있습니다:\n${dirty.join('\n')}`);
 const fetched = git('fetch', 'origin', 'main');
 if (!fetched.ok) stop(`origin 을 읽지 못했습니다: ${fetched.err}`);
@@ -42,7 +44,7 @@ try {
 const sha = createHash('sha256').update(readFileSync(join(root, CARD))).digest('hex');
 if (last.result !== 'loaded' || last.sha256 !== sha) stop(`카드 파일이 마지막으로 통과한 파일이 아닙니다(결과 ${last.result}). cards:load 부터 합니다.`);
 
-const made = git('commit', '-m', 'data: research card file [skip render]', '--', CARD);
+const made = git('commit', '-m', 'data: research card file [skip render]', '--', CARD, ADDED);
 if (!made.ok) stop(`커밋하지 못했습니다: ${made.err || made.out}`);
 const mine = head();
 const pushed = git('push', 'origin', 'HEAD:main');
@@ -50,7 +52,7 @@ if (!pushed.ok) {
   // 방금 한 커밋 하나만 되돌리고 카드 파일도 앞의 것으로 — 다음번에 처음부터 다시 할 수 있게
   if (git('rev-parse', `${mine}^`).out === base && head() === mine) {
     git('reset', '--soft', base);
-    git('restore', '--staged', '--worktree', '--', CARD);
+    git('restore', '--staged', '--worktree', '--', CARD, ADDED);
   }
   stop(`밀기가 거절됐습니다. 커밋을 되돌렸습니다. git pull --ff-only 부터 다시 합니다.\n${pushed.err}`);
 }

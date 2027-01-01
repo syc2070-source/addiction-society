@@ -11,6 +11,9 @@ const HANGUL = /[가-힣ㄱ-ㆎ]/;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const PARTIAL = /^일부만 잰 값(?:\s*[:：]\s*|\s+—\s+)/;
 
+/** 수가 든 공식 기관 이름 — 수 검사에서 뺀다(스페인 부처의 영어 이름 · portal-cec.consumo.gob.es/en) */
+export const NAME_WITH_NUMBER = 'Consumer Affairs and Agenda 2030';
+
 export interface StoreTextRow {
   code: string;
   fp: string;

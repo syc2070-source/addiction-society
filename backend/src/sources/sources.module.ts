@@ -8,6 +8,7 @@ import { SourcesController } from './sources.controller';
 import { TimelineController } from './timeline.controller';
 import { SourcesScheduler } from './sources.scheduler';
 import { SourcesNotifier } from './discord.notifier';
+import { ReleaseWatchService } from './release-watch.service';
 import { SourceEventsService } from './source-events.service';
 
 // ScheduleModule.forRoot()는 SchedulerModule에서 이미 등록됨 → 여기서 재등록하지 않는다.
@@ -17,6 +18,7 @@ import { SourceEventsService } from './source-events.service';
   providers: [
     SourcesService,
     SourcesScheduler,
+    ReleaseWatchService,
     SourcesNotifier,
     SourceEventsService,
   ],

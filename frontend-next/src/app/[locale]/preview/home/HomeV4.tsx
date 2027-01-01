@@ -3,11 +3,15 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routing, type AppLocale } from '@/i18n/routing';
 import {
+  NEWS_SITE,
+  fetchBroadcastsCheckedAt,
   fetchCalendar,
   fetchIndicator,
   fetchIndicators,
+  fetchNewsHome,
   fetchPolicyDocuments,
   fetchRecoveryAll,
+  fetchReleases,
   fetchSources,
   fetchSourcesSummary,
   fetchTimeline,
@@ -15,6 +19,8 @@ import {
   type Observation,
   type Source,
 } from '@/lib/api';
+import { dayText, isProvisional, timeText, withoutShown } from '@/lib/asOf';
+import { loadAddedCards, newCardsOfType } from '@/lib/newCards';
 import { MINISTRY_MAP } from '@/data/ministry-map';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 import { pickTodaysNumber } from '@/lib/todayNumber';
@@ -40,12 +46,14 @@ import { changeFromPrevious, threeFrom } from '@/lib/homeV2';
 import { pickHero, ratioText } from '@/lib/homeV3';
 import { showTypeLabel } from '@/lib/homeV4';
 import { groupBroadcasts } from '@/lib/recentFive';
-import { cardTotals, loadStatoryExport } from '@/lib/statoryEvidence';
+import { TILE_TYPES, cardTotals, loadStatoryExport } from '@/lib/statoryEvidence';
 import { homeV3Text, homeV4Text } from '@/lib/previewMessages';
 import CountriesGlobe from '../../countries/CountriesGlobe';
 import { GLOBE_POINTS_URL, GLOBE_SHAPES_URL, globeModel } from '../../countries/globeModel';
 import HeroBoard, { type SeriesPanel } from './HeroBoard';
 import StatorySection from './StatorySection';
+import NewCardsList from './NewCardsList';
+import ReleaseNote from '@/components/ReleaseNote';
 import { serifKr } from './serifFont';
 import d from './v3.module.css';
 import v from './v4.module.css';
@@ -56,6 +64,7 @@ import v from './v4.module.css';
  *   mode 'preview' = /preview/home (noindex) — 글 = messages/preview · Statory 는 대문과 같은 실물만(견본 길 SOC-R23 지움)
  * 맨 위(SOC-ADDICT-2 ■3): 세계 지구본 — 제목 · 파일에서 센 나라 수 한 줄 · 지구본(늦게 불러옴). 「한국의 중독은…」은 그 아래.
  * 구간(위 → 아래 · 파랑의 단만 한 칸씩): blue-down 세계 지구본 | blue-0 한국 10년 · 서재 | blue-up 누가 맡고 있나 | blue-down 무엇이 나왔나 |
+ *   (그 앞에 blue-0 중독뉴스에서 온 소식 · SOC-ADDICT-8 ■3 — 받아 둔 것이 없으면 구간 0) |
  *   blue-0 어디서 도움을 받나 | blue-deep 바닥 한 줄.
  * 수는 모두 운영 API · Statory 묶음의 저장된 값 그대로. 화면용으로 만드는 것은 「앞 조사 대비 ±」 · 「n배」 · 지수 토글 ·
  * 연구 카드 수(카드 파일에서 센다)뿐. 모델 호출 0.
@@ -132,8 +141,18 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
   const t4 = homeV4Text(l, source);
   const fmt = (n: number) => n.toLocaleString(l);
 
-  const [summary, indicatorList, policy, timeline, calendar, sourceList, recoveryAll] =
-    await Promise.all([
+  const [
+    summary,
+    indicatorList,
+    policy,
+    timeline,
+    calendar,
+    sourceList,
+    recoveryAll,
+    releases,
+    news,
+    broadcastsCheckedAt,
+  ] = await Promise.all([
       fetchSourcesSummary(),
       fetchIndicators(),
       fetchPolicyDocuments({ page: 1 }),
@@ -142,6 +161,9 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
       fetchCalendar(),
       fetchSources({}),
       fetchRecoveryAll(),
+      fetchReleases(),
+      fetchNewsHome(),
+      fetchBroadcastsCheckedAt(),
     ]);
 
   const indicators = indicatorList?.data ?? [];
@@ -169,7 +191,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
   const fmtValue = (val: string) => (val.includes('.') || Number(val) < 1000 ? val : fmt(Number(val)));
 
   // ① 유형별 대표 지표(값이 있는 것만 · 빈 그림 0)
-  const panels: Array<SeriesPanel & { indicator: Indicator }> = [];
+  const panels: Array<SeriesPanel & { indicator: Indicator; provisional: boolean }> = [];
   for (const type of ADDICTION_TYPES) {
     const det = details.get(TYPE_REPRESENTATIVE[type]);
     if (!det) continue;
@@ -185,6 +207,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
       breakYears: det.indicator.breakYears ?? null,
       href: `/indicators/${det.indicator.code}`,
       indicator: det.indicator,
+      provisional: isProvisional(series[series.length - 1]),
     });
   }
 
@@ -208,9 +231,38 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
     .sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
   const tiles = todayPick ? threeFrom(pool, todayPick.index) : [];
 
+  // 발표는 나왔고 값은 아직인 지표 — 같은 유형의 그래프 아래에 한 줄(SOC-ADDICT-8 ■2)
+  const pending = releases?.items ?? [];
+  const tileCodes = new Set(tiles.map((c) => c.code));
+  const noteOf = (r: (typeof pending)[number], withName: boolean) => (
+    <ReleaseNote
+      key={r.code}
+      item={r}
+      locale={l}
+      withName={withName}
+      className={v.releaseNote}
+      linkClassName={`${d.darkLink} tap`}
+    />
+  );
+  // 큰 수 칸에 선 지표는 그 칸에 적으므로 그래프 아래에서는 뺀다
+  const releaseNotes = (p: SeriesPanel) =>
+    pending
+      .filter((r) => indicatorType(r.code) === p.type && !tileCodes.has(r.code))
+      .map((r) => noteOf(r, r.code !== p.code));
+
   // ② Statory 카드 — 대문 · 미리보기 모두 실물만(실물 없으면 구간 0 · 견본 길 R23 지움) · 카드 수도 같은 파일에서(SOC-ADDICT-6 ■5)
   const statory = loadStatoryExport();
   const totals = statory ? cardTotals(statory.data) : null;
+  // 가장 최근에 실은 판에서 새로 들어온 카드 — 유형마다 하나(SOC-ADDICT-8 ■5)
+  const added = loadAddedCards();
+  // 고친 것만 있는 판은 새 카드 목록을 바꾸지 않으므로 파일의 날이 더 새로우면 그것을 적는다
+  const cardsLoadedOn = [added?.loaded_at ?? '', statory?.data.exported_at.slice(0, 10) ?? ''].sort()[1];
+  const newCards =
+    statory && added
+      ? TILE_TYPES.flatMap((type) =>
+          newCardsOfType(statory.data, added, type, 1, l).cards.map((card) => ({ type, card })),
+        )
+      : [];
 
   // ⓪ 세계 지구본 — 나라 수와 분야별 나라 수는 실린 자료 파일에서 센다
   const world = await globeModel(l);
@@ -232,7 +284,8 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
       .filter((e) => e.eventType === 'published' && !e.notRelease)
       .map((e) => ({
         key: `e${e.id}`,
-        date: e.detectedAt.slice(0, 10),
+        // 기관이 낸 날(알면) — 감시가 늦게 알아챘어도 낸 날로 적는다
+        date: (e.newPublishedAt ?? e.detectedAt).slice(0, 10),
         type: sourceType(sourceById.get(e.sourceId) ?? { id: e.sourceId }),
         kind: tv('eventPublished'),
         org: orgLabel({ id: e.sourceId, org: e.org, orgKo: e.orgKo }, l),
@@ -256,6 +309,11 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
     .filter((e) => e.date)
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 5);
+
+  // 중독뉴스 — 위 「최근 5건」과 겹치는 줄은 빼고 다섯(SOC-ADDICT-8 ■3)
+  const newsLines = withoutShown((l === 'ko' ? news?.ko : news?.en) ?? [], guestEvents, 5).sort((a, b) =>
+    b.date.localeCompare(a.date),
+  );
 
   // ④ 다음 발표 — 발표 달력(이번 달) + 관측소 「다음 발표 예정」(R19 목록 그대로)
   const month = currentMonthKst();
@@ -419,7 +477,9 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                           })}
                         </span>
                       )}
+                      {hero.provisional && <span className={d.heroRatio}>({t('releases.provisional')})</span>}
                     </span>
+                    {releaseNotes(hero)}
                   </>
                 );
               })()}
@@ -436,8 +496,18 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                         from: p.series[0].period,
                         to: p.series[p.series.length - 1].period,
                       });
-                return NOT_ADDICTION_INDICATORS.has(p.code) ? `${t3('stripNotAddiction')} · ${base}` : base;
+                const last = panels.find((x) => x.code === p.code);
+                return [
+                  NOT_ADDICTION_INDICATORS.has(p.code) ? t3('stripNotAddiction') : '',
+                  base,
+                  last?.provisional
+                    ? `${last.series[last.series.length - 1].period} ${t('releases.provisional')}`
+                    : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ');
               }}
+              stripExtra={releaseNotes}
               tiles={tiles.map((c) => {
                 const last = c.series[c.series.length - 1];
                 const type = indicatorType(c.code);
@@ -483,6 +553,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                         : change.kind === 'break'
                           ? t3('tileChangeBreak', { year: last.period, from: change.fromPeriod })
                           : t3('tileChangeNone', { year: last.period })}
+                      {isProvisional(last) && ` (${t('releases.provisional')})`}
                     </p>
                     {NOT_ADDICTION_INDICATORS.has(c.code) && (
                       <p className={d.tileMeta}>{t3('stripNotAddiction')}</p>
@@ -501,6 +572,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                         </a>,
                       ])}
                     </p>
+                    {pending.filter((r) => r.code === c.code).map((r) => noteOf(r, false))}
                   </div>
                 );
               })}
@@ -515,6 +587,14 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
           )}
           <p className={d.trust}>{tv('trust')}</p>
           <p className={d.rule}>{t3('heroRule')}</p>
+          {releases?.valuesUpdatedAt && releases.monitoredAt && (
+            <p className={d.trust} data-as-of="korea">
+              {t('releases.asOf', {
+                values: dayText(releases.valuesUpdatedAt, l) ?? '',
+                monitored: timeText(releases.monitoredAt, l) ?? '',
+              })}
+            </p>
+          )}
         </div>
       </section>
 
@@ -538,10 +618,19 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                         })}
                       </p>
                       <p className={v.scaleNote}>
-                        {t4('scaleNote', { date: statory.data.exported_at.slice(0, 10) })}
+                        {t4('scaleNote', { date: cardsLoadedOn })}
                       </p>
                     </>
                   ) : null}
+                  {added && newCards.length > 0 && (
+                    <div className={v.newBlock} data-new-cards>
+                      <h3 className={v.colTitle}>{t('newCards.title')}</h3>
+                      <p className={v.asOf}>
+                        {t('newCards.asOf', { date: added.loaded_at, n: fmt(added.card_ids.length) })}
+                      </p>
+                      <NewCardsList rows={newCards} locale={l} showType />
+                    </div>
+                  )}
                   {/* SOC-ADDICT-1 ■3: 대문에서 나라 목록으로 가는 길 하나 */}
                   <p className={v.more}>
                     <Link href="/countries" className={`${v.link} tap`}>
@@ -598,6 +687,42 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
         )}
       </Section>
 
+      {/* ④-앞 중독뉴스에서 온 소식 — 서버가 하루 두 번 받아 둔 것(SOC-ADDICT-8 ■3). 받아 둔 것이 없으면 구간 자체가 없다 */}
+      {newsLines.length > 0 && (
+        <Section id="v4-news" tone={v.tone0} kicker={t('news.kicker')} title={t('news.title')} desc={t('news.desc')}>
+          <p className={v.asOf} data-as-of="news">
+            {t('news.asOf', { at: timeText(news?.fetchedAt, l) ?? '' })}
+          </p>
+          <ul className={v.list}>
+            {newsLines.map((n) => (
+              <li key={n.id} className={v.event} data-news={n.id}>
+                <span className={v.date}>{n.date}</span>
+                <span className={v.dot} style={{ background: 'var(--blue-accent)' }} aria-hidden />
+                <span className={v.eventBody}>
+                  <a href={n.url} target="_blank" rel="noopener noreferrer" className={v.link}>
+                    {n.title}
+                  </a>
+                  <span className={v.meta}>
+                    {[
+                      n.top ? t('news.top') : '',
+                      n.field ? t(`news.field.${n.field as 'policy'}`) : '',
+                      n.source ?? '',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className={v.more}>
+            <a href={NEWS_SITE} target="_blank" rel="noopener noreferrer" className={`${v.link} tap`}>
+              {t('news.more')}
+            </a>
+          </p>
+        </Section>
+      )}
+
       {/* ④ 무엇이 나왔나 — 최근 다섯 | 다음 발표 */}
       <Section
         id="v4-what"
@@ -606,6 +731,16 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
         title={t4('whatTitle')}
         desc={t4('whatDesc')}
       >
+        {releases?.monitoredAt && (
+          <p className={v.asOf} data-as-of="releases">
+            {broadcastsCheckedAt
+              ? t('checked.releases', {
+                  releases: timeText(releases.monitoredAt, l) ?? '',
+                  broadcasts: timeText(broadcastsCheckedAt, l) ?? '',
+                })
+              : t('checked.releasesOnly', { releases: timeText(releases.monitoredAt, l) ?? '' })}
+          </p>
+        )}
         <div className={v.twoCol}>
           <div>
             <h3 className={v.colTitle}>{t4('recentTitle')}</h3>

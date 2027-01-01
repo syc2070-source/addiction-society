@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { AppLocale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
-import { fetchIndicator, type Observation } from '@/lib/api';
+import { fetchIndicator, fetchReleases, type Observation } from '@/lib/api';
+import ReleaseNote from '@/components/ReleaseNote';
+import { isProvisional } from '@/lib/asOf';
 import { seriesBreakYears, splitAtBreaks } from '@/lib/seriesBreaks';
 import {
   definitionLabel,
@@ -126,7 +128,10 @@ export default async function IndicatorDetailPage({
   const tc = await getTranslations('common');
   // 안에서 쓰는 분야 부호 대신 중독 유형의 이름(SOC-ADDICT-4 ■4)
   const ta = await getTranslations('addictionType');
-  const result = await fetchIndicator(code);
+  const tr = await getTranslations('releases');
+  const [result, releases] = await Promise.all([fetchIndicator(code), fetchReleases()]);
+  const pending = releases?.items.find((r) => r.code === result?.indicator.code);
+  const provisional = (o: Observation) => (isProvisional(o) ? ` (${tr('provisional')})` : '');
   const indicator = result?.indicator ?? null;
   const observations = result?.observations ?? [];
 
@@ -149,8 +154,9 @@ export default async function IndicatorDetailPage({
 
   const hasTrend = totalSeries.length >= 2;
   // 회차마다 조사대상(note)이 다르면 추이 비교에 주의가 필요하다(AS-PDF-RUN).
+  // 잠정치라는 단서는 조사대상이 달라진 것이 아니다 — 비교 주의에서 뺀다
   const seriesNotes = new Set(
-    totalSeries.map((o) => o.note ?? '').filter(Boolean),
+    totalSeries.filter((o) => !isProvisional(o)).map((o) => o.note ?? '').filter(Boolean),
   );
   const seriesBreak = hasTrend && seriesNotes.size > 1;
   // SOC-R6 ■2: 지표 메타의 조사 설계 변경 해 중 이 시계열 안에 드는 것
@@ -187,6 +193,9 @@ export default async function IndicatorDetailPage({
                 ? indicator.nameEn
                 : indicator.nameKo}
             </h1>
+            {pending && (
+              <ReleaseNote item={pending} locale={l} className="release-note" linkClassName="ext-link" />
+            )}
           </>
         )}
       </div>
@@ -226,6 +235,11 @@ export default async function IndicatorDetailPage({
                   series={totalSeries}
                   breakYears={indicator.breakYears}
                 />
+                {totalSeries.some(isProvisional) && (
+                  <p className="status-note">
+                    {totalSeries.filter(isProvisional).map((o) => `${o.period} ${o.value}${indicator.unit ? unitLabel(indicator.unit, l) : ''}${provisional(o)}`).join(' · ')}
+                  </p>
+                )}
                 {designBreaks.length > 0 && (
                   <p className="status-note">
                     {tc('designChange', { years: designBreaks.join(' · ') })}
@@ -312,6 +326,7 @@ export default async function IndicatorDetailPage({
                             {o.valueLow && o.valueHigh
                               ? ` (${o.valueLow}–${o.valueHigh})`
                               : ''}
+                            {provisional(o)}
                           </td>
                           <td className="cell-note">
                             {observationNoteLabel(indicator.code, o, l)}

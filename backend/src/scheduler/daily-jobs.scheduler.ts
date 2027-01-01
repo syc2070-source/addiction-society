@@ -1,4 +1,9 @@
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  Optional,
+  type OnApplicationBootstrap,
+} from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import { spawn } from 'child_process';
@@ -13,6 +18,7 @@ import {
 } from '../common/job-counts';
 import { ecoInboxEnabled } from '../evidence/eco-inbox';
 import { SourcesNotifier } from '../sources/discord.notifier';
+import { NewsSnapshot } from '../news/entities/news-snapshot.entity';
 import { JobRun } from './entities/job-run.entity';
 import {
   JobRunRecorder,
@@ -62,6 +68,8 @@ export const DAILY_STEPS: readonly DailyStep[] = [
   { name: 'backfill:relevance', entry: 'research/seed/backfill-relevance' },
   // 중독뉴스 공개 API 방송 → 연대기 「방송」 줄 (SOC-R1 ■7).
   { name: 'collect:broadcasts', entry: 'sources/seed/collect-broadcasts' },
+  // 중독뉴스 공개 문의 기사 → 대문 소식 칸 · 나라 페이지 (SOC-ADDICT-8 ■3 · ■4).
+  { name: 'collect:news', entry: 'news/collect-news' },
   // 마지막: 홈 ko·en on-demand 재굽기 + 데우기 — 아침 첫 손님도 오늘 숫자 (SOC-R6 ■3).
   { name: 'refresh:home', entry: 'scheduler/refresh-home' },
 ];
@@ -73,7 +81,7 @@ export const ECO_IMPORT_STEP: DailyStep = {
 };
 
 /**
- * 오늘 밤 돌 단계 — 받는 문 스위치(ECO_LINK1_INBOX_ENABLED=true)가 꺼져 있으면 DAILY_STEPS 아홉 그대로.
+ * 오늘 밤 돌 단계 — 받는 문 스위치(ECO_LINK1_INBOX_ENABLED=true)가 꺼져 있으면 DAILY_STEPS 그대로.
  * 켜면 import:eco 가 refresh:home 앞에 선다(받은 것이 홈 재굽기 전에 들어오게).
  */
 export function dailySteps(
@@ -90,16 +98,33 @@ export function dailySteps(
 /**
  * 00:05 KST 자정 홈 재굽기 (SOC-R7 ■1) — 「오늘의 숫자」는 KST 자정에 바뀌는데 홈은
  * 04:00 에만 다시 구워져 0~4시 첫 손님이 어제 숫자를 받았다. 같은 refresh:home 을
- * 한 번 더 돌린다(DB 쓰기 0 · counts 0). 04:00 아홉 단계는 그대로.
+ * 한 번 더 돌린다(DB 쓰기 0 · counts 0). 04:00 단계는 그대로.
  */
 export const MIDNIGHT_STEPS: readonly DailyStep[] = [
   DAILY_STEPS[DAILY_STEPS.length - 1],
 ];
 
+/**
+ * 13:30 KST 낮 소식 받기 (SOC-ADDICT-8 ■3) — 중독뉴스가 낮 12:15~12:30 에 모은 기사를 그날 안에 싣는다.
+ * 받고 나서 홈을 다시 굽는다. 기록은 자정 재굽기와 같은 표식(밤 회차의 7일 수에 섞이지 않음).
+ */
+export const NEWS_STEPS: readonly DailyStep[] = [
+  DAILY_STEPS.find((s) => s.name === 'collect:news')!,
+  DAILY_STEPS[DAILY_STEPS.length - 1],
+];
+
+/** 받아 둔 기사가 하나도 없을 때(새 표가 생긴 배포 뒤) 기동하고 한 번만 도는 단계 — 새로 넣은 지표 값도 함께 싣는다. */
+export const FIRST_RUN_STEPS: readonly DailyStep[] = [
+  DAILY_STEPS.find((s) => s.name === 'collect:indicators')!,
+  ...NEWS_STEPS,
+];
+const FIRST_RUN_DELAY_MS = 60_000;
+
 /** 회차 종류별 job_runs 시작·끝 표식과 알림 이름. */
 const RUN_KINDS = {
   nightly: { start: RUN_START, end: RUN_END, label: '매일 예약' },
   refresh: { start: REFRESH_START, end: REFRESH_END, label: '자정 홈 재굽기' },
+  news: { start: REFRESH_START, end: REFRESH_END, label: '낮 소식 받기' },
 } as const;
 export type RunKind = keyof typeof RUN_KINDS;
 
@@ -142,7 +167,7 @@ export function commandFor(entry: string): { cmd: string; args: string[] } {
 }
 
 @Injectable()
-export class DailyJobsScheduler {
+export class DailyJobsScheduler implements OnApplicationBootstrap {
   private readonly logger = new Logger(DailyJobsScheduler.name);
   private running = false;
   private readonly recorder: JobRunRecorder;
@@ -152,6 +177,9 @@ export class DailyJobsScheduler {
     @Optional()
     @InjectRepository(JobRun)
     jobRuns?: Pick<Repository<JobRun>, 'insert'>,
+    @Optional()
+    @InjectRepository(NewsSnapshot)
+    private readonly news?: Pick<Repository<NewsSnapshot>, 'count'>,
   ) {
     this.recorder = new JobRunRecorder(
       jobRuns ? { insert: (row) => jobRuns.insert(row) } : null,
@@ -201,6 +229,38 @@ export class DailyJobsScheduler {
       await this.runAll(MIDNIGHT_STEPS, undefined, 'refresh');
     } catch (e: unknown) {
       this.logger.error(`[midnight] 최상위 예외(무시): ${String(e)}`);
+    }
+  }
+
+  /** 매일 13:30 KST — 낮 소식 받기(SOC-ADDICT-8 ■3). */
+  @Cron('30 13 * * *', { name: 'middayNews', timeZone: 'Asia/Seoul' })
+  async handleMidday(): Promise<void> {
+    if (process.env.DAILY_JOBS_ENABLED === 'false') {
+      this.logger.warn('[news] DAILY_JOBS_ENABLED=false — 건너뜀');
+      return;
+    }
+    try {
+      await this.runAll(NEWS_STEPS, undefined, 'news');
+    } catch (e: unknown) {
+      this.logger.error(`[news] 최상위 예외(무시): ${String(e)}`);
+    }
+  }
+
+  onApplicationBootstrap(): void {
+    if (!process.env.RENDER || process.env.DAILY_JOBS_ENABLED === 'false')
+      return;
+    setTimeout(() => void this.firstRun(), FIRST_RUN_DELAY_MS).unref();
+  }
+
+  /** 받아 둔 기사가 하나도 없으면 다음 회차를 기다리지 않고 한 번 받는다. */
+  async firstRun(): Promise<boolean> {
+    try {
+      if (!this.news || (await this.news.count()) > 0) return false;
+      await this.runAll(FIRST_RUN_STEPS, undefined, 'news');
+      return true;
+    } catch (e: unknown) {
+      this.logger.error(`[news] 첫 받기 예외(무시): ${String(e)}`);
+      return false;
     }
   }
 

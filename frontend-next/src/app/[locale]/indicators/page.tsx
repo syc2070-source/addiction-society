@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { AppLocale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
-import { fetchIndicators } from '@/lib/api';
+import { fetchIndicators, fetchReleases } from '@/lib/api';
+import ReleaseNote from '@/components/ReleaseNote';
+import { dayText, timeText } from '@/lib/asOf';
 import { definitionLabel, unitLabel } from '@/lib/enLabels';
 import { ADDICTION_TYPES, indicatorType } from '@/lib/addictionTypes';
 import { selfAlternates } from '@/lib/pageMeta';
@@ -35,7 +37,9 @@ export default async function IndicatorsPage({
   // 안에서 쓰는 분야 부호 대신 중독 유형의 이름으로 묶는다 — 유형마다 칸 하나(SOC-ADDICT-4 ■4 · ■7)
   const ta = await getTranslations('addictionType');
   const tn = await getTranslations('countries');
-  const result = await fetchIndicators({ domain });
+  const tr = await getTranslations('releases');
+  const [result, releases] = await Promise.all([fetchIndicators({ domain }), fetchReleases()]);
+  const pending = new Map((releases?.items ?? []).map((r) => [r.code, r]));
 
   const groups = [...ADDICTION_TYPES, null]
     .map((type) => ({ type, items: (result?.data ?? []).filter((i) => indicatorType(i.code) === type) }))
@@ -47,6 +51,14 @@ export default async function IndicatorsPage({
         <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
+        {releases?.valuesUpdatedAt && releases.monitoredAt && (
+          <p className="page-desc">
+            {tr('asOf', {
+              values: dayText(releases.valuesUpdatedAt, l) ?? '',
+              monitored: timeText(releases.monitoredAt, l) ?? '',
+            })}
+          </p>
+        )}
         {/* SOC-ADDICT-1 ■3: 지표 쪽에서 나라 목록으로 가는 길 하나 */}
         <p className="page-desc">
           <Link href="/countries" style={{ color: 'var(--link)', textDecoration: 'underline' }}>
@@ -65,8 +77,8 @@ export default async function IndicatorsPage({
         {g.type && <h2 className="group-heading">{ta(g.type)}</h2>}
         <div className="list-grid">
           {g.items.map((ind) => (
+            <div key={ind.id}>
             <Link
-              key={ind.id}
               href={`/indicators/${ind.code}`}
               className="list-item"
             >
@@ -86,6 +98,10 @@ export default async function IndicatorsPage({
                 </p>
               )}
             </Link>
+            {pending.has(ind.code) && (
+              <ReleaseNote item={pending.get(ind.code)!} locale={l} className="release-note" linkClassName="ext-link" />
+            )}
+            </div>
           ))}
         </div>
         </section>

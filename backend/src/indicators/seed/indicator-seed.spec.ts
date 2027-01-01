@@ -311,7 +311,7 @@ describe('지표 관측치 넣기만', () => {
     const warm = report();
     for (const f of r4Files) await seedIndicatorFile(f, repos as never, warm);
     expect(repos.indicators.rows).toHaveLength(7);
-    expect(repos.observations.rows).toHaveLength(45);
+    expect(repos.observations.rows).toHaveLength(47);
     const before = repos.observations.rows.map((o) => ({ ...o }));
 
     const r = await runAll(repos as never);
@@ -322,9 +322,9 @@ describe('지표 관측치 넣기만', () => {
     expect(r.observations.inserted).toBe(
       r5Ind.flatMap((i) => i.observations).length,
     );
-    expect(r.observations.skipped).toBe(45);
+    expect(r.observations.skipped).toBe(47);
     expect(r.observations.diffs).toEqual([]);
-    expect(repos.observations.rows.slice(0, 45)).toEqual(before);
+    expect(repos.observations.rows.slice(0, 47)).toEqual(before);
   });
 
   it('international publishers are official; WHO values are exactly the GHO display (value [low - high])', () => {

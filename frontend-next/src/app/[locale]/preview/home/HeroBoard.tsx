@@ -247,6 +247,7 @@ export default function HeroBoard({
   heroIndexMaxLabel,
   strips,
   stripNote,
+  stripExtra,
   tiles,
   labels,
 }: {
@@ -257,6 +258,8 @@ export default function HeroBoard({
   heroIndexMaxLabel: (period: string, value: string) => string;
   strips: SeriesPanel[];
   stripNote: (p: SeriesPanel) => string;
+  /** 그 유형의 「새 발표」 줄(없으면 null) */
+  stripExtra?: (p: SeriesPanel) => ReactNode;
   tiles: ReactNode;
   labels: {
     scaleRaw: string;
@@ -378,6 +381,7 @@ export default function HeroBoard({
                   </Link>
                 </p>
                 <p className={styles.stripNote}>{stripNote(p)}</p>
+                {stripExtra?.(p)}
               </figure>
             );
           })}

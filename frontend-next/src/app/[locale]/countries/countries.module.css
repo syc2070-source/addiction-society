@@ -548,3 +548,26 @@
     align-items: center;
   }
 }
+
+/* 이 나라의 최근 중독 기사 (SOC-ADDICT-8 ■4) — 제목 아래에 매체 · 날짜 · 분야 */
+.newsList {
+  margin: var(--space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.newsList li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.newsList a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.newsMeta {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}

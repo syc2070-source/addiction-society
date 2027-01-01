@@ -260,6 +260,73 @@ export function fetchIndicator(idOrCode: string) {
   );
 }
 
+// ── 새 발표 · 언제 기준 (SOC-ADDICT-8) ──
+
+export interface PendingRelease {
+  code: string;
+  nameKo: string;
+  nameEn: string | null;
+  sourceId: string;
+  /** 실은 마지막 값의 해 */
+  valueYear: number;
+  /** 발표된 결과의 해 */
+  releaseYear: number;
+  releasedAt: string | null;
+  title: string;
+  url: string;
+}
+
+export interface Releases {
+  items: PendingRelease[];
+  /** 값을 마지막으로 옮긴 때 */
+  valuesUpdatedAt: string | null;
+  /** 발표 감시가 마지막으로 읽은 때 */
+  monitoredAt: string | null;
+}
+
+export function fetchReleases() {
+  return get<Releases>("/api/indicators/releases");
+}
+
+/** 방송을 마지막으로 살핀 때 — 밤 회차의 방송 걸음이 끝난 때(없거나 실패면 null) */
+export async function fetchBroadcastsCheckedAt(): Promise<string | null> {
+  const r = await get<{
+    runs?: Array<{ steps: Array<{ step: string; status: string; finishedAt: string | null }> }>;
+  }>("/api/health/nightly");
+  for (const run of r?.runs ?? []) {
+    const s = run.steps.find((x) => x.step === "collect:broadcasts" && x.status === "ok");
+    if (s?.finishedAt) return s.finishedAt;
+  }
+  return null;
+}
+
+// ── 중독뉴스에서 받아 둔 기사 (SOC-ADDICT-8 ■3 · ■4) ──
+
+export const NEWS_SITE = "https://www.addictionnews.net";
+
+export interface NewsLine {
+  id: number;
+  title: string;
+  source: string | null;
+  /** YYYY-MM-DD */
+  date: string;
+  /** policy · substance · recovery · gambling · digital */
+  field: string | null;
+  url: string;
+  top?: boolean;
+}
+
+export function fetchNewsHome() {
+  return get<{ fetchedAt: string | null; ko: NewsLine[]; en: NewsLine[] }>("/api/news/home");
+}
+
+/** 나라 페이지 모두가 이 한 벌을 나눠 쓴다 — 한 시간에 한 번만 다시 받는다 */
+export function fetchNewsCountries() {
+  return get<{
+    countries: Record<string, { fetchedAt: string; ko: NewsLine[]; en: NewsLine[] }>;
+  }>("/api/news/countries", 3600);
+}
+
 // ── 관측소 활동 연대기 (source_events) ──
 
 export interface TimelineEvent {

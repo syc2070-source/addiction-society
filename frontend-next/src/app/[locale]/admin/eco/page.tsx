@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import PendingReleases from '../PendingReleases';
 import { Link } from '@/i18n/navigation';
 import EcoReviewWindow from './EcoReviewWindow';
 
@@ -48,6 +49,7 @@ export default async function AdminEcoPage({
 
   return (
     <main className="page-container">
+      <PendingReleases />
       <div className="page-header">
         <div className="page-kicker">Admin</div>
         <h1 className="page-title">받은 것 검수</h1>

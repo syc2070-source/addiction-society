@@ -34,6 +34,7 @@
     "collect:research": "ts-node src/research/seed/collect-research.ts",
     "backfill:relevance": "ts-node src/research/seed/backfill-relevance.ts",
     "collect:broadcasts": "ts-node src/sources/seed/collect-broadcasts.ts",
+    "collect:news": "ts-node src/news/collect-news.ts",
     "collect:indicators": "ts-node src/indicators/seed/collect-indicators.ts",
     "extract:pdf": "ts-node src/indicators/seed/run-extract.ts",
     "refresh:home": "ts-node src/scheduler/refresh-home.ts",

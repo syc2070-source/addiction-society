@@ -20,6 +20,8 @@ import {
   type EvidenceView,
 } from '@/lib/evidencePages';
 import CardList from '../../CardList';
+import NewCardsList from '../../../preview/home/NewCardsList';
+import { loadAddedCards, newCardsOfType } from '@/lib/newCards';
 import { serifKr } from '../../../preview/home/serifFont';
 import styles from '../../../preview/home/v3.module.css';
 import v from '../../../preview/home/v4.module.css';
@@ -108,6 +110,10 @@ export default async function EvidenceTypePage({
   const split = isSplit(all.length);
   const fmt = (n: number) => n.toLocaleString(locale);
   const go = (to: EvidenceView) => hrefOf(type, to);
+  // 「새로 실린 연구」는 첫 페이지에만(SOC-ADDICT-8 ■5)
+  const added = view.topic === null && view.page === 1 ? loadAddedCards() : null;
+  const fresh = added ? newCardsOfType(loaded.data, added, type, 5, locale) : null;
+  const tn = await getTranslations('newCards');
   const topics = split ? topicCounts(all).filter((x) => x.n > 0) : [];
 
   return (
@@ -140,6 +146,16 @@ export default async function EvidenceTypePage({
       <p className={styles.rule}>
         {t('pageCount', { n: fmt(all.length), k: fmt(all.filter(isKorea).length) })}
       </p>
+
+      {added && fresh && fresh.cards.length > 0 && (
+        <section className={v.newBlock} aria-labelledby="new-cards" data-new-cards>
+          <h2 id="new-cards" className={v.colTitle}>
+            {tn('title')}
+          </h2>
+          <p className={v.asOf}>{tn('typeAsOf', { date: added.loaded_at, n: fmt(fresh.total) })}</p>
+          <NewCardsList rows={fresh.cards.map((card) => ({ type, card }))} locale={locale} showType={false} />
+        </section>
+      )}
 
       {split && (
         <nav className={v.topicNav} aria-label={t('topicNav')}>
