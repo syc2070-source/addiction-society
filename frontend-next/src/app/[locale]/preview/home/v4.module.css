@@ -591,3 +591,20 @@
     display: none;
   }
 }
+
+/* 좁은 화면의 누름 자리 44px (SOC-ADDICT-7 ■4) */
+@media (max-width: 599px) {
+  .chip {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .search input,
+  .searchButton {
+    min-height: 44px;
+  }
+
+  .allRegions summary {
+    line-height: 44px;
+  }
+}

@@ -27,7 +27,7 @@ const FILE_WORDS: Array<[string, RegExp]> = [
   ['파일 이름', /[A-Za-z0-9_]+_v\d+(\.json)?|\b[\w-]+\.(json|mjs|mts|tsx?|csv)\b|addict_store|evidence_export/],
   ['컴퓨터 이름', /statory-desktop|DESKTOP-[A-Z0-9]+|localhost/i],
   // SOC-ADDICT-6 ■4
-  ['만드는 쪽의 말', /판정된|판정 아님|판정 0|읽기 전용|주인공|관문|낱말 규칙|묶음 파일|오너|정직 표기|딥링크|레지스트리|서재|감지|관측치|소스 \{|추정 0/],
+  ['만드는 쪽의 말', /판정된|판정 아님|판정 0|읽기 전용|주인공|관문|낱말 규칙|묶음 파일|오너|정직 표기|딥링크|레지스트리|서재|감지|관측치|소스 지도|소스 \{|추정 0/],
   ['영어 만드는 말', /read-only|approved cards|model judge?ment|keyword rule|word rules|bundle file|\bthe owner\b|honesty notes|registry|relevance gate|deep link|Statory library|Release detected/i],
   ['영어 작업 말', /\bStatory store\b|\bthe store\b|\bexport(ed)? file\b|\bexported\b|\blayers?\b/i],
 ];

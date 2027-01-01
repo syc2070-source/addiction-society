@@ -593,3 +593,12 @@
   gap: 4px var(--space-3);
   font-size: var(--fs-sm);
 }
+
+/* 좁은 화면의 누름 자리 44px (SOC-ADDICT-7 ■4) */
+@media (max-width: 599px) {
+  .scaleToggle label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

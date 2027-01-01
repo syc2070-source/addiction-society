@@ -109,7 +109,7 @@ export default async function CardList({
                     href={doiHref(c.doi)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.darkLink}
+                    className={`${styles.darkLink} tap`}
                   >
                     {t('linkDoi')}
                   </a>
@@ -119,7 +119,7 @@ export default async function CardList({
                     href={c.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.darkLink}
+                    className={`${styles.darkLink} tap`}
                   >
                     {t('linkUrl')}
                   </a>

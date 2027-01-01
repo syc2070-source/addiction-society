@@ -5,6 +5,7 @@ import { useRouter } from '@/i18n/navigation';
 import { focusQuery } from '@/lib/countryFocus';
 import type { GlobeDataset } from '@/lib/countryPages';
 import { scopeBrief, scopeFull } from '@/lib/storeText';
+import { fingerprint } from '@/lib/storeTextEn';
 import styles from './countries.module.css';
 
 /**
@@ -45,6 +46,7 @@ export default function CountriesGlobe({
   datasets,
   linkable,
   labels,
+  scopes,
   variant = 'page',
 }: {
   locale: string;
@@ -55,6 +57,8 @@ export default function CountriesGlobe({
   /** 나라 페이지가 있는 나라(ISO3) */
   linkable: string[];
   labels: GlobeLabels;
+  /** 영어 화면의 범위 글 — 열쇠는 한국어 범위 글의 지문 · 없으면 「일부만 잰 값」 알림만 */
+  scopes?: Record<string, string>;
   variant?: 'page' | 'home';
 }) {
   const mount = useRef<HTMLDivElement>(null);
@@ -95,9 +99,9 @@ export default function CountriesGlobe({
           linkable: (iso3: string) => linkSet.has(iso3),
           hrefFor,
           onPick: (iso3: string) => router.push(`/countries/${iso3}${picked.current}`),
-          // 범위 글(대상)은 한국어다 — 영어 화면에서는 「일부만 잰 값」 알림만 보인다
-          scopeText: (scope: string) => (locale === 'ko' ? scopeFull(scope) : ''),
-          scopeBrief: (scope: string) => (locale === 'ko' ? scopeBrief(scope) : ''),
+          // 범위 글(대상)은 한국어다 — 영어 화면은 옮긴 글을 보이고, 없으면 「일부만 잰 값」 알림만 보인다
+          scopeText: (scope: string) => scopeFull(locale === 'ko' ? scope : (scopes?.[fingerprint(scope)] ?? '')),
+          scopeBrief: (scope: string) => scopeBrief(locale === 'ko' ? scope : (scopes?.[fingerprint(scope)] ?? '')),
           labels: {
             aria: labels.aria,
             noData: labels.noData,

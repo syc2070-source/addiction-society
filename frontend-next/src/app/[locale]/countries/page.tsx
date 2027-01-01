@@ -29,7 +29,7 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
   const tt = await getTranslations('addictionType');
   const fmt = (n: number) => n.toLocaleString(locale);
 
-  const { model, datasets, koreanOnly, labels, linkable, dots, fieldN } = await globeModel(locale);
+  const { model, datasets, koreanOnly, labels, scopes, linkable, dots, fieldN } = await globeModel(locale);
   const groups = byContinent(model.rows);
 
   return (
@@ -53,6 +53,7 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
           datasets={datasets}
           linkable={linkable}
           labels={labels}
+          scopes={scopes}
         />
         <div className={styles.topMore}>
           <p className={styles.hint}>{t('globeHint')}</p>

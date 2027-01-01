@@ -39,8 +39,8 @@ export const ORG_EN: Record<string, string> = {
   mohw_addiction_center: 'Ministry of Health and Welfare',
   spo_drug_monthly: "Supreme Prosecutors' Office",
   drugfree_stats: 'Korean Association Against Drug Abuse',
-  kcgp_youth: 'Korea Center on Gambling Problems',
-  kcgp_rehab: 'Korea Center on Gambling Problems',
+  kcgp_youth: 'Korea Problem Gambling Agency',
+  kcgp_rehab: 'Korea Problem Gambling Agency',
   ncmh_mhs: 'National Center for Mental Health',
   ngcc_gambling: 'National Gambling Control Commission',
 };

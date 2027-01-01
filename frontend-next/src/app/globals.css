@@ -1036,3 +1036,99 @@ body:has(.page-boxes) .content-plate {
   background: var(--accent-soft);
   border-color: #e0c3a8;
 }
+
+/* ── 좁은 화면의 누름 자리 (SOC-ADDICT-7 ■4) ──
+ * 따로 선 링크는 보이는 크기를 그대로 두고 누르는 넓이만 44px 로 넓힌다(글 속 링크는 그대로).
+ * 줄로 늘어선 단추와 고르는 칸은 높이를 44px 로. 넓은 화면은 바뀌는 것이 없다. */
+@media (max-width: 599px) {
+  .tap,
+  .site-logo,
+  .locale-switch a,
+  .footer-ecosystem a,
+  a.timeline-source {
+    position: relative;
+  }
+
+  .tap::after,
+  .site-logo::after,
+  .locale-switch a::after,
+  .footer-ecosystem a::after,
+  a.timeline-source::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
+  .filter-select,
+  .pagination a,
+  .clip-toggle {
+    min-height: 44px;
+  }
+
+  .pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+  }
+}
+
+/* 연대기 — 같은 방송의 영상을 묶은 줄 (SOC-ADDICT-7 ■5) */
+.clip-group {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.clip-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: var(--space-1);
+  cursor: pointer;
+  list-style: none;
+}
+
+.clip-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.clip-toggle::before {
+  content: '+';
+  width: 1em;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.clip-group[open] > .clip-toggle::before {
+  content: '−';
+}
+
+.clip-count {
+  color: var(--link);
+  font-size: var(--fs-caption);
+}
+
+.clip-list {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0 0 0 calc(1em + var(--space-1));
+}
+
+.clip-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+  padding: var(--space-1) 0;
+}
+
+@media (max-width: 599px) {
+  .clip-list li {
+    padding: 11px 0;
+  }
+}

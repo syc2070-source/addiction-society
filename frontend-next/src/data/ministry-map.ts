@@ -22,7 +22,7 @@ export const MINISTRY_MAP: MinistryRow[] = [
     ministry: { ko: '국무총리실', en: "Prime Minister's Office" },
     agency: {
       ko: '사감위 → 한국도박문제예방치유원',
-      en: 'NGCC → Korea Center on Gambling Problems',
+      en: 'NGCC → Korea Problem Gambling Agency',
     },
   },
   {

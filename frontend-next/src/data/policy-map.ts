@@ -243,7 +243,7 @@ export const SOURCES = {
     url: 'https://spo.go.kr/site/spo/ex/board/View.do?cbIdx=1204&bcIdx=1108709',
   },
   kcgp2024: {
-    org: { ko: '한국도박문제예방치유원', en: 'Korea Center on Gambling Problems' },
+    org: { ko: '한국도박문제예방치유원', en: 'Korea Problem Gambling Agency' },
     title: { ko: '2024 청소년 도박 실태조사 보고서, 그림 3-1', en: '2024 Youth Gambling Survey report, Fig. 3-1' },
     date: '2025.2',
     url: 'https://www.kcgp.or.kr/portal/bbs/B0000063/view.do?nttId=315267&menuNo=200240',
@@ -316,7 +316,7 @@ export const LAYERS: LayerRow[] = [
       gambling: {
         text: {
           ko: '사행산업통합감독위원회법(위원회 제4조 · 한국도박문제예방치유원 제14조)',
-          en: 'NGCC Act (commission Art. 4 · Korea Center on Gambling Problems Art. 14)',
+          en: 'NGCC Act (commission Art. 4 · Korea Problem Gambling Agency Art. 14)',
         },
         src: ['lawNgcc'],
       },
@@ -390,7 +390,7 @@ export const LAYERS: LayerRow[] = [
       gambling: {
         text: {
           ko: '한국도박문제예방치유원(사감위)',
-          en: 'Korea Center on Gambling Problems (NGCC)',
+          en: 'Korea Problem Gambling Agency (NGCC)',
         },
         src: ['lawNgcc'],
       },

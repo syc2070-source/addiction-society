@@ -5,7 +5,7 @@
   },
   "nav": {
     "groupData": "Data",
-    "sources": "Source Map",
+    "sources": "Data sources",
     "calendar": "Calendar",
     "indicators": "Indicators",
     "timeline": "Timeline",
@@ -46,6 +46,8 @@
     "lastCheck": "last check {date}",
     "quiet": "Nothing new or changed was found in this period. We keep checking.",
     "broadcastTitle": "Broadcasts",
+    "sameBroadcast": "{n} clips from this broadcast",
+    "clipN": "clip {n}",
     "event": {
       "published": "New release",
       "changed": "Page changed",
@@ -104,7 +106,7 @@
     "unavailable": "The data could not be loaded. Please try again in a little while."
   },
   "sources": {
-    "kicker": "Data Sources",
+    "kicker": "Data sources",
     "title": "Data sources",
     "desc": "We follow {total} regular publications on addiction from international, US and Korean institutions, listed by the next expected release.",
     "searchPlaceholder": "Search: title, organization",

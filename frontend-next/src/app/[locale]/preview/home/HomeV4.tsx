@@ -346,6 +346,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
               datasets={world.datasets.filter((x) => x.bucket !== 'single')}
               linkable={world.linkable}
               labels={world.labels}
+              scopes={world.scopes}
             />
             <div className={v.worldMore}>
               <p className={v.worldHint}>{t('countries.homeHint')}</p>
@@ -353,7 +354,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                 {t('countries.homeSource', { date: (world.model.exportedAt ?? '').slice(0, 10) })}
               </p>
               <p className={v.more}>
-                <Link href="/countries" className={v.link}>
+                <Link href="/countries" className={`${v.link} tap`}>
                   {t('countries.homeMore')}
                 </Link>
               </p>
@@ -543,7 +544,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                   ) : null}
                   {/* SOC-ADDICT-1 ■3: 대문에서 나라 목록으로 가는 길 하나 */}
                   <p className={v.more}>
-                    <Link href="/countries" className={v.link}>
+                    <Link href="/countries" className={`${v.link} tap`}>
                       {t('countries.homeLink')}
                     </Link>
                   </p>
@@ -590,7 +591,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
         {/* SOC-R24 ■4: 이 표에서 정책 쪽으로(표 · 인용 · 각주는 그대로) */}
         {pageOpens(standingSections()) && (
           <p className={v.more}>
-            <Link href="/policy-map" className={v.link}>
+            <Link href="/policy-map" className={`${v.link} tap`}>
               {t('ministry.more')}
             </Link>
           </p>
@@ -644,7 +645,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
               </ul>
             )}
             <p className={v.more}>
-              <Link href="/timeline" className={v.link}>
+              <Link href="/timeline" className={`${v.link} tap`}>
                 {tv('timelineMore')}
               </Link>
             </p>
@@ -675,7 +676,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
               </ul>
             )}
             <p className={v.more}>
-              <Link href="/calendar" className={v.link}>
+              <Link href="/calendar" className={`${v.link} tap`}>
                 {t('home.monthMore')}
               </Link>
             </p>
@@ -743,7 +744,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
               </ul>
             )}
             <p className={v.more}>
-              <Link href="/recovery" className={v.link}>
+              <Link href="/recovery" className={`${v.link} tap`}>
                 {t4('helpAll')}
               </Link>
             </p>

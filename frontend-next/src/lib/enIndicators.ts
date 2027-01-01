@@ -47,13 +47,13 @@ export const METHOD_NOTE_EN: Record<string, string> = {
   unodc_global_drug_users:
     'UNODC World Drug Report, annual edition. A model estimate pooling national surveys and indirect estimates — the level shifts between editions as new data arrive (e.g. the India and Nigeria surveys in WDR 2019). UNODC: "any comparison of estimates over time should be undertaken with caution, given the wide uncertainty intervals" (WDR 2019 Booklet 2). Period = reference year (published two years later, in June).',
   kcgp_youth_gambling_problem_group_rate:
-    'Korea Center on Gambling Problems, Youth Gambling (Problem) Survey. Statistics Korea approval No. 469001. The problem group is defined by the survey\'s gambling problem screening scale.',
+    'Korea Problem Gambling Agency, Youth Gambling (Problem) Survey. Statistics Korea approval No. 469001. The problem group is defined by the survey\'s gambling problem screening scale.',
   kcgp_youth_gambling_problem_rate:
-    'Korea Center on Gambling Problems, Youth Gambling (Problem) Survey. Self-administered group questionnaire during school visits. Statistics Korea approval No. 469001. Definitions and classification follow the survey overview (kcgp.or.kr menuNo=200238) and the results report methodology.',
+    'Korea Problem Gambling Agency, Youth Gambling (Problem) Survey. Self-administered group questionnaire during school visits. Statistics Korea approval No. 469001. Definitions and classification follow the survey overview (kcgp.or.kr menuNo=200238) and the results report methodology.',
   kcgp_youth_gambling_atrisk_rate:
-    'Korea Center on Gambling Problems, Youth Gambling (Problem) Survey. Statistics Korea approval No. 469001. The at-risk group is defined by the survey\'s gambling problem screening scale.',
+    'Korea Problem Gambling Agency, Youth Gambling (Problem) Survey. Statistics Korea approval No. 469001. The at-risk group is defined by the survey\'s gambling problem screening scale.',
   kcgp_youth_v2:
-    'Korea Center on Gambling Problems "Youth Gambling Survey" (2024 onward · approved national statistics No. 469001). Because the survey design changed, its figures cannot be compared with the 2015–2022 "Youth Gambling Problem Survey" (2024 report, explanatory note 10) — so it is kept as a separate indicator from kcgp_youth_gambling_*. Weighted values.',
+    'Korea Problem Gambling Agency "Youth Gambling Survey" (2024 onward · approved national statistics No. 469001). Because the survey design changed, its figures cannot be compared with the 2015–2022 "Youth Gambling Problem Survey" (2024 report, explanatory note 10) — so it is kept as a separate indicator from kcgp_youth_gambling_*. Weighted values.',
   kocca_game_usage_rate:
     'KOCCA "Game User Survey" (approved national statistics). 2016–2022 ages 10–65 (the 2022 report also says 10–64 in places) · 2023 ages 10–64 · 2024 onward ages 10–69; this series uses the ages 10–64 value the reports give. The method changed a little every year (2023 sample 3,000 → 10,000 · 2024 larger online share) — compare years with caution. The −11.5%p in 2023 falls in the year of the design change.',
   nia_smartphone_overdependence_rate:

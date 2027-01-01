@@ -6,18 +6,23 @@
 /** 범위 글의 머리말 떼기 — 「일부만 잰 값: …」과 「일부만 잰 값 — …」 두 꼴. 같은 말은 옆의 표시가 이미 적는다. */
 export const withoutPartialPrefix = (scope: string): string => scope.replace(/^일부만 잰 값\s*[:：—–-]?\s*/, '');
 
-const QUOTE = '출처의 글: 「';
+/** 출처 글을 그대로 옮긴 자리의 여닫이 — 한국어 화면과 영어 화면 */
+const QUOTES = [
+  ['출처의 글: 「', '「', '」'],
+  ['Source text: “', '“', '”'],
+] as const;
 
-/** 줄표( — )를 가운뎃점( · )으로. 출처 글을 그대로 옮긴 「출처의 글: 「…」」 안은 그대로 둔다. */
+/** 줄표( — )를 가운뎃점( · )으로. 출처 글을 그대로 옮긴 자리 안은 그대로 둔다. */
 export function middleDots(s: string): string {
   const swap = (t: string) => t.replace(/\s*—\s*/g, ' · ');
+  const [head, open, close] = QUOTES.find(([h]) => s.includes(h)) ?? QUOTES[0];
   let out = '';
   let rest = s;
-  for (let at = rest.indexOf(QUOTE); at >= 0; at = rest.indexOf(QUOTE)) {
-    let end = at + QUOTE.length;
+  for (let at = rest.indexOf(head); at >= 0; at = rest.indexOf(head)) {
+    let end = at + head.length;
     for (let depth = 1; end < rest.length && depth > 0; end += 1) {
-      if (rest[end] === '「') depth += 1;
-      else if (rest[end] === '」') depth -= 1;
+      if (rest[end] === open) depth += 1;
+      else if (rest[end] === close) depth -= 1;
     }
     out += swap(rest.slice(0, at)) + rest.slice(at, end);
     rest = rest.slice(end);

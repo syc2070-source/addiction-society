@@ -42,3 +42,6 @@ next-env.d.ts
 
 # .env.example은 커밋 (API 주소 문서화)
 !.env.example
+
+# 카드 파일 검사 결과(tools/cards-load.mts)
+/.cards-result.json

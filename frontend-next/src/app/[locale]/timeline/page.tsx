@@ -4,6 +4,7 @@ import type { AppLocale } from '@/i18n/routing';
 import { fetchTimeline, type TimelineEvent } from '@/lib/api';
 import { broadcastLineLabels, orgLabel } from '@/lib/enLabels';
 import { selfAlternates } from '@/lib/pageMeta';
+import { groupBroadcasts } from '@/lib/recentFive';
 import PageKicker from '@/components/PageKicker';
 
 /** 관측소 활동 연대기 (/timeline) — 감지·감시 이력(source_events)을 시간순으로.
@@ -60,12 +61,13 @@ export default async function TimelinePage({
         </p>
       )}
 
-      {/* 「방송」 줄 (SOC-R1) — 중독뉴스 방송. 0건이면 줄 자체를 그리지 않는다. */}
+      {/* 「방송」 줄 (SOC-R1) — 중독뉴스 방송. 0건이면 줄 자체를 그리지 않는다.
+          같은 방송의 영상은 한 줄로 묶고, 누르면 펼친다(SOC-ADDICT-7 ■5 · 대문 「최근 5건」과 같은 규칙). */}
       {result?.broadcasts && result.broadcasts.length > 0 && (
         <section aria-label={t('broadcastTitle')}>
           <h2 className="group-heading">{t('broadcastTitle')}</h2>
           <ul className="timeline-list">
-            {result.broadcasts.map((b) => {
+            {groupBroadcasts(result.broadcasts).map(({ lead: b, clips }) => {
               // SOC-R14 ■1: en 에서 제목 자리의 프로그램 이름이 방송사를 품으면 방송사 칸을 비운다
               const line = broadcastLineLabels(b, l);
               return (
@@ -77,6 +79,39 @@ export default async function TimelinePage({
                     {t('event.broadcast')}
                   </span>
                   <span className="timeline-body">
+                    {clips.length > 1 ? (
+                      <details className="clip-group">
+                        <summary className="clip-toggle">
+                          {line.org && (
+                            <span className="timeline-org">{line.org}</span>
+                          )}
+                          <span className="timeline-source">{line.title}</span>
+                          <span className="clip-count">
+                            {t('sameBroadcast', { n: clips.length })}
+                          </span>
+                        </summary>
+                        <ul className="clip-list">
+                          {clips.map((c, i) => (
+                            <li key={c.id}>
+                              <span className="timeline-date">
+                                {c.publishedAt ? fmt(c.publishedAt) : '—'}
+                              </span>
+                              <a
+                                href={c.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="timeline-source"
+                              >
+                                {broadcastLineLabels(c, l).title}
+                                {/* en: 프로그램 이름만 보여 글이 모두 같다 — 번호로 가른다 */}
+                                {l === 'en' ? ` · ${t('clipN', { n: i + 1 })}` : ''}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                    <>
                     {line.org && (
                       <span className="timeline-org">{line.org}</span>
                     )}
@@ -88,6 +123,8 @@ export default async function TimelinePage({
                     >
                       {line.title}
                     </a>
+                    </>
+                    )}
                   </span>
                 </li>
               );

@@ -5,7 +5,7 @@
   },
   "nav": {
     "groupData": "데이터",
-    "sources": "소스 지도",
+    "sources": "자료 출처",
     "calendar": "발표 달력",
     "indicators": "지표",
     "timeline": "연대기",
@@ -46,6 +46,8 @@
     "lastCheck": "마지막 확인 {date}",
     "quiet": "이 기간에 새로 나오거나 바뀐 자료는 없었습니다. 확인은 계속하고 있습니다.",
     "broadcastTitle": "방송",
+    "sameBroadcast": "같은 방송의 영상 {n}개",
+    "clipN": "영상 {n}",
     "event": {
       "published": "새 발표",
       "changed": "페이지 바뀜",
@@ -105,7 +107,7 @@
   },
   "sources": {
     "kicker": "자료 출처",
-    "title": "자료 출처 목록",
+    "title": "자료 출처",
     "desc": "국제·미국·한국 기관이 정기적으로 내는 중독 관련 자료 {total}건을 살핍니다. 다음 발표가 가까운 순서입니다.",
     "searchPlaceholder": "검색: 제목, 기관",
     "domainAll": "분야: 전체",

@@ -536,3 +536,15 @@
   font-size: var(--fs-sm);
   line-height: var(--lh-body);
 }
+
+/* 좁은 화면의 누름 자리 44px (SOC-ADDICT-7 ■4) */
+@media (max-width: 599px) {
+  .fieldButton,
+  .fieldToggle {
+    min-height: 44px;
+  }
+
+  .fieldToggle {
+    align-items: center;
+  }
+}

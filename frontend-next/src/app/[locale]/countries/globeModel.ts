@@ -4,6 +4,8 @@ import { getTranslations } from 'next-intl/server';
 import { loadStoreIndex } from '@/lib/addictStore';
 import { countriesModel, fieldCoverage, globeDatasets } from '@/lib/countryPages';
 import { loadStatoryExport } from '@/lib/statoryEvidence';
+import { fingerprint, storeTextEn } from '@/lib/storeTextEn';
+import { storeTextTable } from '@/lib/storeTextTable';
 import type { GlobeLabels } from './CountriesGlobe';
 
 /**
@@ -24,6 +26,23 @@ function smallCountries(): string[] {
   } catch {
     return [];
   }
+}
+
+/** 지구본이 쓰는 범위 글의 영어 — 값 파일(public/addict-store/values)의 셋째 칸을 옮긴다. 열쇠는 한국어 글의 지문(글에 한글 0). */
+function scopesEn(indicators: Array<{ id: number; code: string; name_en: string | null }>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const i of indicators) {
+    if (!i.name_en) continue;
+    const file = join(process.cwd(), 'public', 'addict-store', 'values', `${i.id}.json`);
+    if (!existsSync(file)) continue;
+    const body = JSON.parse(readFileSync(file, 'utf8')) as { values?: Record<string, unknown[]> };
+    for (const v of Object.values(body.values ?? {})) {
+      const scope = v[2];
+      const en = typeof scope === 'string' ? storeTextEn(storeTextTable(), i.code, scope) : null;
+      if (en) out[fingerprint(scope as string)] = en;
+    }
+  }
+  return out;
 }
 
 export async function globeModel(locale: string) {
@@ -75,6 +94,7 @@ export async function globeModel(locale: string) {
     datasets,
     koreanOnly,
     labels,
+    scopes: locale === 'ko' || !index ? undefined : scopesEn(index.indicators),
     linkable,
     /** 점으로 그린 작은 나라 가운데 나라 페이지가 있는 것의 수 */
     dots: smallCountries().filter((c) => linkSet.has(c)).length,

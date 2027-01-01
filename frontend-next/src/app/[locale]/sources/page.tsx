@@ -7,7 +7,7 @@ import { selfAlternates } from '@/lib/pageMeta';
 import PageKicker from '@/components/PageKicker';
 
 /**
- * 소스 지도 (/sources) — 기존 SourceList.tsx 기능 동등 이식.
+ * 자료 출처 (/sources) — 기존 SourceList.tsx 기능 동등 이식.
  * 서버 컴포넌트 + URL searchParams 필터(GET 폼) — SEO 친화.
  */
 

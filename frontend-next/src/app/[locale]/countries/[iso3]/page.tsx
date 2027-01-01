@@ -6,7 +6,6 @@ import { routing } from '@/i18n/routing';
 import {
   cardCountsByCountry,
   cellView,
-  enSafe,
   fieldType,
   indicatorName,
   loadStoreCountry,
@@ -22,6 +21,8 @@ import { isStatusGap, legalStatusNote, statusGap } from '@/lib/legalStatusNote';
 import { selfAlternates } from '@/lib/pageMeta';
 import { TILE_TYPES, loadStatoryExport } from '@/lib/statoryEvidence';
 import { middleDots, scopeFull } from '@/lib/storeText';
+import { storeTextEn } from '@/lib/storeTextEn';
+import { storeTextTable } from '@/lib/storeTextTable';
 import styles from '../countries.module.css';
 import FieldSections, { type FieldSection } from './FieldSections';
 
@@ -30,7 +31,7 @@ import FieldSections, { type FieldSection } from './FieldSections';
  * 연구 카드 수는 이 사이트의 연구 카드에서 나라 부호로 센 수다(자료 파일의 card_counts 는 화면에 쓰지 않는다).
  * 분야 × 영역마다 지표: 값 · 단위 · 해 · 대상 · 출처 · 「무엇을 잰 수인가」. 수 옆에는 늘 해와 출처.
  * our_reading 이 참인 줄은 「우리 풀이」 · 값이 없는 줄과 지표가 없는 칸은 「공식 수 없음」(빈 칸 0).
- * en: 영어 이름이 있는 지표만 줄로 · 나머지는 수로만 · 한국어 글은 꼬리표로(한글 0 관문).
+ * en: 영어 이름이 있는 지표만 줄로 · 나머지는 수로만 · 대상 · 출처 · 「무엇을 잰 수인가」는 영어 글 표에서(SOC-ADDICT-7 ■2 · 표에 없으면 꼬리표 · 한글 0 관문).
  * 분야 묶음은 FieldSections 가 놓는다(SOC-ADDICT-3 ■2): 지구본에서 분야를 고르고 온 사람에게는 그 분야를 맨 위에 펼치고
  * 나머지는 접는다 · 그냥 온 사람에게는 모두 펼친다. 분야의 속(표)은 여기서 짓는다.
  * 나라 파일 하나만 읽는다(통째 파일 0). 곳간 파일이 없으면 「자료 준비 중」 — 근거 카드 수만.
@@ -92,8 +93,11 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
   const hasEvidencePage = (type: (typeof TILE_TYPES)[number]) =>
     [...typesWithEvidence].some((ko) => fieldType(ko) === type);
 
+  // 자료의 글: ko 는 그대로 · en 은 영어 글 표(storeTextEn) — 표에 없는 글은 null
+  const own = (i: StoreIndicator, s: string | null) => (locale === 'ko' ? s : storeTextEn(storeTextTable(), i.code, s));
+
   const sourceCell = (i: StoreIndicator) => {
-    const label = locale === 'ko' ? i.source : enSafe(i.source);
+    const label = own(i, i.source);
     const text = (label && middleDots(label)) ?? (i.source ? t('koreanTag') : null);
     if (i.source_url) {
       return (
@@ -104,28 +108,29 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
     }
     return text ?? t('sourceUnknown');
   };
-  // en: 대상 · 「무엇을 잰 수인가」 열을 접은 칸이 하나라도 있으면 쪽 끝에 한 줄로 적는다
+  // en: 영어 글 표에 없어 가린 글이 하나라도 있으면 쪽 끝에 한 줄로 적는다
   const koreanNotes =
     locale !== 'ko' &&
     !!country?.cells.some((cell) => {
       const r = cellView(cell, locale).rows;
-      return r.length > 0 && (!r.some((i) => enSafe(i.population)) || !r.some((i) => enSafe(i.measures)));
+      return r.some((i) => (i.population && !own(i, i.population)) || (i.measures && !own(i, i.measures)));
     });
-  const textCell = (s: string | null) => {
+  const textCell = (i: StoreIndicator, s: string | null) => {
     if (!s) return '—';
-    if (locale === 'ko') return middleDots(s);
-    const en = enSafe(s);
-    return en ? middleDots(en) : t('koreanTag');
+    const shown = own(i, s);
+    return shown ? middleDots(shown) : t('koreanTag');
   };
   // 일부만 잰 값: 자료 글의 앞말 대신 표시 하나 + 무엇만 잰 것인지
-  const populationCell = (s: string | null) =>
-    partialScope(s) ? (
+  const populationCell = (i: StoreIndicator) => {
+    const shown = own(i, i.population);
+    return partialScope(i.population) ? (
       <span className={styles.partialText}>
-        <span className={styles.partialMark}>{t('partial')}</span> {locale === 'ko' ? scopeFull(s!) : t('koreanTag')}
+        <span className={styles.partialMark}>{t('partial')}</span> {shown ? scopeFull(shown) : t('koreanTag')}
       </span>
     ) : (
-      textCell(s)
+      textCell(i, i.population)
     );
+  };
 
   return (
     <main className="page-container page-boxes">
@@ -169,8 +174,8 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                     const cell = country.cells.find((c) => c.field === field && c.layer === layer);
                     const view = cell ? cellView(cell, locale) : { rows: [], koreanOnly: 0 };
                     // en: 대상 · 「무엇을 잰 수인가」가 그 칸의 모든 줄에서 한국어뿐이면 그 열을 접는다(쪽 끝에 한 줄로 적는다)
-                    const showPopulation = locale === 'ko' || view.rows.some((i) => enSafe(i.population) || partialScope(i.population));
-                    const showMeasures = locale === 'ko' || view.rows.some((i) => enSafe(i.measures));
+                    const showPopulation = locale === 'ko' || view.rows.some((i) => own(i, i.population) || partialScope(i.population));
+                    const showMeasures = locale === 'ko' || view.rows.some((i) => own(i, i.measures));
                     return (
                       <div key={layer} className={styles.cell}>
                         <h3 className={styles.h3}>{labelText(layers, layer, locale, layerN)}</h3>
@@ -198,7 +203,8 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                                     {view.rows.map((i, k) => {
                                       const v = valueText(i, locale);
                                       const unit = unitText(i.unit, locale);
-                                      const note = legalStatusNote(iso3, i, locale);
+                                      // en: 대상 칸에 영어 글이 보이면 값 아래에 같은 사정을 되풀이하지 않는다
+                                      const note = own(i, i.population) ? null : legalStatusNote(iso3, i, locale);
                                       const gap = isStatusGap(i) ? statusGap(iso3, i.code, i.population!, locale) : null;
                                       return (
                                         <tr key={`${i.code}-${k}`} data-ind={indId.get(`${field}\u0000${layer}\u0000${i.code}`)}>
@@ -225,9 +231,9 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
                                             )}
                                           </td>
                                           <td data-label={t('colYear')}>{i.year ?? t('yearUnknown')}</td>
-                                          {showPopulation && <td data-label={t('colPopulation')}>{populationCell(i.population)}</td>}
+                                          {showPopulation && <td data-label={t('colPopulation')}>{populationCell(i)}</td>}
                                           <td data-label={t('colSource')}>{sourceCell(i)}</td>
-                                          {showMeasures && <td data-label={t('colMeasures')}>{textCell(i.measures)}</td>}
+                                          {showMeasures && <td data-label={t('colMeasures')}>{textCell(i, i.measures)}</td>}
                                         </tr>
                                       );
                                     })}
