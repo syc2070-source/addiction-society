@@ -15,7 +15,6 @@ import {
   type Observation,
   type Source,
 } from '@/lib/api';
-import { evidenceTitle, evidenceTopics, loadEvidenceMap } from '@/lib/evidenceMap';
 import { MINISTRY_MAP } from '@/data/ministry-map';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 import { pickTodaysNumber } from '@/lib/todayNumber';
@@ -39,8 +38,9 @@ import {
 import { seriesBreakYears } from '@/lib/seriesBreaks';
 import { changeFromPrevious, threeFrom } from '@/lib/homeV2';
 import { pickHero, ratioText } from '@/lib/homeV3';
-import { libraryScale, showTypeLabel } from '@/lib/homeV4';
-import { loadStatoryExport } from '@/lib/statoryEvidence';
+import { showTypeLabel } from '@/lib/homeV4';
+import { groupBroadcasts } from '@/lib/recentFive';
+import { cardTotals, loadStatoryExport } from '@/lib/statoryEvidence';
 import { homeV3Text, homeV4Text } from '@/lib/previewMessages';
 import CountriesGlobe from '../../countries/CountriesGlobe';
 import { GLOBE_POINTS_URL, GLOBE_SHAPES_URL, globeModel } from '../../countries/globeModel';
@@ -58,7 +58,7 @@ import v from './v4.module.css';
  * 구간(위 → 아래 · 파랑의 단만 한 칸씩): blue-down 세계 지구본 | blue-0 한국 10년 · 서재 | blue-up 누가 맡고 있나 | blue-down 무엇이 나왔나 |
  *   blue-0 어디서 도움을 받나 | blue-deep 바닥 한 줄.
  * 수는 모두 운영 API · Statory 묶음의 저장된 값 그대로. 화면용으로 만드는 것은 「앞 조사 대비 ±」 · 「n배」 · 지수 토글 ·
- * 서재 규모 합뿐. 모델 호출 0.
+ * 연구 카드 수(카드 파일에서 센다)뿐. 모델 호출 0.
  */
 
 export type HomeMode = 'home' | 'preview';
@@ -132,16 +132,16 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
   const t4 = homeV4Text(l, source);
   const fmt = (n: number) => n.toLocaleString(l);
 
-  const [summary, indicatorList, policy, timeline, calendar, sourceList, recoveryAll, maps] =
+  const [summary, indicatorList, policy, timeline, calendar, sourceList, recoveryAll] =
     await Promise.all([
       fetchSourcesSummary(),
       fetchIndicators(),
       fetchPolicyDocuments({ page: 1 }),
-      fetchTimeline({ limit: 50 }),
+      // 사건 대부분은 「변경」이라 50 이면 지난달 발표가 잘려 나간다(SOC-ADDICT-6 ■3)
+      fetchTimeline({ limit: 200 }),
       fetchCalendar(),
       fetchSources({}),
       fetchRecoveryAll(),
-      Promise.all(evidenceTopics().map((tp) => loadEvidenceMap(tp))),
     ]);
 
   const indicators = indicatorList?.data ?? [];
@@ -208,13 +208,12 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
     .sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
   const tiles = todayPick ? threeFrom(pool, todayPick.index) : [];
 
-  // ② Statory 카드 — 대문 · 미리보기 모두 실물만(실물 없으면 구간 0 · 견본 길 R23 지움) · 서재 규모(Europe PMC 주제 묶음 합)
+  // ② Statory 카드 — 대문 · 미리보기 모두 실물만(실물 없으면 구간 0 · 견본 길 R23 지움) · 카드 수도 같은 파일에서(SOC-ADDICT-6 ■5)
   const statory = loadStatoryExport();
+  const totals = statory ? cardTotals(statory.data) : null;
 
   // ⓪ 세계 지구본 — 나라 수와 분야별 나라 수는 실린 자료 파일에서 센다
   const world = await globeModel(l);
-  const scale = libraryScale(maps);
-  const topicNames = maps.filter((m) => m !== null).map((m) => evidenceTitle(m, l));
 
   // ④ 연대기 최근 다섯 — 손님 사건만(발간 감지 · 방송) · R19 규칙 그대로
   type GuestEvent = {
@@ -225,6 +224,8 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
     org: string;
     title: string;
     url: string | null;
+    /** 같은 방송의 영상 수(방송만) */
+    clips?: number;
   };
   const guestEvents: GuestEvent[] = [
     ...(timeline?.data ?? [])
@@ -238,12 +239,13 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
         title: (l === 'en' ? e.titleEn || e.titleKo : e.titleKo || e.titleEn) || e.sourceId,
         url: e.url,
       })),
-    ...(timeline?.broadcasts ?? []).map((b) => {
+    ...groupBroadcasts(timeline?.broadcasts ?? []).map(({ lead: b, clips, publishedAt }) => {
       const line = broadcastLineLabels(b, l);
       return {
         key: `b${b.id}`,
-        date: (b.publishedAt ?? '').slice(0, 10),
-        type: titleType(b.title),
+        date: (publishedAt ?? '').slice(0, 10),
+        type: [b, ...clips].map((c) => titleType(c.title)).find((x) => x !== null) ?? null,
+        clips: clips.length,
         kind: tv('eventBroadcast'),
         org: line.org,
         title: line.title,
@@ -525,17 +527,17 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
               className=""
               footer={
                 <>
-                  {scale ? (
+                  {totals ? (
                     <>
                       <p className={v.scaleLine}>
                         {t4('scaleLine', {
-                          studies: fmt(scale.studies),
-                          open: fmt(scale.openAccess),
-                          recent: fmt(scale.lastFive),
+                          cards: fmt(totals.cards),
+                          korea: fmt(totals.korea),
+                          countries: fmt(totals.countries),
                         })}
                       </p>
                       <p className={v.scaleNote}>
-                        {t4('scaleNote', { topics: scale.topics, names: topicNames.join(' · ') })}
+                        {t4('scaleNote', { date: statory.data.exported_at.slice(0, 10) })}
                       </p>
                     </>
                   ) : null}
@@ -627,7 +629,14 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
                         e.title
                       )}
                       <span className={v.meta}>
-                        {[e.kind, e.type ? typeLabel(e.type) : '', e.org].filter(Boolean).join(' · ')}
+                        {[
+                          e.kind,
+                          e.type ? typeLabel(e.type) : '',
+                          e.org,
+                          (e.clips ?? 1) > 1 ? t4('sameBroadcast', { n: e.clips ?? 1 }) : '',
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
                       </span>
                     </span>
                   </li>

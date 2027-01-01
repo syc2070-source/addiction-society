@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Addiction Society — Addiction Data Observatory",
-    "description": "A data observatory that reads alcohol, drug, gambling and digital addiction as structural signals of society. Monitoring releases from 23 domestic and international sources, building indicators, policy and research archives."
+    "description": "A data observatory that reads alcohol, drug, gambling and digital addiction as structural signals of society. It follows releases from Korean and international institutions and brings together indicators, policy and research."
   },
   "nav": {
     "groupData": "Data",
@@ -40,23 +40,23 @@
   "timelinePage": {
     "kicker": "Activity Timeline",
     "title": "Observatory Activity Timeline",
-    "desc": "A chronological record of when each institution published or updated — detected by our monitoring. The calendar shows what's expected; the timeline shows what actually happened.",
+    "desc": "A chronological record of when each institution published or updated something. The calendar shows what is expected; the timeline shows what actually happened.",
     "publishedAt": "published {date}",
-    "activity": "Checked {sources} sources {checks} times in the last {days} days",
+    "activity": "{checks} log entries for {sources} sources in the last {days} days",
     "lastCheck": "last check {date}",
-    "quiet": "No publications or changes were recorded in this period. Monitoring continues.",
+    "quiet": "Nothing new or changed was found in this period. We keep checking.",
     "broadcastTitle": "Broadcasts",
     "event": {
-      "published": "Published",
-      "changed": "Changed",
+      "published": "New release",
+      "changed": "Page changed",
       "checked": "Checked",
-      "failed": "Failed",
-      "stale": "Stale",
+      "failed": "Could not read",
+      "stale": "Could not read several times in a row",
       "manual": "Needs manual check",
       "broadcast": "Broadcast",
-      "blocked": "Blocked",
-      "rescheduled": "Rescheduled",
-      "source_updated": "Monitor URL changed",
+      "blocked": "Access blocked",
+      "rescheduled": "Our expected month changed",
+      "source_updated": "Checked address changed",
       "document_updated": "Document link changed"
     },
     "notRelease": "not a release"
@@ -64,16 +64,16 @@
   "indicatorsPage": {
     "kicker": "Indicators",
     "title": "Indicators",
-    "desc": "Key addiction indicators with definitions and sources. Every figure carries a deep link to its origin.",
-    "obsCount": "{count} observations",
+    "desc": "Key addiction indicators with definitions and sources. Every figure links to its original source.",
+    "obsCount": "{count} values",
     "backToList": "← Indicators",
     "notFound": "Indicator not found.",
     "definition": "Definition",
     "readGuide": "How to read this indicator",
     "trend": "Trend",
-    "trendPending": "Once more observations accumulate, a year-by-year trend appears here. Trend analysis coming soon.",
+    "trendPending": "Once there are more values, a year-by-year trend will appear here.",
     "breakdown": "Breakdown",
-    "series": "All observations",
+    "series": "All values",
     "qualTotal": "Total",
     "colGeo": "Region",
     "colPeriod": "Period",
@@ -86,35 +86,35 @@
   "labPage": {
     "kicker": "Analysis Lab",
     "title": "Analysis Lab",
-    "desc": "A showcase of addiction data analyses produced with the statory engine.",
+    "desc": "Addiction data analyses made with Statory.",
     "sections": "{count} sections",
     "backToList": "← Back to Lab",
     "poweredBy": "Powered by",
     "notFound": "Report not found."
   },
   "common": {
-    "collecting": "Collecting",
-    "collectingEmpty": "Collecting…",
+    "collecting": "In preparation",
+    "collectingEmpty": "Data is being gathered.",
     "empty": "No results match the criteria.",
     "searchButton": "Search",
     "prev": "Prev",
     "next": "Next",
     "viewOriginal": "View original ↗",
     "designChange": "Survey design changed ({years}) — do not compare directly across the dashed line",
-    "unavailable": "Failed to load data — collecting"
+    "unavailable": "The data could not be loaded. Please try again in a little while."
   },
   "sources": {
     "kicker": "Data Sources",
-    "title": "Data Observatory · Source Registry",
-    "desc": "Tracking {total} periodic publications on addiction from international, US and Korean institutions, sorted by upcoming release.",
+    "title": "Data sources",
+    "desc": "We follow {total} regular publications on addiction from international, US and Korean institutions, listed by the next expected release.",
     "searchPlaceholder": "Search: title, organization",
-    "domainAll": "Domain: all",
+    "domainAll": "Field: all",
     "scopeAll": "Scope: all",
     "cadenceAll": "Cadence: all",
     "lastPublished": "Last published",
     "nextExpected": "Next expected",
     "license": "License",
-    "stale": "Stale",
+    "stale": "Could not be read recently",
     "reliability1": "Primary source",
     "reliability2": "Institutional",
     "reliability3": "Media",
@@ -145,22 +145,22 @@
   "calendarPage": {
     "kicker": "Publication Calendar",
     "title": "Publication Calendar",
-    "desc": "Sources with upcoming releases, grouped by month. ★ marks coverage priority (Korea · primary source).",
+    "desc": "Upcoming releases, grouped by month. ★ marks primary sources from Korea.",
     "month": "{month} {year}",
     "scheduledFor": "Expected {ym}",
     "undatedGroup": "Release date undetermined",
     "undated": "Release date undetermined",
     "missedGroup": "Past expected · unconfirmed",
-    "missedDesc": "The expected month has ended but the release has not been confirmed yet. Expectations are monthly, so a release only becomes past once its month is over. The tag says whether the monitor read the source after that month — \"No release\" means it read the page and saw nothing new, \"Could not read\" means reading the page failed.",
+    "missedDesc": "The expected month has ended but we have not confirmed the release yet. Expected dates are by month, so a release counts as past only once its month is over. \"No release\" means we read the source page after that month and saw nothing new; \"Could not read\" means the page could not be opened.",
     "missedMonitor": {
       "unreadable": "Could not read",
-      "manual": "Manual check",
+      "manual": "Needs a manual check",
       "unchecked": "Not checked yet",
       "not_published": "No release"
     },
     "missedRolled": "Expected {expected}, passed · next {next}",
     "missedCheck": "Expected {expected}, passed · next date needs checking",
-    "star": "★ Coverage priority"
+    "star": "★ Korean primary source"
   },
   "policyPage": {
     "kicker": "Policy Documents",
@@ -171,15 +171,15 @@
   "researchPage": {
     "kicker": "Research",
     "title": "Research",
-    "desc": "Academic research on addiction, organized with metadata and summaries.",
+    "desc": "Academic research on addiction, with publication details and summaries.",
     "searchPlaceholder": "Search: title, authors, keywords",
     "basis": {
-      "gate": "Passed relevance gate",
-      "reviewed": "Reviewed"
+      "gate": "Addiction research",
+      "reviewed": "Checked by an editor"
     },
     "basisTitle": {
-      "gate": "Shown because title, keywords or abstract meet the field keyword rule",
-      "reviewed": "Shown after an editor checked it in the review window"
+      "gate": "Listed because the title, keywords or abstract mention addiction terms",
+      "reviewed": "Listed after an editor checked it"
     }
   },
   "recoveryPage": {
@@ -228,13 +228,13 @@
     "chartDesc": "One representative national indicator per type, as published. Each panel has its own scale.",
     "scaleRaw": "Values as published",
     "scaleIndex": "Index (first year = 100)",
-    "scaleIndexNote": "Index view: each value ÷ that series' first value × 100, on one shared scale. Display only — the stored values are the published ones.",
+    "scaleIndexNote": "Index view: each value ÷ that indicator's first value × 100, on one shared scale. It is for comparison only; the original values are as published.",
     "tableView": "View as a table",
     "colType": "Type",
     "colIndicator": "Indicator",
     "colValues": "Values (year: value)",
     "pointsNote": "{points} points · {from}–{to}",
-    "trust": "No estimated values · every number is counted from the original source",
+    "trust": "Indicator values are as published; the index and ratios are calculated from them",
     "change": "{delta} vs. {from}",
     "changeBreak": "Survey design changed after {from} — not compared",
     "changeNone": "First survey — nothing to compare",
@@ -246,7 +246,7 @@
     "papersOpen": "See papers",
     "timelineKicker": "Timeline",
     "timelineTitle": "Latest five releases and broadcasts",
-    "eventPublished": "Release detected",
+    "eventPublished": "New release",
     "eventBroadcast": "Broadcast",
     "timelineMore": "Full timeline →",
     "timelineEmpty": "No releases or broadcasts recorded yet.",
@@ -257,35 +257,35 @@
     "nextTitle": "Upcoming releases",
     "nextEmpty": "No scheduled releases this month.",
     "nextUpdatesMore": "Recent updates are in the timeline →",
-    "footerStats": "Sources monitored {sources} · indicators {indicators} · policy documents {policy} · recovery resources {recovery}"
+    "footerStats": "Sources followed {sources} · indicators {indicators} · policy documents {policy} · recovery resources {recovery}"
   },
   "homeV3": {
     "kicker": "Korea · the last ten years",
     "title": "Addiction trends in Korea (last 10 years)",
     "lead": "Addiction is not an individual moral failure but a structural risk signal for society as a whole. Each type is drawn from one representative national indicator, exactly as published.",
-    "heroMeta": "{points} points · {from}–{to}",
+    "heroMeta": "{points} values · {from}–{to}",
     "heroRatio": "{lastYear} · {ratio}× the {firstYear} value of {firstValue}{unit}",
     "heroMax": "{period} · {value}{unit} peak",
     "heroIndexMax": "{period} · index {value} peak",
-    "heroRule": "How the lead chart is picked: of the six representative indicators, the type whose value moved most relative to its first value (|last − first| ÷ first). Series with a survey design change are left out, because values on either side of a break are not compared.",
+    "heroRule": "The large chart shows the type whose value changed most, in proportion, between its first and last figures among the six indicators. Indicators whose survey method changed along the way are left out, because the figures before and after cannot be compared.",
     "tilesLabel": "Three key indicators",
     "tileChange": "{year} · {delta} vs {from}",
     "tileChangeBreak": "{year} · survey design changed after {from} — not compared",
     "tileChangeNone": "{year} · first survey — nothing earlier to compare",
     "stripsLabel": "The other five types",
-    "stripPoints": "{points} points · {from}–{to}",
-    "stripBreak": "{points} points · dashed = design change",
+    "stripPoints": "{points} values · {from}–{to}",
+    "stripBreak": "{points} values · dashed = survey method changed",
     "stripNotAddiction": "Game usage rate · not an addiction indicator",
-    "scaleIndexNote": "Index view: each value ÷ the series' first value × 100, so the lead chart and the five strips share one scale. Display only — stored values stay exactly as published."
+    "scaleIndexNote": "Index view: each value ÷ that indicator's first value × 100, so the large chart and the five small ones share one scale. It is for comparison only; the original values are as published."
   },
   "homeV4": {
-    "scaleLine": "{studies} addiction papers · {open} open full texts · {recent} in the last five years",
-    "scaleNote": "Library size — counted by the Statory library from Europe PMC records · sum of {topics} topics ({names}) · a paper in both topics may be counted twice",
+    "scaleLine": "{cards} research cards · {korea} from Korea · {countries} countries and territories",
+    "scaleNote": "As of {date} · cards with no country stated are not counted in the number of countries and territories.",
     "whoKicker": "Responsible ministries",
     "whoTitle": "Responsible ministries by addiction type",
     "whatKicker": "Recent releases",
     "whatTitle": "Recent releases, broadcasts and upcoming releases",
-    "whatDesc": "The five most recent releases and broadcasts the observatory detected, and the next dates on the release calendar.",
+    "whatDesc": "The five most recent releases and broadcasts, and the releases coming next. Clips of one programme with the same broadcast date in the title share one line.",
     "recentTitle": "Latest five",
     "nextTitle": "Upcoming releases",
     "helpKicker": "Recovery support services",
@@ -295,16 +295,17 @@
     "allRegions": "See all {n} regions →",
     "helpCardTitle": "If you need help now",
     "helpAll": "All recovery resources →",
-    "bottomLeft": "Addiction Society · evidence, indicators and timeline for the field of addiction",
-    "bottomRight": "Sources are given with each chart and table · no estimated values"
+    "bottomLeft": "Addiction Society · addiction research, indicators and timeline",
+    "bottomRight": "Sources are given with each chart and table",
+    "sameBroadcast": "{n} clips from this broadcast"
   },
   "statory": {
     "kicker": "Research",
-    "title": "Research library",
-    "desc": "For each type, approved cards are taken read-only from the Statory library. Sentences appear exactly as written on the card.",
+    "title": "Research",
+    "desc": "Studies on each type of addiction, checked before they are listed. Each one is shown with its source; for most, the summary of findings is in Korean only.",
     "tileCount": "{n} studies · {k} from Korea · {from}–{to}",
     "tileCountNoYear": "{n} studies · {k} from Korea",
-    "tileEmpty": "No cards yet",
+    "tileEmpty": "No studies yet",
     "tileMore": "More →",
     "sourceTag": "(original)",
     "koreanTag": "(Korean)",
@@ -312,9 +313,9 @@
     "koreanAuthors": "(Korean authors)",
     "countryUnknown": "Country not stated",
     "alsoTypes": "Also covers",
-    "noExcerpt": "Quote-only licence — title and source only, no excerpt",
-    "pageMeta": "{type} · Research library",
-    "pageHead": "Read-only from the Statory library · approved cards only · no estimates · as of {date}",
+    "noExcerpt": "The licence of this study does not allow an excerpt, so only the title and source are shown",
+    "pageMeta": "{type} · Research",
+    "pageHead": "Only studies that have been checked are listed · as of {date}",
     "pageCount": "{n} cards · {k} from Korea · newest year first",
     "back": "← Home",
     "colCountry": "Country",
@@ -347,7 +348,7 @@
       "other": "Other"
     },
     "topicNav": "Filter by subtopic",
-    "topicRule": "Subtopics are picked by word rules over the title and the library summary (not a model judgement). A card can sit in more than one subtopic; a card that matches none is under \"Other\".",
+    "topicRule": "Subtopics are sorted by words in the title and summary. A study can sit in more than one subtopic; a study that fits none is under \"Other\".",
     "topic": {
       "all": "All",
       "prevention": "Prevention",
@@ -463,18 +464,18 @@
   "evidenceMap": {
     "kicker": "Evidence Map",
     "title": "Evidence map",
-    "desc": "Counts of the research on each topic so far: studies per year, study designs, instruments, core papers and reviews, and how much full text is held.",
+    "desc": "Counts of the research on each topic so far: studies per year, study designs, instruments, core papers and reviews, and how many full texts were obtained.",
     "listEmpty": "No topics are ready yet.",
-    "pending": "In preparation: the bundle file for this topic is not here yet.",
+    "pending": "In preparation: there is no data for this topic yet.",
     "studies": "Studies",
     "trend": "Last 5 years / previous 5",
     "trendValue": "{last} / {before}",
     "openAccess": "Open full text",
     "openValue": "{open}/{total}",
-    "fullTextHeld": "Full text held by the library",
+    "fullTextHeld": "Papers with full text obtained",
     "byYear": "Studies per year",
     "countries": "Journal country (not the study country)",
-    "countriesNone": "Not measured (the source does not provide it)",
+    "countriesNone": "No data (the source does not give the country)",
     "designs": "Study designs",
     "instruments": "Top instruments",
     "corePapers": "Core papers {count}",
@@ -485,17 +486,17 @@
       "narrative": "narrative"
     },
     "cited": "cited {count}",
-    "levels": "Evidence level distribution",
+    "levels": "How far each paper was checked",
     "level": {
       "fulltext": "Full text",
       "abstract": "Abstract",
       "indirect": "Indirect",
-      "bib_only": "Bibliography only"
+      "bib_only": "Publication details only"
     },
-    "gaps": "Gaps",
-    "gapNoFullText": "No full text {none}/{total}. Adding full text is up to the owner (via the Statory library).",
-    "honesty": "Honesty notes",
-    "sourceLine": "Statory library · Europe PMC bibliography · updated {date}",
+    "gaps": "What is still missing",
+    "gapNoFullText": "Papers checked by publication details only: {none} of {total}",
+    "honesty": "Good to know",
+    "sourceLine": "Data: Europe PMC records, compiled by Statory · updated {date}",
     "back": "← All evidence maps"
   },
   "policyMap": {
@@ -536,14 +537,14 @@
     },
     "who": {
       "kicker": "2 · Responsible bodies",
-      "title": "Law · national survey · delivery · funding",
-      "desc": "The ministry table on the home page, widened to four rows. Areas: alcohol, drugs, gambling, digital devices.",
+      "title": "Law · national survey · services · funding",
+      "desc": "For each area: the ministry in charge, the laws, national surveys, service providers and funding. Areas: alcohol, drugs, gambling, digital devices.",
       "so": "So",
       "row": {
         "ministry": "Ministry",
         "law": "Law",
         "survey": "National survey",
-        "delivery": "Delivery",
+        "delivery": "Services",
         "funding": "Funding"
       }
     },
@@ -571,13 +572,13 @@
     "research": {
       "kicker": "6 · Research evidence",
       "title": "Research behind the policies",
-      "desc": "Five documents from international bodies and journals, and the way into this site's evidence cards.",
+      "desc": "Five documents from international bodies and journals, and links to the research cards on this site.",
       "policyCardsTitle": "Studies on policy in each area",
       "policyCards": "{n} studies on policy",
-      "policyRule": "The \"policy\" filter on the evidence pages, chosen by a keyword rule on card titles and library summaries (policy, regulation, law, tax, price, advertising, sales, licensing …). No model judgement.",
+      "policyRule": "Studies whose title or summary contains words such as policy, regulation, law, tax, price, advertising, sales or licensing.",
       "themesTitle": "By topic",
       "themeCards": "{n} cards",
-      "themeRule": "Chosen by keyword rules: case management — \"case management\"; prevention programmes — \"prevention program/intervention/curriculum\", \"school/family/community-based prevention\" and their Korean forms, excluding relapse, suicide, infection and transmission prevention. No model judgement."
+      "themeRule": "Chosen by words in the title or summary: case management — \"case management\"; prevention programmes — \"prevention program/intervention/curriculum\", \"school/family/community-based prevention\" and their Korean forms, excluding relapse, suicide, infection and transmission prevention."
     },
     "local": {
       "kicker": "7 · Local services",
@@ -589,8 +590,8 @@
       "prevention-program": "Prevention programmes"
     },
     "themeRule": {
-      "case-management": "Evidence cards whose title or library summary contains \"case management\" or its Korean form (keyword rule · no model judgement).",
-      "prevention-program": "Evidence cards whose title or library summary contains \"prevention program/intervention/curriculum\", \"school/family/community-based prevention\" or their Korean forms, excluding relapse, suicide, infection and transmission prevention (keyword rule · no model judgement)."
+      "case-management": "Studies whose title or summary contains \"case management\" or its Korean form.",
+      "prevention-program": "Studies whose title or summary contains \"prevention program/intervention/curriculum\", \"school/family/community-based prevention\" or their Korean forms, excluding relapse, suicide, infection and transmission prevention."
     },
     "themeCount": "{n} cards · {types} types",
     "researchKicker": "Policy · research evidence",

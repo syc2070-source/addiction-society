@@ -135,6 +135,12 @@
   max-width: 100%;
 }
 
+/* 고르는 칸의 이름(「지표」)은 줄지 않는다 — 좁아지면 고르는 칸이 준다(SOC-ADDICT-6 ■2) */
+.globeControls label > span {
+  flex: none;
+  white-space: nowrap;
+}
+
 .globeControls select {
   min-width: 0;
   max-width: min(70vw, 420px);

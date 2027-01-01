@@ -352,6 +352,15 @@ export function typeTiles(
   return out;
 }
 
+/** 대문의 「연구 카드 n장」 줄 (SOC-ADDICT-6 ■5) — 파일에 실린 카드에서 센다 */
+export function cardTotals(data: EvidenceExport): { cards: number; korea: number; countries: number } {
+  return {
+    cards: data.cards.length,
+    korea: data.cards.filter(isKorea).length,
+    countries: new Set(data.cards.map((c) => c.country).filter(Boolean)).size,
+  };
+}
+
 /** 유형 쪽 카드 목록 — 연도 내림 → approved_at 내림 → card_id */
 export function cardsOfType(data: EvidenceExport, type: TileType): EvidenceCard[] {
   return data.cards

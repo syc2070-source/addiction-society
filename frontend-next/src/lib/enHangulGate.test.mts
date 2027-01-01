@@ -14,7 +14,7 @@ const seed = readFileSync(
 );
 const ALLOW = sourceProperNames(seed);
 /** API 를 못 읽은 쪽(빈 쪽)은 한글 0 이어도 검사가 아니다 — common.unavailable */
-const UNAVAILABLE = 'Failed to load data';
+const UNAVAILABLE = 'The data could not be loaded';
 const unavailable = (html: string) =>
   visibleTexts(html).some((t) => t.includes(UNAVAILABLE));
 

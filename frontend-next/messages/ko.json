@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "중독사회 — 중독 데이터 관측소",
-    "description": "알코올·마약·도박·디지털 중독을 사회 구조의 시그널로 읽는 데이터 관측소. 23개 국내외 소스의 발표를 감시하고 지표·정책·연구를 축적합니다."
+    "description": "알코올·마약·도박·디지털 중독을 사회 구조의 시그널로 읽는 데이터 관측소. 국내외 기관의 발표를 꾸준히 살피고 지표·정책·연구를 모읍니다."
   },
   "nav": {
     "groupData": "데이터",
@@ -40,82 +40,82 @@
   "timelinePage": {
     "kicker": "활동 연대기",
     "title": "관측소 활동 연대기",
-    "desc": "언제 어느 기관이 무엇을 발표·갱신했는지 감지 이력을 시간순으로 봅니다. 발표 달력이 예정이라면, 연대기는 실제 일어난 기록입니다.",
+    "desc": "언제 어느 기관이 무엇을 발표하고 고쳤는지 시간순으로 봅니다. 발표 달력이 예정이라면, 연대기는 실제 일어난 기록입니다.",
     "publishedAt": "발간 {date}",
-    "activity": "최근 {days}일 동안 소스 {sources}곳을 {checks}회 확인했습니다",
+    "activity": "최근 {days}일 동안 자료 출처 {sources}곳에 대한 기록 {checks}건",
     "lastCheck": "마지막 확인 {date}",
-    "quiet": "이 기간에 발간·변경 등 기록할 사건은 없었습니다. 확인은 계속되고 있습니다.",
+    "quiet": "이 기간에 새로 나오거나 바뀐 자료는 없었습니다. 확인은 계속하고 있습니다.",
     "broadcastTitle": "방송",
     "event": {
-      "published": "발간 감지",
-      "changed": "변경 감지",
+      "published": "새 발표",
+      "changed": "페이지 바뀜",
       "checked": "확인",
-      "failed": "실패",
-      "stale": "정지",
-      "manual": "수동 확인 필요",
+      "failed": "읽지 못함",
+      "stale": "여러 번 읽지 못함",
+      "manual": "직접 확인 필요",
       "broadcast": "방송",
-      "blocked": "차단",
-      "rescheduled": "예정일 이월",
-      "source_updated": "감시 주소 변경",
-      "document_updated": "문서 링크 변경"
+      "blocked": "접속 막힘",
+      "rescheduled": "예상 발표 달 고침",
+      "source_updated": "확인하는 주소 바뀜",
+      "document_updated": "문서 링크 바뀜"
     },
-    "notRelease": "발간 아님"
+    "notRelease": "새 발표 아님"
   },
   "indicatorsPage": {
     "kicker": "지표",
     "title": "지표",
-    "desc": "중독 관련 핵심 지표를 정의·출처와 함께 봅니다. 모든 수치에는 원본 딥링크가 붙습니다.",
-    "obsCount": "관측치 {count}건",
+    "desc": "중독 관련 핵심 지표를 정의·출처와 함께 봅니다. 모든 수치에 원본 자료로 가는 링크가 있습니다.",
+    "obsCount": "값 {count}개",
     "backToList": "← 지표 목록",
     "notFound": "지표를 찾을 수 없습니다.",
     "definition": "정의",
     "readGuide": "이 지표 읽는 법",
     "trend": "추이",
-    "trendPending": "관측치가 쌓이면 연도별 추이를 보여드립니다. 추세 분석 준비 중.",
-    "breakdown": "분해",
-    "series": "전체 관측치",
+    "trendPending": "값이 더 모이면 해마다의 추이를 보여드립니다.",
+    "breakdown": "나누어 보기",
+    "series": "전체 값",
     "qualTotal": "전체",
     "colGeo": "지역",
     "colPeriod": "기간",
     "colGroup": "분류",
     "colValue": "값",
     "colSource": "출처",
-    "colNote": "단서",
+    "colNote": "참고",
     "comparabilityWarning": "⚠️ 회차마다 조사대상이 달라 연도 간 직접 비교에는 주의가 필요합니다. 선의 오르내림이 실제 변화가 아닐 수 있습니다."
   },
   "labPage": {
     "kicker": "분석실",
     "title": "분석실",
-    "desc": "statory 엔진으로 분석한 중독 데이터 결과물의 전시장입니다.",
+    "desc": "Statory로 분석한 중독 데이터 결과를 모았습니다.",
     "sections": "섹션 {count}개",
     "backToList": "← 분석실 목록",
     "poweredBy": "Powered by",
     "notFound": "리포트를 찾을 수 없습니다."
   },
   "common": {
-    "collecting": "수집 중",
-    "collectingEmpty": "수집 중입니다.",
+    "collecting": "모으는 중",
+    "collectingEmpty": "자료를 모으는 중입니다.",
     "empty": "조건에 맞는 결과가 없습니다.",
     "searchButton": "검색",
     "prev": "이전",
     "next": "다음",
     "viewOriginal": "원본 보기 ↗",
     "designChange": "조사 설계 변경({years}) — 점선 앞뒤는 직접 비교하지 않습니다",
-    "unavailable": "데이터를 불러오지 못했습니다 — 수집 중"
+    "unavailable": "자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."
   },
   "sources": {
     "kicker": "자료 출처",
-    "title": "데이터 관측소 · 소스 레지스트리",
-    "desc": "국제·미국·한국 기관의 중독 관련 정기 발간물 {total}건을 추적합니다. 발간 임박순으로 정렬됩니다.",
+    "title": "자료 출처 목록",
+    "desc": "국제·미국·한국 기관이 정기적으로 내는 중독 관련 자료 {total}건을 살핍니다. 다음 발표가 가까운 순서입니다.",
     "searchPlaceholder": "검색: 제목, 기관",
-    "domainAll": "도메인: 전체",
+    "domainAll": "분야: 전체",
     "scopeAll": "범위: 전체",
     "cadenceAll": "주기: 전체",
     "lastPublished": "최근 발표",
     "nextExpected": "다음 예정",
     "license": "라이선스",
-    "stale": "갱신 지연",
-    "reliability1": "1차 소스",
+    "stale": "최근 읽지 못함",
+    "reliability1": "1차 자료",
     "reliability2": "기관 2차",
     "reliability3": "언론",
     "domain": {
@@ -145,22 +145,22 @@
   "calendarPage": {
     "kicker": "발표 일정",
     "title": "발표 캘린더",
-    "desc": "다음 발표가 예정된 소스를 월별로 정리합니다. ★는 기사화 우선순위(한국·1차 소스)입니다.",
+    "desc": "다음 발표가 예정된 자료를 달마다 정리합니다. ★는 한국의 1차 자료입니다.",
     "month": "{year}년 {month}월",
     "scheduledFor": "{ym} 예정",
     "undatedGroup": "발표 예정 미정",
     "undated": "발표 시점 미정",
     "missedGroup": "지난 예정 · 미확인",
-    "missedDesc": "예정 월이 끝났는데 발표를 아직 확인하지 못한 자료입니다. 예정은 월 단위라 그 달이 끝나야 「지난 예정」이 됩니다. 꼬리표는 감시가 그 달 뒤에 원본을 읽었는지입니다 — 「발표 없음」은 읽고도 새 발표를 보지 못한 것, 「읽지 못함」은 원본을 읽는 데 실패한 것입니다.",
+    "missedDesc": "예정된 달이 끝났는데 발표를 아직 확인하지 못한 자료입니다. 예정은 달 단위라 그 달이 끝나야 「지난 예정」이 됩니다. 「발표 없음」은 그 달 뒤에 원본 페이지를 보았지만 새 발표가 없던 것, 「읽지 못함」은 원본 페이지를 열지 못한 것입니다.",
     "missedMonitor": {
       "unreadable": "읽지 못함",
-      "manual": "사람 확인",
+      "manual": "직접 확인 필요",
       "unchecked": "확인 전",
       "not_published": "발표 없음"
     },
     "missedRolled": "{expected} 예정 지남 · 다음 {next}",
     "missedCheck": "{expected} 예정 지남 · 다음 예정 확인 필요",
-    "star": "★ 기사화 우선"
+    "star": "★ 한국 1차 자료"
   },
   "policyPage": {
     "kicker": "정책문서",
@@ -171,15 +171,15 @@
   "researchPage": {
     "kicker": "연구자료",
     "title": "연구자료",
-    "desc": "중독 관련 학술 연구를 메타데이터·요약과 함께 정리합니다.",
+    "desc": "중독 관련 학술 연구를 서지 정보·요약과 함께 정리합니다.",
     "searchPlaceholder": "검색: 제목, 저자, 키워드",
     "basis": {
-      "gate": "관문 통과",
-      "reviewed": "검토됨"
+      "gate": "중독 관련 연구",
+      "reviewed": "직접 확인함"
     },
     "basisTitle": {
-      "gate": "제목·키워드·초록의 분야 핵심어 기준을 통과해 공개됨",
-      "reviewed": "운영자가 검수 창에서 확인해 공개함"
+      "gate": "제목·키워드·초록에 중독 관련 낱말이 있어 실었습니다",
+      "reviewed": "운영자가 직접 확인하고 실었습니다"
     }
   },
   "recoveryPage": {
@@ -228,13 +228,13 @@
     "chartDesc": "유형마다 대표 국가 지표 하나를 발표된 값 그대로 그렸습니다. 그림마다 눈금이 다릅니다.",
     "scaleRaw": "원 값",
     "scaleIndex": "지수(첫 해 = 100)",
-    "scaleIndexNote": "지수 보기: 각 값 ÷ 그 시계열 첫 값 × 100 · 여섯 그림이 같은 눈금. 화면용이며 저장된 값은 발표된 값 그대로입니다.",
+    "scaleIndexNote": "지수 보기: 각 값 ÷ 그 지표의 첫 값 × 100 · 여섯 그림이 같은 눈금. 견주어 보려고 바꾼 수이며, 원 값은 발표된 그대로입니다.",
     "tableView": "표로 보기",
     "colType": "유형",
     "colIndicator": "지표",
     "colValues": "값(해: 값)",
     "pointsNote": "{points}점 · {from}~{to}",
-    "trust": "추정 값은 없습니다 · 모든 수는 원본에서 센 값입니다",
+    "trust": "지표 값은 발표된 그대로이며, 지수와 비율은 그 값으로 계산했습니다",
     "change": "{from} 대비 {delta}",
     "changeBreak": "{from} 뒤 조사 설계 변경 — 비교하지 않습니다",
     "changeNone": "첫 조사 — 비교할 앞 값이 없습니다",
@@ -246,7 +246,7 @@
     "papersOpen": "논문 보기",
     "timelineKicker": "연대기",
     "timelineTitle": "최근 발표·방송 5건",
-    "eventPublished": "발간 감지",
+    "eventPublished": "새 발표",
     "eventBroadcast": "방송",
     "timelineMore": "연대기 전체 보기 →",
     "timelineEmpty": "아직 기록된 발표·방송이 없습니다.",
@@ -257,35 +257,35 @@
     "nextTitle": "발표 예정",
     "nextEmpty": "이번 달 예정된 발표가 없습니다.",
     "nextUpdatesMore": "최근 갱신은 연대기에서 →",
-    "footerStats": "감시 소스 {sources} · 지표 {indicators} · 정책문서 {policy} · 회복자원 {recovery}"
+    "footerStats": "살피는 자료 {sources} · 지표 {indicators} · 정책문서 {policy} · 회복자원 {recovery}"
   },
   "homeV3": {
     "kicker": "한국 · 최근 10년",
     "title": "한국의 중독 추이(최근 10년)",
     "lead": "중독은 개인의 도덕 실패가 아니라 사회 전체의 구조적 위험 신호입니다. 유형마다 대표 국가 지표 하나를 발표된 값 그대로 그렸습니다.",
-    "heroMeta": "{points}점 · {from}~{to}",
+    "heroMeta": "값 {points}개 · {from}~{to}",
     "heroRatio": "{lastYear}년 · {firstYear}년 {firstValue}{unit}의 {ratio}배",
     "heroMax": "{period} · {value}{unit} 최대",
     "heroIndexMax": "{period} · 지수 {value} 최대",
-    "heroRule": "주인공 고르기: 여섯 대표 지표 가운데 첫 값 대비 바뀐 폭(|마지막 − 첫| ÷ 첫)이 가장 큰 유형. 조사 설계가 바뀐 계열은 단절 앞뒤를 비교하지 않아 후보에서 뺍니다.",
+    "heroRule": "큰 그림에는 여섯 대표 지표 가운데 첫 값과 마지막 값의 차이가 비율로 가장 큰 유형을 올립니다. 조사 방법이 중간에 바뀐 지표는 앞뒤를 비교할 수 없어 뺐습니다.",
     "tilesLabel": "주요 지표 3개",
     "tileChange": "{year} · {from} 대비 {delta}",
     "tileChangeBreak": "{year} · {from} 뒤 조사 설계 변경 — 비교하지 않습니다",
     "tileChangeNone": "{year} · 첫 조사 — 비교할 앞 값이 없습니다",
     "stripsLabel": "그 밖의 유형 5개",
-    "stripPoints": "{points}점 · {from}~{to}",
-    "stripBreak": "{points}점 · 설계 변경 점선",
+    "stripPoints": "값 {points}개 · {from}~{to}",
+    "stripBreak": "값 {points}개 · 점선은 조사 방법이 바뀐 곳",
     "stripNotAddiction": "게임 이용률 · 중독 지표 아님",
-    "scaleIndexNote": "지수 보기: 각 값 ÷ 그 시계열 첫 값 × 100 · 주인공과 다섯 띠가 같은 눈금. 화면용이며 저장된 값은 발표된 값 그대로입니다."
+    "scaleIndexNote": "지수 보기: 각 값 ÷ 그 지표의 첫 값 × 100 · 큰 그림과 작은 그림 다섯이 같은 눈금. 견주어 보려고 바꾼 수이며, 원 값은 발표된 그대로입니다."
   },
   "homeV4": {
-    "scaleLine": "중독 논문 {studies}편 · 원문 공개 {open}편 · 최근 5년 {recent}편",
-    "scaleNote": "서재 규모 — Statory 서재가 Europe PMC 서지에서 센 수 · 주제 {topics}개({names})의 합계 · 두 주제에 함께 든 논문은 두 번 셀 수 있음",
+    "scaleLine": "연구 카드 {cards}장 · 한국 {korea}장 · 나라·지역 {countries}곳",
+    "scaleNote": "{date} 기준 · 나라가 적히지 않은 카드는 나라·지역 수에서 뺐습니다.",
     "whoKicker": "소관 부처",
     "whoTitle": "중독 유형별 소관 부처",
     "whatKicker": "최근 발표",
     "whatTitle": "최근 발표·방송과 발표 예정",
-    "whatDesc": "관측소가 감지한 발간과 방송 가운데 최근 다섯, 그리고 발표 달력의 다음 예정입니다.",
+    "whatDesc": "새로 나온 발표와 방송 가운데 최근 다섯 건, 그리고 앞으로 나올 발표입니다. 제목에 적힌 방송 날짜가 같은 한 프로그램의 영상은 한 줄로 묶었습니다.",
     "recentTitle": "최근 5건",
     "nextTitle": "발표 예정",
     "helpKicker": "회복 지원 기관",
@@ -295,16 +295,17 @@
     "allRegions": "{n}개 지역 전체 보기 →",
     "helpCardTitle": "지금 도움이 필요하면",
     "helpAll": "회복자원 전체 보기 →",
-    "bottomLeft": "중독사회 · 분야 중독의 근거 · 지표 · 연대기",
-    "bottomRight": "자료 출처는 각 그림과 표에 · 추정 값 없음"
+    "bottomLeft": "중독사회 · 중독 연구 · 지표 · 연대기",
+    "bottomRight": "자료 출처는 각 그림과 표에 있습니다",
+    "sameBroadcast": "같은 방송의 영상 {n}개"
   },
   "statory": {
     "kicker": "연구",
     "title": "연구 자료",
-    "desc": "유형마다 Statory 서재에서 판정된 카드를 읽기 전용으로 가져왔습니다. 문장은 카드에 있는 그대로입니다.",
+    "desc": "중독 유형마다 확인을 거친 연구를 모았습니다. 연구마다 결과 요약과 출처를 함께 보입니다.",
     "tileCount": "{n}편 · 한국 {k}편 · {from}~{to}",
     "tileCountNoYear": "{n}편 · 한국 {k}편",
-    "tileEmpty": "아직 카드 없음",
+    "tileEmpty": "아직 연구 없음",
     "tileMore": "더 보기 →",
     "sourceTag": "(원문)",
     "koreanTag": "(한국어)",
@@ -312,16 +313,16 @@
     "koreanAuthors": "(한국어 저자명)",
     "countryUnknown": "나라 미상",
     "alsoTypes": "함께 다룬 유형",
-    "noExcerpt": "인용만 허용 — 발췌 없이 제목·출처만 싣습니다",
+    "noExcerpt": "요약을 실을 수 없는 연구라 제목과 출처만 보입니다",
     "pageMeta": "{type} · 연구 자료",
-    "pageHead": "Statory 서재에서 읽기 전용으로 가져옴 · 판정된 카드만 · 추정 0 · 가져온 날짜 {date}",
-    "pageCount": "카드 {n}장 · 한국 {k}장 · 연도 내림차순",
-    "back": "← 대문",
+    "pageHead": "확인을 거친 연구만 실었습니다 · {date} 기준",
+    "pageCount": "연구 카드 {n}장 · 한국 {k}장 · 새 연구부터",
+    "back": "← 첫 화면",
     "colCountry": "나라",
     "colSample": "표본",
     "colDesign": "설계",
     "colInstrument": "척도",
-    "colLicense": "면허",
+    "colLicense": "이용 조건",
     "colGrade": "출처 등급",
     "sampleN": "{n}명",
     "implications": "시사점",
@@ -347,7 +348,7 @@
       "other": "기타"
     },
     "topicNav": "하위 주제로 거르기",
-    "topicRule": "하위 주제는 제목과 서재 요약의 낱말 규칙으로 고릅니다(모델 판정 아님). 한 카드가 여러 주제에 들 수 있고, 어느 주제에도 안 걸리면 「그 밖」입니다.",
+    "topicRule": "하위 주제는 제목과 요약에 들어 있는 낱말로 나눕니다. 한 연구가 여러 주제에 들 수 있고, 어느 주제에도 들지 않으면 「그 밖」입니다.",
     "topic": {
       "all": "전체",
       "prevention": "예방",
@@ -464,17 +465,17 @@
     "kicker": "근거 지도",
     "title": "근거 지도",
     "desc": "주제별로 지금까지 나온 연구를 셉니다 — 연도별 편수, 연구 설계, 척도, 핵심 논문과 리뷰, 원문 확보 정도.",
-    "listEmpty": "준비 중인 주제가 없습니다.",
-    "pending": "준비 중 — 이 주제의 묶음 파일이 아직 없습니다.",
+    "listEmpty": "아직 볼 수 있는 주제가 없습니다.",
+    "pending": "준비 중입니다. 이 주제의 자료가 아직 없습니다.",
     "studies": "연구 수",
     "trend": "최근 5년 / 앞 5년",
     "trendValue": "{last} / {before}",
     "openAccess": "열린 원문",
     "openValue": "{open}/{total}",
-    "fullTextHeld": "서재가 가진 원문",
+    "fullTextHeld": "원문을 확보한 논문",
     "byYear": "연도별 편수",
     "countries": "학술지 나라 (연구 나라 아님)",
-    "countriesNone": "미측(출처가 주지 않음)",
+    "countriesNone": "자료 없음(출처에 나라가 적혀 있지 않음)",
     "designs": "연구 설계",
     "instruments": "척도 상위",
     "corePapers": "핵심 논문 {count}",
@@ -485,17 +486,17 @@
       "narrative": "서술적"
     },
     "cited": "인용 {count}",
-    "levels": "근거 등급 분포",
+    "levels": "어디까지 확인한 논문인가",
     "level": {
       "fulltext": "원문",
       "abstract": "초록",
       "indirect": "간접",
-      "bib_only": "서지만"
+      "bib_only": "서지 정보만"
     },
-    "gaps": "공백",
-    "gapNoFullText": "원문 없음 {none}/{total} — 원문 확보는 오너 몫(Statory 서재에 원문 추가).",
-    "honesty": "정직 표기",
-    "sourceLine": "Statory 서재 · Europe PMC 서지 · 갱신 {date}",
+    "gaps": "아직 부족한 것",
+    "gapNoFullText": "서지 정보만 확인한 논문 {none}편 / 전체 {total}편",
+    "honesty": "읽을 때 알아 둘 것",
+    "sourceLine": "자료: Europe PMC 논문 정보 · Statory가 정리 · {date} 갱신",
     "back": "← 근거 지도 목록"
   },
   "policyMap": {
@@ -536,14 +537,14 @@
     },
     "who": {
       "kicker": "② 소관 부처",
-      "title": "법률 · 국가 조사 · 전달체계 · 재원",
-      "desc": "대문의 부처 표를 네 줄로 넓혔다. 영역 = 알코올 · 마약류 · 도박 · 디지털 기기.",
+      "title": "법률 · 국가 조사 · 서비스 기관 · 재원",
+      "desc": "영역마다 맡은 부처와 법률 · 국가 조사 · 서비스 기관 · 재원을 적었다. 영역 = 알코올 · 마약류 · 도박 · 디지털 기기.",
       "so": "그래서",
       "row": {
         "ministry": "맡은 부처",
         "law": "법률",
         "survey": "국가 조사",
-        "delivery": "전달체계",
+        "delivery": "서비스 기관",
         "funding": "재원"
       }
     },
@@ -571,13 +572,13 @@
     "research": {
       "kicker": "⑥ 연구 근거",
       "title": "정책의 근거가 되는 연구",
-      "desc": "국제기구 문서와 학술 논문 다섯, 그리고 이 사이트의 근거 카드로 넘어가는 길.",
+      "desc": "국제기구 문서와 학술 논문 다섯, 그리고 이 사이트의 연구 카드로 가는 길.",
       "policyCardsTitle": "이 영역의 정책을 다룬 연구",
       "policyCards": "정책을 다룬 연구 {n}장",
-      "policyRule": "근거 페이지의 「정책」 갈래 — 카드 제목 · 서재 요약의 낱말 규칙(정책 · 규제 · 법률 · 세금 · 가격 · 광고 · 판매 · 면허 · 제도 등)으로 골랐다. 모델 판정 0.",
+      "policyRule": "제목이나 요약에 정책 · 규제 · 법률 · 세금 · 가격 · 광고 · 판매 · 면허 · 제도 같은 낱말이 들어 있는 연구다.",
       "themesTitle": "주제로 보기",
       "themeCards": "카드 {n}장",
-      "themeRule": "낱말 규칙으로 골랐다 — 사례관리: 「사례관리 · case management」 · 예방 프로그램: 「예방 프로그램 · 예방교육 · 예방 중재 · 학교 기반 예방 · prevention program/intervention/curriculum · school/family/community-based prevention」(재발 · 자살 · 감염 · 전파 예방은 뺌). 모델 판정 0."
+      "themeRule": "제목이나 요약에 든 낱말로 골랐다 — 사례관리: 「사례관리 · case management」 · 예방 프로그램: 「예방 프로그램 · 예방교육 · 예방 중재 · 학교 기반 예방 · prevention program/intervention/curriculum · school/family/community-based prevention」(재발 · 자살 · 감염 · 전파 예방은 뺐다)."
     },
     "local": {
       "kicker": "⑦ 지역 서비스",
@@ -589,13 +590,13 @@
       "prevention-program": "예방 프로그램"
     },
     "themeRule": {
-      "case-management": "근거 카드 가운데 제목 · 서재 요약에 「사례관리」 또는 「case management」가 들어 있는 카드다(낱말 규칙 · 모델 판정 0).",
-      "prevention-program": "근거 카드 가운데 제목 · 서재 요약에 「예방 프로그램 · 예방교육 · 예방 중재 · 학교 기반 예방 · prevention program/intervention/curriculum · school/family/community-based prevention」이 들어 있는 카드다 — 재발 · 자살 · 감염 · 전파 예방은 뺐다(낱말 규칙 · 모델 판정 0)."
+      "case-management": "제목이나 요약에 「사례관리」 또는 「case management」가 들어 있는 연구다.",
+      "prevention-program": "제목이나 요약에 「예방 프로그램 · 예방교육 · 예방 중재 · 학교 기반 예방 · prevention program/intervention/curriculum · school/family/community-based prevention」이 들어 있는 연구다. 재발 · 자살 · 감염 · 전파 예방은 뺐다."
     },
     "themeCount": "카드 {n}장 · 유형 {types}가지",
     "researchKicker": "정책 · 연구 근거",
     "backToPolicy": "← 정책 페이지로",
     "referenceLabel": "참고",
-    "backHome": "← 대문으로"
+    "backHome": "← 첫 화면으로"
   }
 }

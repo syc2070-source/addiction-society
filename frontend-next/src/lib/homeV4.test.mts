@@ -1,22 +1,19 @@
-// SOC-R21 — 서재 규모 합 · 파랑 한 벌 대비(globals.css 값으로 계산) · 미리보기 흰·종이색 바탕 0 · 현 대문 표식 0. 모델 0.
+// SOC-R21 — 카드 수 줄 · 파랑 한 벌 대비(globals.css 값으로 계산) · 미리보기 흰·종이색 바탕 0 · 현 대문 표식 0. 모델 0.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { libraryScale, showTypeLabel } from './homeV4.ts';
+import { showTypeLabel } from './homeV4.ts';
+import { cardTotals, type EvidenceCard, type EvidenceExport } from './statoryEvidence.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (...p: string[]) => readFileSync(join(root, ...p), 'utf8');
 
-test('library size = sum of the stored topic counts; any missing cell → no line', () => {
-  const a = { studies: 747, openAccess: 259, trend: { lastFive: 220 } };
-  const b = { studies: 7523, openAccess: 1712, trend: { lastFive: 2202 } };
-  assert.deepEqual(libraryScale([a, b]), { topics: 2, studies: 8270, openAccess: 1971, lastFive: 2422 });
-  assert.equal(libraryScale([a, null]), null);
-  assert.equal(libraryScale([a, { ...b, openAccess: null }]), null);
-  assert.equal(libraryScale([a, { ...b, trend: null }]), null);
-  assert.equal(libraryScale([]), null);
+test('card line: counted from the card file (total · Korea · countries named)', () => {
+  const c = (country: string) => ({ country }) as EvidenceCard;
+  const data = { cards: [c('KR'), c('KR'), c('US'), c('')] } as EvidenceExport;
+  assert.deepEqual(cardTotals(data), { cards: 4, korea: 2, countries: 2 });
 });
 
 const css = read('src', 'app', 'globals.css');
