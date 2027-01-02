@@ -73,6 +73,7 @@ test('the slogan lives only in the header text, and the agency note carries its 
     assert.equal(read(f).includes('도덕 실패'), false, f);
     assert.equal(read(f).split(ko).length - 1, f === 'messages/ko.json' ? 1 : 0, f);
   }
-  assert.match(read('src/components/SiteHeader.tsx'), /site-slogan/);
+  assert.match(read('src/components/SiteHeader.tsx'), /site-slogan[\s\S]*<SloganFold \/>/);
+  assert.equal(read('messages/ko.json').includes('정보를 함께 쓰기 어렵고'), false);
   assert.match(read('src/data/ministry-map.ts'), /MINISTRY_NOTE_SOURCE = 'https:\/\/www\.mk\.co\.kr\//);
 });

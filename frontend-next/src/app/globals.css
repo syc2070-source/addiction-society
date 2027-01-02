@@ -114,7 +114,7 @@
   /* ── 굵기 2단 ── */
   --fw-normal: 400;
   --fw-medium: 500;
-  --fw-strong: 700; /* 머리 띠의 묶음 이름에만(SOC-ADDICT-5 ■3) */
+  --fw-strong: 700; /* 머리의 묶음 이름(SOC-ADDICT-5 ■3)과 슬로건(SOC-ADDICT-16)에만 */
 
   /* ── 행간 ── */
   --lh-body: 1.7;
@@ -222,20 +222,20 @@ a {
 
 /* ── 공용 레이아웃 (헤더·푸터) ── */
 
-/* 쪽 안의 자리로 뛸 때 고정된 머리에 가리지 않게 — 머리 높이(넓은 화면 120 · 그 아래 최대 172)보다 조금 크게 */
+/* 쪽 안의 자리로 뛸 때 고정된 머리에 가리지 않게 — 슬로건을 접은 머리 높이(넓은 화면 120 · 860~1279 최대 146 · 그 아래 109)보다 조금 크게 */
 html {
   scroll-padding-top: 132px;
 }
 
 @media (max-width: 1279px) {
   html {
-    scroll-padding-top: 184px;
+    scroll-padding-top: 158px;
   }
 }
 
 @media (max-width: 859px) {
   html {
-    scroll-padding-top: 166px;
+    scroll-padding-top: 122px;
   }
 }
 
@@ -281,11 +281,18 @@ html {
   margin: 0;
   padding-left: var(--space-1);
   font-size: 0.9375rem;
+  font-weight: var(--fw-strong);
   line-height: 1.5;
-  color: var(--text-muted);
+  color: var(--text-main);
   word-break: keep-all;
 }
 
+/* 접어서 줄어든 높이만큼의 빈 자리 — 본문이 움직이지 않는다 */
+.site-header-space {
+  height: var(--slogan-fold, 0);
+}
+
+/* 로고 아래로 내려간 너비에서는 내려 읽을 때 접는다 — components/SloganFold.tsx (SOC-ADDICT-16 ■2) */
 @media (max-width: 1099px) {
   .site-top {
     flex-wrap: wrap;
@@ -297,10 +304,14 @@ html {
     flex-basis: 100%;
     padding-left: 0;
   }
+
+  .site-header[data-folded] .site-slogan {
+    display: none;
+  }
 }
 
 /* 영어 글은 더 길다 */
-@media (max-width: 1279px) {
+@media (max-width: 1359px) {
   :lang(en) .site-top {
     flex-wrap: wrap;
     row-gap: 4px;
@@ -310,6 +321,10 @@ html {
     order: 1;
     flex-basis: 100%;
     padding-left: 0;
+  }
+
+  :lang(en) .site-header[data-folded] .site-slogan {
+    display: none;
   }
 }
 
@@ -1110,6 +1125,14 @@ body:has(.page-boxes) .content-plate {
   .site-slogan {
     font-size: 0.8125rem;
     line-height: 1.45;
+  }
+}
+
+/* 아주 좁은 화면의 영어 글 — 세 줄이 되지 않게 글자 사이만 조금 좁힌다 */
+@media (max-width: 359px) {
+  :lang(en) .site-slogan {
+    margin-inline: -8px;
+    letter-spacing: -0.02em;
   }
 }
 

@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import HeaderMenu from './HeaderMenu';
 import LocaleSwitch from './LocaleSwitch';
+import SloganFold from './SloganFold';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 
 /**
@@ -14,6 +15,7 @@ export default async function SiteHeader() {
   const locale = await getLocale();
 
   return (
+    <>
     <header className="site-header">
       <div className="site-header-inner">
         <div className="site-top">
@@ -29,6 +31,7 @@ export default async function SiteHeader() {
             />
           </Link>
           <p className="site-slogan">{t('slogan')}</p>
+          <SloganFold />
           <div className="site-tools">
             <Link href="/admin" locale="ko" className="site-tool" prefetch={false} rel="nofollow">
               {t('admin')}
@@ -73,5 +76,7 @@ export default async function SiteHeader() {
         </HeaderMenu>
       </div>
     </header>
+    <div className="site-header-space" aria-hidden="true" />
+    </>
   );
 }
