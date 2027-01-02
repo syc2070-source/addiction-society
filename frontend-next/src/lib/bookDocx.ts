@@ -101,7 +101,8 @@ export function docxParagraphs(zip: (name: string) => Buffer): DocxParagraph[] {
 function firstSentences(s: string): string {
   let out = '';
   for (const part of s.split(/(?<=\.) /)) {
-    if (out && out.length + part.length > 160) break;
+    // 셈을 여는 문장(「세 가지로 정리할 수 있다」)과 원고 이야기에서는 끊는다
+    if (out && (out.length + part.length > 160 || /정리할 수 있다\.$|^이전 원고/.test(part))) break;
     out = out ? `${out} ${part}` : part;
   }
   return out;

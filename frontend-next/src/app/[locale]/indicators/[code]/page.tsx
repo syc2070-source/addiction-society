@@ -164,6 +164,9 @@ export default async function IndicatorDetailPage({
     indicator?.unit,
     unitText && (unitText === '명' ? unitText : ` ${unitText}`),
   );
+  // 사람 수는 세 자리마다 쉼표 — 옆의 「앞 해 대비」와 같은 꼴
+  const valueText = (v: string) =>
+    indicator?.unit === '명' ? `${Number(v).toLocaleString('en-US')}${unitText === '명' ? '명' : ` ${unitText}`}` : `${v}${unitText ? ` ${unitText}` : ''}`;
   const changeCell = (o: Observation) => {
     const c = changes.get(o.id);
     if (!c || c.kind === 'none') return null;
@@ -365,10 +368,7 @@ export default async function IndicatorDetailPage({
                           <td>{o.period}</td>
                           <td>{qualLabel(o.qualifier ?? 'total')}</td>
                           <td>
-                            {o.value}
-                            {indicator.unit
-                              ? ` ${unitLabel(indicator.unit, l)}`
-                              : ''}
+                            {valueText(o.value)}
                             {o.valueLow && o.valueHigh
                               ? ` (${o.valueLow}–${o.valueHigh})`
                               : ''}

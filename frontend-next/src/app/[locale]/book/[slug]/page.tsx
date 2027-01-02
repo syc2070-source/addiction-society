@@ -13,8 +13,9 @@ import s from '../book.module.css';
 export const dynamicParams = false;
 export const dynamic = 'force-static';
 
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return params.locale === 'ko' ? BOOK_PAGES.map((p) => ({ slug: p.slug })) : [];
+/** 부모(언어)와 상관없이 늘 한국어 아홉을 돌려준다 — 영어일 때 빈 목록을 돌려주면 Next 가 이 길의 목록을 통째로 비워 모두 404 가 된다 */
+export function generateStaticParams() {
+  return BOOK_PAGES.map((p) => ({ locale: 'ko', slug: p.slug }));
 }
 
 type Props = { params: Promise<{ locale: string; slug: string }> };

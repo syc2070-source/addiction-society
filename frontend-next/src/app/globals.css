@@ -384,6 +384,13 @@ a {
   }
 }
 
+/* 「On the Addiction Society」가 들어간 뒤에도 영어 차림표가 한 줄에 서게 */
+@media (min-width: 1130px) and (max-width: 1259px) {
+  .site-header-inner:lang(en) .site-nav {
+    font-size: 0.75rem;
+  }
+}
+
 @media (max-width: 1129px) {
   .site-header-inner {
     flex-wrap: nowrap;

@@ -27,7 +27,7 @@ export default function BookBand({ locale }: { locale: AppLocale }) {
           </Link>
         </p>
         {!en && (
-          <nav aria-label="책의 아홉 화면">
+          <nav aria-label="책 차례">
             <ul className={v.bookChips}>
               {BOOK_PAGES.map((p) => (
                 <li key={p.slug}>
