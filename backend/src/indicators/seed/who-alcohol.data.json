@@ -10,8 +10,8 @@
       "nameEn": "Total alcohol per capita (15+) consumption, litres of pure alcohol (WHO, Republic of Korea)",
       "unit": "L",
       "definitionKo": "15세 이상 인구 1인당 한 해 동안 마신 순수 알코올의 양(리터). 등록 소비(판매·생산 통계)와 비등록 소비(밀주·관광 등 추정)를 더한 WHO 추정치이며, 3년 평균이다(SDG 3.5.2).",
-      "methodNote": "WHO Global Information System on Alcohol and Health(GISAH) · GHO 지표 SA_0000001688 · 남녀 전체(SEX_BTSX). 국가 통계가 아니라 WHO 모형 추정이며 판이 바뀌면 과거 값도 다시 계산된다(이번 값 = 2026-06-15 갱신판). 질병관리청 고위험음주율(조사 응답)과 다른 잣대다.",
-      "observationNote": "WHO GHO 표 SA_0000001688 · 대한민국 · Both sexes · 3년 평균 · 값+링크만",
+      "methodNote": "WHO Global Information System on Alcohol and Health(GISAH) · GHO 지표 「1인당 알코올 소비량(15세 이상)」 · 남녀 전체. 국가 통계가 아니라 WHO 모형 추정이며 판이 바뀌면 과거 값도 다시 계산된다(이번 값 = 2026-06-15 갱신판). 질병관리청 고위험음주율(조사 응답)과 다른 잣대다.",
+      "observationNote": "WHO GHO 「1인당 알코올 소비량(15세 이상)」 표 · 대한민국 · 남녀 전체 · 3년 평균",
       "observations": [
         { "geo": "KR", "period": "2000", "value": "11.0", "valueLow": "9.4", "valueHigh": "12.6", "qualifier": null, "table": "GHO 표시값 「11.0 [9.4 - 12.6]」 · 2001 과 같은 원값" },
         { "geo": "KR", "period": "2001", "value": "11.0", "valueLow": "9.4", "valueHigh": "12.6", "qualifier": null, "table": "GHO 표시값 「11.0 [9.4 - 12.6]」" },

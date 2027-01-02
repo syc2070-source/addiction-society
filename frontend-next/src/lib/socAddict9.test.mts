@@ -49,7 +49,7 @@ test('an unknown drug is not guessed; a narrower record shows only where one cou
   assert.match(readableIndicatorKo(name, lsd, true), /주 사용 약물: 환각제$/);
 });
 
-test('lead study skips poisoning papers by title or summary, and every type still has one', () => {
+test('lead study skips poisoning papers by title only, and every type still has one', () => {
   const data = parseExport(json(join(root, 'data/statory/evidence_export_v1.json')))!.data;
   for (const locale of ['ko', 'en'])
     for (const type of TILE_TYPES) {
@@ -57,11 +57,16 @@ test('lead study skips poisoning papers by title or summary, and every type stil
       assert.ok(lead && !isPoisoning(lead), `${locale} ${type}`);
     }
   const c = (title: string, findings_ko = '') => ({ title, findings_ko, findings_src: null });
+  // 지금 카드 가운데 걸리는 것은 음독 · 급성 중독 논문 일곱 장뿐이다
+  assert.deepEqual(
+    data.cards.filter((x) => isPoisoning(x)).map((x) => x.card_id.slice(0, 8)).sort(),
+    ['2a81f90d', '3a29f7e6', '6604b540', '8459ae64', 'b178a5de', 'be39806b', 'f320ba6e'],
+  );
   for (const t of ['급성 메탄올 중독', '농약 음독 환자', '식중독 환자', '일산화탄소 중독', 'Acute drug poisoning', 'Carbon monoxide poisoning'])
     assert.ok(isPoisoning(c(t) as never), t);
-  for (const t of ['음식중독과 비만', '흡연자의 날숨 일산화탄소', 'Opioid overdose deaths', 'Opioid poisoning deaths', '급성 스트레스와 스마트폰 중독', '마음독서 치료', '생물농약 사용', '알코올 중독', '스마트폰 중독'])
+  for (const t of ['음식중독과 비만', '흡연자의 날숨 일산화탄소', 'Opioid overdose deaths', 'Opioid poisoning deaths', "Recreational use of 'pesticides'", 'Alcohol intoxication and cognition', '비자살적 자해와 SNS 중독', '농약과 흡연', '급성 스트레스와 스마트폰 중독', '마음독서 치료', '생물농약 사용', '알코올 중독', '스마트폰 중독'])
     assert.ok(!isPoisoning(c(t) as never), t);
-  assert.ok(isPoisoning(c('증례', '농약을 음독한') as never));
+  assert.ok(!isPoisoning(c('전자담배 고찰', '급성 니코틴 중독이 보고되었다') as never));
 });
 
 test('ages of one year, the provisional mark and a correction line', () => {

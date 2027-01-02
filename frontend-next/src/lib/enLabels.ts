@@ -15,6 +15,7 @@
  * 의존 없음(시험: node --test src/lib/enLabels.test.mts).
  */
 import {
+  CORRECTED_NOTE_EN,
   DEFINITION_EN,
   METHOD_NOTE_EN,
   OBSERVATION_NOTE_EN,
@@ -98,8 +99,9 @@ export function observationNoteLabel(
 ): string {
   if (locale !== 'en') return obs.note ?? '';
   if (!obs.note) return '';
-  // 고친 값의 단서는 새 글이라 앞 값에 맞춘 영어 표를 쓰지 않는다
-  if (isCorrected(obs)) return englishOnly(obs.note);
+  // 고친 값의 단서는 새 글이라, 영어 표가 그 새 글에 맞춰진 것으로 적혀 있을 때만 표를 쓴다
+  const fixed = CORRECTED_NOTE_EN[code]?.[obs.period];
+  if (isCorrected(obs) && !(fixed && obs.note.startsWith(fixed))) return englishOnly(obs.note);
   return OBSERVATION_NOTE_EN[code]?.[obs.period] ?? englishOnly(obs.note);
 }
 

@@ -12,7 +12,7 @@
  *    단속 인원 총계(SOC-R4 · 원본이 적은 총계만 · 더하기 0).
  *  - who-alcohol.data.json — WHO GHO 대한민국 1인당 알코올 소비량(SDG 3.5.2 · 값+링크만 · SOC-R5).
  *  - nia-smartphone.data.json — 스마트폰 과의존 위험군 비율 2016~2025(과기정통부·NIA · SOC-R5).
- *  - kocca-game.data.json — 게임 이용률 2016~2025(한국콘텐츠진흥원 · 10~64·65세 · SOC-R5).
+ *  - kocca-game.data.json — 게임 이용률 2016~2026(한국콘텐츠진흥원 · 2023년까지 10~64·65세 · 2024년부터 10~69세).
  *  - unodc-wdr.data.json — 세계 약물 사용자 수 2017~2024(UNODC World Drug Report 각 판 머리값 · SOC-R5).
  *
  * 넣기만(SOC-R2 ■3): 지표는 code, 관측치는 (지표·소스·지역·기간·qualifier) 기준.

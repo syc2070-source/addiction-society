@@ -337,7 +337,8 @@ describe('migration · 2026 값 (■1)', () => {
     ) as IndicatorDataFile;
 
   it('the method text in the data files is the old text plus what the migration adds', () => {
-    for (const f of ['kocca-game.data.json', 'kcgp-youth.data.json'])
+    // 게임 이용률의 글과 끊김은 SOC-ADDICT-10 이 다시 고쳤다
+    for (const f of ['kcgp-youth.data.json'])
       for (const i of read(f).indicators) {
         const m = METHOD_2026[i.code];
         if (!m) continue;
@@ -360,7 +361,7 @@ describe('migration · 2026 값 (■1)', () => {
     };
     const g = at('kocca-game.data.json', 'kocca_game_usage_rate');
     expect(g.value).toBe('48.2');
-    expect(g.note).toMatch(/이 해의 대상 10~69세.*p\.19/);
+    expect(g.note).toMatch(/만 10~69세 기준.*p\.19/);
     const y = at('kcgp-youth.data.json', 'kcgp_youth_v2');
     expect(y.value).toBe('4.9');
     expect(y.note).toMatch(/한 가지 이상 경험한 학생.*21쪽.*p\.33/);

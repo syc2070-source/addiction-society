@@ -37,25 +37,25 @@ export const DEFINITION_EN: Record<string, string> = {
 /** 「이 지표 읽는 법」(methodNote) */
 export const METHOD_NOTE_EN: Record<string, string> = {
   who_alcohol_per_capita_kr:
-    'WHO Global Information System on Alcohol and Health (GISAH) · GHO indicator SA_0000001688 · both sexes (SEX_BTSX). A WHO model estimate, not national statistics; when a new edition comes out, past values are recalculated too (current values = 2026-06-15 update). A different yardstick from the KDCA high-risk drinking rate (survey responses).',
+    'WHO Global Information System on Alcohol and Health (GISAH) · GHO indicator "Total alcohol per capita (15+) consumption" · both sexes. A WHO model estimate, not national statistics; when a new edition comes out, past values are recalculated too (current values = 2026-06-15 update). A different yardstick from the KDCA high-risk drinking rate (survey responses).',
   spo_drug_offenders_total:
     "Supreme Prosecutors' Office, Narcotics and Organized Crime Department (formerly the Violent Crime Department and the Anti-Corruption and Violent Crime Department), annual Drug Crime White Paper. The press releases say \"drug offenders\", \"drug offenders apprehended\" or \"number of drug offenders apprehended\". They do not say whether the count is by booking or by indictment. This site does not add up the three offence types itself.",
   knhanes_high_risk_drinking_rate:
-    'KDCA Korea National Health and Nutrition Examination Survey (approved national statistics No. 117002). KOSIS table "High-risk drinking rate trend" (orgId=177, tblId=DT_11702_N018), row "aged 19 and over (standardized)". No survey in 2006.',
+    'KDCA Korea National Health and Nutrition Examination Survey (approved national statistics No. 117002). KOSIS table "High-risk drinking rate trend", row "aged 19 and over (standardized)". No survey in 2006.',
   knhanes_current_smoking_rate:
-    'KDCA Korea National Health and Nutrition Examination Survey (approved national statistics No. 117002) · "2024 Korea Health Statistics". e-Nara Indicators "Drinking and smoking" (idx_cd=2771), table "Current smoking rate" (stts_cd=277103), row "total". From 2019 the term "cigarettes" became "conventional cigarettes".',
+    'KDCA Korea National Health and Nutrition Examination Survey (approved national statistics No. 117002) · "2024 Korea Health Statistics". e-Nara Indicators "Drinking and smoking", table "Current smoking rate", row "total". From 2019 the term "cigarettes" became "conventional cigarettes".',
   unodc_global_drug_users:
     'UNODC World Drug Report, annual edition. A model estimate pooling national surveys and indirect estimates — the level shifts between editions as new data arrive (e.g. the India and Nigeria surveys in WDR 2019). UNODC: "any comparison of estimates over time should be undertaken with caution, given the wide uncertainty intervals" (WDR 2019 Booklet 2). Period = reference year (published two years later, in June).',
   kcgp_youth_gambling_problem_group_rate:
     'Korea Problem Gambling Agency, Youth Gambling (Problem) Survey. Statistics Korea approval No. 469001. The problem group is defined by the survey\'s gambling problem screening scale.',
   kcgp_youth_gambling_problem_rate:
-    'Korea Problem Gambling Agency, Youth Gambling (Problem) Survey. Self-administered group questionnaire during school visits. Statistics Korea approval No. 469001. Definitions and classification follow the survey overview (kcgp.or.kr menuNo=200238) and the results report methodology.',
+    'Korea Problem Gambling Agency, Youth Gambling (Problem) Survey. Self-administered group questionnaire during school visits. Statistics Korea approval No. 469001. Definitions and classification follow the survey overview on the agency website and the results report methodology.',
   kcgp_youth_gambling_atrisk_rate:
     'Korea Problem Gambling Agency, Youth Gambling (Problem) Survey. Statistics Korea approval No. 469001. The at-risk group is defined by the survey\'s gambling problem screening scale.',
   kcgp_youth_v2:
-    'Korea Problem Gambling Agency "Youth Gambling Survey" (2024 onward · approved national statistics No. 469001). Because the survey design changed, its figures cannot be compared with the 2015–2022 "Youth Gambling Problem Survey" (2024 report, explanatory note 10) — so it is kept as a separate indicator from kcgp_youth_gambling_*. Weighted values. From 2026 the lifetime question changed (one question on ever having gambled → asked for each type of gambling, and anyone with one or more counts) — not compared with earlier years (2026 report p.21).',
+    'Korea Problem Gambling Agency "Youth Gambling Survey" (2024 onward · approved national statistics No. 469001). Because the survey design changed, its figures cannot be compared with the 2015–2022 "Youth Gambling Problem Survey" (2024 report, explanatory note 10) — so it is kept as a separate indicator from the youth gambling problem severity, at-risk and problem group rates. Weighted values. From 2026 the lifetime question changed (one question on ever having gambled → asked for each type of gambling, and anyone with one or more counts) — not compared with earlier years (2026 report p.21).',
   kocca_game_usage_rate:
-    'KOCCA "Game User Survey" (approved national statistics). 2016–2022 ages 10–65 (the 2022 report also says 10–64 in places) · 2023 ages 10–64 · 2024 onward ages 10–69; this series uses the ages 10–64 value the reports give. The method changed a little every year (2023 sample 3,000 → 10,000 · 2024 larger online share) — compare years with caution. The −11.5%p in 2023 falls in the year of the design change. 2026 is the ages 10–69 value, because that report gives no ages 10–64 value — it is not compared with earlier years.',
+    'KOCCA "Game User Survey" (approved national statistics). 2016–2022 ages 10–65 (the 2022 report also says 10–64 in places) · 2023 ages 10–64 · from 2024 ages 10–69. Because the age range widened, 2023 and 2024 are not compared. Years from 2024 on cover the same ages and can be compared with each other. For ages 10–64 alone the rate was 62.8% in 2024 and 52.7% in 2025 (2025 report p.15). The method changed a little every year (2023 sample 3,000 → 10,000 · 2024 larger online share) — compare years with caution. The −11.5%p in 2023 falls in the year of the design change. From 2026 the arcade answer option says it includes crane machines, and the report advises caution in direct comparison with the previous year (2026 report p.19).',
   nia_smartphone_overdependence_rate:
     'Ministry of Science and ICT and National Information Society Agency (NIA) "Smartphone Overdependence Survey" (approved national statistics). Face-to-face interviews in 10,000 households nationwide · 20,000–30,000 household members. One "smartphone overdependence scale" since 2016 · ages 3–69 — not comparable with values before 2015 (2025 report p.38). Only the overall values stated in press releases and reports; no calculation here.',
 };
@@ -95,7 +95,7 @@ function whoNotes(): Record<string, string> {
   for (const [year, shown] of Object.entries(WHO_SHOWN)) {
     const same = WHO_SAME_AS[year];
     out[year] =
-      `WHO GHO table SA_0000001688 · Republic of Korea · Both sexes · 3-year average · value and link only · GHO displayed value "${shown}"` +
+      `WHO GHO table "Total alcohol per capita (15+) consumption" · Republic of Korea · both sexes · 3-year average · GHO displayed value "${shown}"` +
       (same ? ` · same raw value as ${same}` : '');
   }
   return out;
@@ -159,14 +159,14 @@ export const OBSERVATION_NOTE_EN: Record<string, Record<string, string>> = {
   knhanes_high_risk_drinking_rate: {
     ...sameNote(
       KNHANES_YEARS,
-      'KOSIS table DT_11702_N018 · aged 19 and over (standardized) · rate (%)',
+      'KOSIS table "High-risk drinking rate trend" · aged 19 and over (standardized) · rate (%)',
     ),
     '2025': `${KDCA_2025} · p.2 "high-risk drinking rate 12.6% in 2025, slightly down from 2024 (↓1.0 pp)"`,
   },
   knhanes_current_smoking_rate: {
     ...sameNote(
       KNHANES_YEARS,
-      'e-Nara Indicators table 277103 "Current smoking rate" · total · age-standardized (%)',
+      'e-Nara Indicators table "Current smoking rate" · total · age-standardized (%)',
     ),
     '2025': `${KDCA_2025} · p.2 "change over ten years: current smoking rate down 29% (23.9%→17.0%)"`,
   },
@@ -216,11 +216,11 @@ export const OBSERVATION_NOTE_EN: Record<string, Record<string, string>> = {
     '2023':
       'Ages 10–64, n=10,000 · design-change year (face-to-face for ages 10–13 and 60–64) · p.13 · "2023 Game User Survey" (PDF p.37) "Of all respondents (n=10,000) … 62.9% played games … down 11.5%p"',
     '2024':
-      'Ages 10–64 basis (survey covers 10–69 · headline 59.9) · online for ages 15+ · p.13 · "2024 Game User Survey" (PDF p.35) Table 2-1 footnote "The 2024 game usage rate for ages 10–64 is 62.8%"',
+      'Ages 10–69, n=10,000 · online for ages 15+ · p.13 · "2024 Game User Survey" (PDF p.35) "fell from its 2022 peak to 59.9% in 2024" · Table 2-1 (ages 10–69) total "(10,000) 59.9"',
     '2025':
-      'Ages 10–64 basis (survey covers 10–69 · headline 50.2) · p.15 · "2025 Game User Survey" (PDF p.41) Figure 2-1 note "The game usage rate for ages 10–64 was 62.8% in 2024 and 52.7% in 2025"',
+      'Ages 10–69, n=10,000 · p.15 · "2025 Game User Survey" (PDF p.41) "the 2025 game usage rate was 50.2%, … down 9.7%p" · Figure 2-1 note "from 2024 the survey covers ages 10–69"',
     '2026':
-      'Ages 10–69 this year, n=10,335 · earlier years are ages 10–64 values, so not compared · arcade now explicitly includes crane machines · p.19 · "2026 Game User Survey" (PDF p.41) "the 2026 game usage rate was 48.2%, down 2.0%p from the previous year (50.2%)" — that 50.2% is also an ages 10–69 value',
+      'Ages 10–69, n=10,335 · arcade now explicitly includes crane machines (report: compare with the previous year with caution) · p.19 · "2026 Game User Survey" (PDF p.41) "the 2026 game usage rate was 48.2%, down 2.0%p from the previous year (50.2%)"',
   },
   nia_smartphone_overdependence_rate: {
     '2016': `${NIA_PREFIX}${MSIT} 2017-01-23 "The overall smartphone overdependence risk group (high-risk + potential-risk) was 17.8% (7,426 thousand people)" · NIA report printed p.28 · first year of the unified scale`,
@@ -233,5 +233,17 @@ export const OBSERVATION_NOTE_EN: Record<string, Record<string, string>> = {
     '2023': `${NIA_PREFIX}${MSIT} 2024-03-28 "The share of the overdependence risk group (high-risk + potential-risk) was 23.1%, down 0.5%p from the previous year (23.6%)" · NIA report printed p.20`,
     '2024': `${NIA_PREFIX}${MSIT} 2025-03-27 "The share of the overdependence risk group (high-risk + potential-risk) was 22.9%, down 0.2%p from the previous year (23.1%)" · NIA report [Table 3-1-1] (PDF p.64)`,
     '2025': `${NIA_PREFIX}${MSIT} 2026-03-26 "The share of the overdependence risk group (potential-risk + high-risk) was 22.7%, down 0.2%p from the previous year (22.9%)" · NIA report [Table 3-1-1] printed p.38`,
+  },
+};
+
+/**
+ * 고친 값인데 위 영어 단서가 이미 새 값에 맞춰져 있는 것 — 지표 code → 기간 → 새 한국어 단서의 첫머리.
+ * 첫머리가 같을 때만 위 표를 쓴다(다음에 또 고치면 저절로 쓰이지 않는다).
+ */
+export const CORRECTED_NOTE_EN: Record<string, Record<string, string>> = {
+  kocca_game_usage_rate: {
+    '2024': '만 10~69세 기준 n=10,000',
+    '2025': '만 10~69세 기준 n=10,000',
+    '2026': '만 10~69세 기준 n=10,335',
   },
 };

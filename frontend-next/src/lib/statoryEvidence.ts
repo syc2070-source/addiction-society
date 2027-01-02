@@ -311,19 +311,17 @@ const byLead = (a: EvidenceCard, b: EvidenceCard) =>
   a.card_id.localeCompare(b.card_id);
 
 /**
- * 음독 · 급성 중독 · 농약 · 일산화탄소 중독 · 식중독을 다룬 카드인가 — 제목과 요약의 낱말로 (SOC-ADDICT-9 ■7).
+ * 음독 · 급성 중독을 다룬 논문인가 — 제목만 본다 (SOC-ADDICT-9 ■7 → SOC-ADDICT-10 ■4).
  * 「중독」이라는 같은 글자 때문에 섞여 든 독성학 논문을 대표 자리에서만 건너뛴다. 카드와 목록은 그대로다.
- * 과다복용(overdose)은 중독 연구이므로 넣지 않는다 — 오피오이드의 「poisoning」도 같은 뜻으로 쓴 말이라 뺀다.
- * 「음식중독」(food addiction)은 식중독이 아니다. 날숨 일산화탄소는 흡연을 재는 값이라 「중독」이 붙을 때만 본다.
+ * 요약에 낱말이 나온 것은 보지 않는다 — 음독 논문이 아닌 여덟 장이 그렇게 걸렸다.
+ * 과다복용(overdose)과 오피오이드의 「poisoning」은 중독 연구가 쓰는 말이라 뺀다. 음식중독(food addiction)도 식중독이 아니다.
+ * deliberate self-harm 은 응급실에 온 고의 음독 · 자해 환자를 이르는 진단 이름이다(비자살적 자해 연구는 걸리지 않는다).
  */
 const POISONING =
-  /(?<!마)음독|(?<!생물)농약|살충제|제초제|(?<!음)식중독|급성\s*(?:독성\s*)?(?:약물|알코올|니코틴|메탄올)?\s*중독|일산화탄소\s*중독|메탄올|에틸렌\s*글리콜|pesticide|insecticide|herbicide|paraquat|organophosph|carbon monoxide (?:poison|intox)|acute (?:\w+ ){0,2}intoxication|ethylene glycol|methanol/i;
-export const isPoisoning = (c: Pick<EvidenceCard, 'title' | 'findings_ko' | 'findings_src'>): boolean => {
-  const text = [c.title, c.findings_ko, c.findings_src].filter(Boolean).join(' ');
-  // 제목에 적혔거나, 요약에 적혔어도 오피오이드 · 과다복용을 다룬 글이 아닐 때
-  const drug = (s: string) => /\bpoison|약물\s*중독\s*사망/i.test(s) && !/opioid|오피오이드|fentanyl|펜타닐|heroin|헤로인|overdose|과다복용/i.test(s);
-  return POISONING.test(text) || drug(c.title) || drug(text);
-};
+  /(?<!마)음독|(?<!음)식중독|급성\s*(?:독성\s*)?(?:약물|알코올|니코틴|메탄올)?\s*중독|(?:농약|살충제|제초제|일산화탄소|메탄올|에틸렌\s*글리콜)\s*중독|약물\s*중독\s*사망|\bpoison(?:ing|ings|ed)\b|(?:ethylene glycol|methanol|paraquat|organophosph\w*|pesticide|insecticide|herbicide)\s+(?:toxicity|intoxication|ingestion)|acute (?:\w+ ){0,2}intoxication|deliberate self-?harm/i;
+const OVERDOSE = /opioid|오피오이드|fentanyl|펜타닐|heroin|헤로인|overdose|과다복용/i;
+export const isPoisoning = (c: Pick<EvidenceCard, 'title'>): boolean =>
+  POISONING.test(c.title) && !OVERDOSE.test(c.title);
 
 /**
  * 대표 카드. 음독 · 급성 중독 논문은 건너뛴다(isPoisoning · 그런 카드뿐이면 대표 없음). locale 이 ko 가 아니면(R22 판 2 재실행) 먼저 그 화면에 문장을 실을 수 있는 카드

@@ -9,9 +9,9 @@
       "nameEn": "Adult high-risk drinking rate",
       "unit": "%",
       "definitionKo": "만19세 이상 중 최근 1년 동안 1회 평균 음주량이 남자 7잔 이상, 여자 5잔 이상이며 주 2회 이상 음주하는 분율(%). 2005년 추계인구로 연령표준화한 값.",
-      "methodNote": "질병관리청 국민건강영양조사(국가승인통계 제117002호). KOSIS 「고위험음주율 추이」(orgId=177, tblId=DT_11702_N018) 19세이상(표준화) 행. 2006년은 조사 없음.",
+      "methodNote": "질병관리청 국민건강영양조사(국가승인통계 제117002호). KOSIS 「고위험음주율 추이」 표의 19세이상(표준화) 행. 2006년은 조사 없음.",
       "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=177&tblId=DT_11702_N018",
-      "observationNote": "KOSIS 표 DT_11702_N018 · 19세이상(표준화) · 분율(%)",
+      "observationNote": "KOSIS 「고위험음주율 추이」 표 · 19세이상(표준화) · 분율(%)",
       "observations": [
         { "geo": "KR", "period": "2015", "value": "13.3" },
         { "geo": "KR", "period": "2016", "value": "13.8" },
@@ -42,9 +42,9 @@
       "nameEn": "Adult current smoking rate",
       "unit": "%",
       "definitionKo": "만19세 이상 중 평생 일반담배(궐련) 5갑(100개비) 이상 피웠고 현재 일반담배(궐련)를 피우는 분율(%). 2005년 추계인구로 연령표준화한 값.",
-      "methodNote": "질병관리청 국민건강영양조사(국가승인통계 제117002호) · 「2024 국민건강통계」. e-나라지표 「음주 및 흡연현황」(idx_cd=2771) 통계표 「현재흡연율」(stts_cd=277103) 전체 행. 2019년부터 '담배'를 '일반담배(궐련)'로 용어 변경.",
+      "methodNote": "질병관리청 국민건강영양조사(국가승인통계 제117002호) · 「2024 국민건강통계」. e-나라지표 「음주 및 흡연현황」 통계표 「현재흡연율」 전체 행. 2019년부터 '담배'를 '일반담배(궐련)'로 용어 변경.",
       "sourceUrl": "https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?stts_cd=277103&idx_cd=2771&freq=Y&period=2005:2024",
-      "observationNote": "e-나라지표 표 277103 「현재흡연율」 · 전체 · 연령표준화(%)",
+      "observationNote": "e-나라지표 「현재흡연율」 표 · 전체 · 연령표준화(%)",
       "observations": [
         { "geo": "KR", "period": "2015", "value": "22.6" },
         { "geo": "KR", "period": "2016", "value": "23.9" },

@@ -25,7 +25,7 @@ describe('indicator break years (SOC-R6 ■2)', () => {
       }
     }
     expect(fromFiles).toEqual(INDICATOR_BREAK_YEARS);
-    expect(fromFiles.kocca_game_usage_rate).toEqual([2023, 2026]);
+    expect(fromFiles.kocca_game_usage_rate).toEqual([2023, 2024]);
     expect(fromFiles.kcgp_youth_v2).toEqual([2026]);
     expect(fromFiles.kcgp_youth_gambling_problem_rate).toEqual([2020, 2022]);
 
@@ -49,7 +49,7 @@ describe('indicator break years (SOC-R6 ■2)', () => {
     }
     expect(updates.map((u) => u.p)).toContainEqual([
       'kocca_game_usage_rate',
-      [2023, 2026],
+      [2023, 2024],
     ]);
   });
 });
