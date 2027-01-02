@@ -1,0 +1,329 @@
+/* 책 화면 (SOC-ADDICT-11 ■1) — 읽는 글 한 줄기: 너비 680 · 줄 간격 1.9. 차례와 이동은 같은 줄기에. */
+.book {
+  max-width: 744px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.kicker {
+  font-size: var(--fs-caption);
+  color: var(--accent-text);
+}
+
+.title {
+  margin-top: var(--space-1);
+  font-family: var(--font-serif-kr), 'Noto Serif KR', serif;
+  font-size: 2.125rem;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin-top: var(--space-1);
+  font-family: var(--font-serif-kr), 'Noto Serif KR', serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.by {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+}
+
+.intro {
+  margin-top: var(--space-3);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-3);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: var(--fw-medium);
+}
+
+.button:hover {
+  background: var(--primary-dark);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.book :focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* ── 차례 ── */
+
+.contents {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.contentsTitle {
+  font-size: var(--fs-h3);
+}
+
+.contents ul,
+.toc ul {
+  list-style: none;
+}
+
+.contentsList > li {
+  margin-top: var(--space-3);
+}
+
+.contentsList a,
+.toc a {
+  color: var(--link);
+}
+
+.contentsList a:hover,
+.toc a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pageLink {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 1.125rem;
+  font-weight: var(--fw-medium);
+  word-break: keep-all;
+}
+
+.partName {
+  font-size: 1.125rem;
+  font-weight: var(--fw-medium);
+  word-break: keep-all;
+}
+
+.nested {
+  margin-top: var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--border);
+}
+
+.nested > li + li {
+  margin-top: var(--space-2);
+}
+
+.sections li {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.sections a {
+  display: block;
+  padding: 6px 0;
+}
+
+/* ── 본문 화면 ── */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.part {
+  margin: var(--space-4) 0 var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.partTitle {
+  font-family: var(--font-serif-kr), 'Noto Serif KR', serif;
+  font-size: 1.75rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.toc {
+  margin: var(--space-3) 0 var(--space-5);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+.tocTitle {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+}
+
+.body {
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.body p {
+  margin-top: 1.1em;
+}
+
+.body h2,
+.body h3,
+.body h4,
+.body h5 {
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+  word-break: keep-all;
+  scroll-margin-top: 96px;
+}
+
+.body h2 {
+  margin-top: 2.6em;
+  padding-top: 1em;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-serif-kr), 'Noto Serif KR', serif;
+  font-size: 1.5rem;
+}
+
+.body h3 {
+  margin-top: 2.2em;
+  font-size: 1.25rem;
+}
+
+.body h4 {
+  margin-top: 1.9em;
+  font-size: 1.125rem;
+}
+
+.body h5 {
+  margin-top: 1.6em;
+  font-size: 1.0625rem;
+  color: var(--text-muted);
+}
+
+.body ul {
+  margin-top: 1.1em;
+  padding-left: 1.3em;
+}
+
+.body li {
+  margin-top: 0.5em;
+  line-height: 1.75;
+}
+
+.figure {
+  margin: 2em 0;
+}
+
+.figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 86vh;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+}
+
+.figure figcaption {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ── 앞 장 · 차례 · 다음 장 ── */
+
+.pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.pager a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--link);
+  word-break: keep-all;
+}
+
+.pager a span {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.next {
+  text-align: right;
+}
+
+@media (max-width: 599px) {
+  .book {
+    padding: var(--space-3) var(--space-2) var(--space-5);
+  }
+
+  .title {
+    font-size: 1.625rem;
+  }
+
+  .partTitle {
+    font-size: 1.375rem;
+  }
+
+  .sections a {
+    padding: 10px 0;
+  }
+
+  .toc {
+    padding: var(--space-2);
+  }
+
+  .body h2 {
+    font-size: 1.3125rem;
+  }
+
+  .body h3 {
+    font-size: 1.1875rem;
+  }
+
+  .pager {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .pagerTop {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: center;
+  }
+}

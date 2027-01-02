@@ -1,0 +1,92 @@
+import type { Metadata } from 'next';
+import { setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { selfAlternates } from '@/lib/pageMeta';
+import { BOOK, BOOK_PAGES, PART_2, bookHref, bookTitleEn, isPart2, sectionsOf } from '@/lib/book';
+import { bookJsonLd } from '@/lib/bookMeta';
+import { serifKr } from '../preview/home/serifFont';
+import s from './book.module.css';
+
+/** 책 첫 화면 (SOC-ADDICT-11 ■1 · ■4) — 제목 · 소개 · 차례 · PDF. 영어는 소개와 차례만 싣고 본문은 한국어 화면으로 보낸다. */
+
+export const dynamic = 'force-static';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const en = locale === 'en';
+  const title = en ? `${BOOK.titleEn}: ${BOOK.subtitleEn}` : `${BOOK.title}: ${BOOK.subtitle}`;
+  const description = en ? BOOK.introEn : BOOK.intro;
+  return {
+    title,
+    description,
+    authors: [{ name: en ? BOOK.authorEn : BOOK.author }],
+    alternates: selfAlternates(locale, bookHref()),
+    openGraph: { type: 'book', title, description, releaseDate: BOOK.date, siteName: 'Addiction Society', locale: en ? 'en_US' : 'ko_KR' },
+  };
+}
+
+export default async function BookFrontPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const en = locale === 'en';
+  const name = (slug: string, title: string) => (en ? bookTitleEn(slug) : title);
+  // 영어 화면에서도 본문은 한국어 주소로(링크의 hreflang 으로 알린다)
+  const to = (slug: string, hash = '') => `${bookHref(slug)}${hash}`;
+  const pageItem = (p: (typeof BOOK_PAGES)[number]) => (
+    <li key={p.slug}>
+      <a href={to(p.slug)} className={s.pageLink} {...(en ? { hrefLang: 'ko' } : {})}>
+        {name(p.slug, p.title)}
+      </a>
+      {!en && sectionsOf(p.slug).length > 0 && (
+        <ul className={s.sections}>
+          {sectionsOf(p.slug).map((x, i) => (
+            <li key={x}>
+              <a href={to(p.slug, `#s${i + 1}`)}>{x}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+  const before = BOOK_PAGES.filter((p, i) => !isPart2(p.slug) && i === 0);
+  const inside = BOOK_PAGES.filter((p) => isPart2(p.slug));
+  const after = BOOK_PAGES.filter((p, i) => !isPart2(p.slug) && i > 0);
+
+  return (
+    <main className={`${s.book} ${serifKr.variable}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: bookJsonLd(locale) }} />
+      <div className={s.kicker}>
+        <Link href="/lab">{en ? 'On the Addiction Society' : '중독사회론'}</Link>
+      </div>
+      <h1 className={s.title}>{en ? BOOK.titleEn : BOOK.title}</h1>
+      <p className={s.subtitle}>{en ? BOOK.subtitleEn : BOOK.subtitle}</p>
+      <p className={s.by}>
+        {en ? BOOK.authorEn : BOOK.author} · <time dateTime={BOOK.date}>{BOOK.date}</time>
+      </p>
+      <p className={s.intro}>{en ? BOOK.introEn : BOOK.intro}</p>
+      {en && <p className={s.by}>The book is in Korean. The links below open the Korean pages.</p>}
+      <div className={s.actions}>
+        <a href={to('part-1')} className={s.button} {...(en ? { hrefLang: 'ko' } : {})}>
+          {en ? 'Read (in Korean)' : '처음부터 읽기'}
+        </a>
+        <a href={BOOK.pdf} className={s.link} download={en ? '' : BOOK.pdfName} type="application/pdf">
+          {en ? 'Download the whole book (PDF, in Korean)' : '책 전체 받기 (PDF)'}
+        </a>
+      </div>
+
+      <nav className={s.contents} aria-labelledby="contents-title">
+        <h2 id="contents-title" className={s.contentsTitle}>
+          {en ? 'Contents' : '차례'}
+        </h2>
+        <ul className={s.contentsList}>
+          {before.map(pageItem)}
+          <li>
+            <div className={s.partName}>{en ? bookTitleEn('part-2') : PART_2}</div>
+            <ul className={s.nested}>{inside.map(pageItem)}</ul>
+          </li>
+          {after.map(pageItem)}
+        </ul>
+      </nav>
+    </main>
+  );
+}
