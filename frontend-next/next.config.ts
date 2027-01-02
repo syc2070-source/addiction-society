@@ -7,12 +7,19 @@ const withNextIntl = createNextIntlPlugin();
 /** 책으로 갈아 끼운 옛 글 「중독의 과거와 미래」의 주소(SOC-ADDICT-11 ■2) */
 const OLD_ESSAY = "/lab/b1000002-0002-4002-8002-000000000002";
 
+/** 연구 자료로 옮긴 입문 글 「중독이란?」의 옛 주소(SOC-ADDICT-14 ■1) */
+const OLD_INTRO = "/lab/b1000001-0001-4001-8001-000000000001";
+const INTRO = "/research/what-is-addiction";
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: `${OLD_ESSAY}/:rest*`, destination: "/book", permanent: true },
       { source: `/ko${OLD_ESSAY}/:rest*`, destination: "/book", permanent: true },
       { source: `/en${OLD_ESSAY}/:rest*`, destination: "/en/book", permanent: true },
+      { source: OLD_INTRO, destination: INTRO, permanent: true },
+      { source: `/ko${OLD_INTRO}`, destination: INTRO, permanent: true },
+      { source: `/en${OLD_INTRO}`, destination: `/en${INTRO}`, permanent: true },
       // 책 본문은 한국어뿐이다 — 영어 주소는 영어 책 첫 화면으로
       { source: "/en/book/:slug", destination: "/en/book", permanent: false },
       { source: "/en/gambling-policy/:slug", destination: "/en/gambling-policy", permanent: false },

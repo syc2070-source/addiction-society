@@ -16,7 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: locale === 'en' ? 'Observatory log (admin)' : '운영 로그',
+    title: locale === 'en' ? 'Operations log (admin)' : '운영 로그',
     robots: { index: false, follow: false },
   };
 }
@@ -34,7 +34,7 @@ export default async function AdminActivityPage({
       <main className="page-container">
         <div className="page-header">
           <div className="page-kicker">Admin</div>
-          <h1 className="page-title">Observatory log</h1>
+          <h1 className="page-title">Operations log</h1>
           <p className="page-desc">
             This is the site owner&apos;s operations log and is available in
             Korean only.

@@ -7,7 +7,7 @@ import { selfMeta } from '@/lib/pageMeta';
 import { groupBroadcasts } from '@/lib/recentFive';
 import PageKicker from '@/components/PageKicker';
 
-/** 관측소 활동 연대기 (/timeline) — 감지·감시 이력(source_events)을 시간순으로.
+/** 발표 · 수정 연대기 (/timeline) — 감지·감시 이력(source_events)을 시간순으로.
  *  발표달력이 "언제 나올까"라면 연대기는 "언제 무엇이 일어났나"의 집적. */
 
 export async function generateMetadata({

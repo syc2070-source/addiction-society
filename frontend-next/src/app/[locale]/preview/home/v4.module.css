@@ -147,29 +147,6 @@
   border-bottom: 1px solid var(--blue-line-2);
 }
 
-.quote {
-  margin-top: var(--space-4);
-  padding: var(--space-3);
-  background: var(--blue-card);
-  border-left: 4px solid var(--blue-accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-family: var(--font-serif-kr), 'Noto Serif KR', serif;
-  font-size: 1.25rem; /* 20 */
-  line-height: 1.5;
-  word-break: keep-all;
-}
-
-.quoteBy {
-  margin-top: var(--space-1);
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  color: var(--blue-muted);
-}
-
-.quote .quoteBy {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-
 .footnote {
   margin-top: var(--space-2);
   max-width: 48em;

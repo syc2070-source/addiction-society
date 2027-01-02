@@ -678,12 +678,8 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
             </tbody>
           </table>
         </div>
-        <blockquote className={v.quote}>
-          {t('ministry.quote')}
-          <footer className={v.quoteBy}>{t('ministry.quoteBy')}</footer>
-        </blockquote>
         <p className={v.footnote}>{t('ministry.footnote')}</p>
-        {/* SOC-R24 ■4: 이 표에서 정책 쪽으로(표 · 인용 · 각주는 그대로) */}
+        {/* SOC-R24 ■4: 이 표에서 정책 쪽으로(표 · 각주는 그대로) */}
         {pageOpens(standingSections()) && (
           <p className={v.more}>
             <Link href="/policy-map" className={`${v.link} tap`}>

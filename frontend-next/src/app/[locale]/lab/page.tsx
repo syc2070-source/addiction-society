@@ -2,17 +2,12 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { AppLocale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
-import { fetchReports, type Report } from '@/lib/api';
-import { labSummaryLabel, reportTitleLabel } from '@/lib/enLabels';
 import { selfMeta } from '@/lib/pageMeta';
-import { BOOK, OLD_ESSAY_ID, bookHref } from '@/lib/book';
+import { BOOK, bookHref } from '@/lib/book';
 import { liveIntros } from '@/lib/writings';
 import { ESSAYS, ESSAY_PAGES, essayHref } from '@/lib/essays';
 
-/**
- * 중독사회론 (/lab) — 책 「위험사회에서 중독사회로」와 글(GET /api/reports)의 목록 (SOC-ADDICT-11 ■2).
- * 옛 글 「중독의 과거와 미래」는 책으로 갈아 끼워 목록에서 뺀다(자료는 남아 있다 · 주소는 next.config 가 책으로 넘긴다).
- */
+/** 중독사회론 (/lab) — 오너의 글 두 편의 목록. 「중독이란?」은 연구 자료로 옮겼다(SOC-ADDICT-14 ■1). */
 
 export async function generateMetadata({
   params,
@@ -30,11 +25,8 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
   const l = locale as AppLocale;
 
   const t = await getTranslations('labPage');
-  const tc = await getTranslations('common');
-  const [result, intros] = await Promise.all([fetchReports(), liveIntros()]);
+  const intros = await liveIntros();
 
-  const title = (r: Report) => reportTitleLabel(r, l);
-  const essays = result?.items.filter((r) => r.id !== OLD_ESSAY_ID) ?? [];
   const en = l === 'en';
 
   return (
@@ -64,36 +56,6 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
           <p className="list-item-desc">{intros['gambling-policy'][l]}</p>
         </Link>
       </div>
-
-      {essays.length > 0 && (
-      <div className="list-grid">
-          {essays.map((r) => (
-            <Link
-              key={r.id}
-              href={`/lab/${r.id}`}
-              className="list-item"
-            >
-              <div className="list-item-meta">
-                {r.published_at && (
-                  <span className="tag">{r.published_at.slice(0, 10)}</span>
-                )}
-                {r.sections_count > 0 && (
-                  <span className="tag">
-                    {t('sections', { count: r.sections_count })}
-                  </span>
-                )}
-              </div>
-              <h3 className="list-item-title">{title(r)}</h3>
-              {labSummaryLabel(r, l) && (
-                <p className="list-item-desc">{labSummaryLabel(r, l)}</p>
-              )}
-            </Link>
-          ))}
-      </div>
-      )}
-
-      {!result && <p className="status-note">{tc('unavailable')}</p>}
-
     </main>
   );
 }

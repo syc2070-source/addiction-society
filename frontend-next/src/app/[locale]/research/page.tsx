@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { fetchResearch } from '@/lib/api';
+import type { AppLocale } from '@/i18n/routing';
+import { fetchReport, fetchResearch } from '@/lib/api';
+import { labSummaryLabel, reportTitleLabel } from '@/lib/enLabels';
+import { INTRO_ESSAY_ID, INTRO_ESSAY_PATH } from '@/lib/introEssay';
 import ListPagination from '@/components/ListPagination';
 import { selfMeta } from '@/lib/pageMeta';
 import { Link } from '@/i18n/navigation';
@@ -31,7 +34,9 @@ export default async function ResearchPage({
 
   const t = await getTranslations('researchPage');
   const tc = await getTranslations('common');
-  const result = await fetchResearch({ page, search });
+  const tl = await getTranslations('labPage');
+  const [result, introResult] = await Promise.all([fetchResearch({ page, search }), fetchReport(INTRO_ESSAY_ID)]);
+  const intro = introResult?.item ?? null;
   const totalPages = result ? Math.ceil(result.total / result.limit) : 0;
   const tt = await getTranslations('addictionType');
   const papers = loadStatoryExport();
@@ -63,6 +68,28 @@ export default async function ResearchPage({
           </ul>
         </section>
       )}
+
+      <section className="section-block" aria-labelledby="intro-title" data-intro-essay>
+        <h2 id="intro-title" className="section-title">
+          {t('introTitle')}
+        </h2>
+        {intro ? (
+          <div className="list-grid">
+            <Link href={INTRO_ESSAY_PATH} className="list-item">
+              <div className="list-item-meta">
+                {intro.published_at && <span className="tag">{intro.published_at.slice(0, 10)}</span>}
+                {(intro.sections_json?.length ?? 0) > 0 && (
+                  <span className="tag">{tl('sections', { count: intro.sections_json!.length })}</span>
+                )}
+              </div>
+              <h3 className="list-item-title">{reportTitleLabel(intro, locale as AppLocale)}</h3>
+              <p className="list-item-desc">{labSummaryLabel(intro, locale as AppLocale)}</p>
+            </Link>
+          </div>
+        ) : (
+          <p className="status-note">{tc('unavailable')}</p>
+        )}
+      </section>
 
       <section className="section-block" aria-labelledby="list-title">
         <h2 id="list-title" className="section-title">

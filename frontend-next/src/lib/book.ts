@@ -33,9 +33,6 @@ const TITLE_EN: Record<string, string> = {
 };
 export const bookTitleEn = (slug: string) => TITLE_EN[slug];
 
-/** 책으로 갈아 끼운 옛 글 「중독의 과거와 미래」 — 자료는 남아 있고 화면에서만 내렸다 */
-export const OLD_ESSAY_ID = 'b1000002-0002-4002-8002-000000000002';
-
 /** 아홉 화면(차례 순) */
 export const BOOK_PAGES = index.pages;
 export const PART_2 = index.contents.find((c) => c.text.startsWith('제2편'))!.text;

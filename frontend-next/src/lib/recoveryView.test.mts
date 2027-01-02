@@ -56,3 +56,11 @@ test('screen text states what is there, without rhetorical endings (SOC-ADDICT-1
     assert.deepEqual(text.match(/읽습니다|읽는 (?:글|법|데이터)|묻습니다|따라가며|들여다봅니다/g), null, f);
   }
 });
+
+test('no observatory wording and no unsourced quotation in the screen text (SOC-ADDICT-14)', () => {
+  for (const f of ['messages/ko.json', 'messages/preview/ko.json', 'src/data/policy-map.ts']) {
+    const text = readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
+    assert.equal(text.includes('관측소'), false, f);
+    assert.deepEqual(text.match(/\\"[^"]{6,}\\"|“[^”]{6,}”/g), null, f);
+  }
+});

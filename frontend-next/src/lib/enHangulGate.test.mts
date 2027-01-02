@@ -90,9 +90,6 @@ function dynamicPaths(): string[] {
           indicators: { code: string }[];
         }).indicators.map((i) => i.code),
     );
-  const labIds = [
-    'b1000001-0001-4001-8001-000000000001',
-  ];
   return [
     // SOC-R10: 밤 예약이 새 행(방송 등)을 넣는 쪽 — 빌드 뒤 ISR 로 바뀌므로 요청 때도 본다
     '/en',
@@ -107,7 +104,7 @@ function dynamicPaths(): string[] {
     '/en/research',
     '/en/sources',
     '/en/lab',
-    ...labIds.map((id) => `/en/lab/${id}`),
+    '/en/research/what-is-addiction',
     '/en/book',
     // SOC-ADDICT-1 ■3: 나라 목록 · 나라 쪽(한국은 곳간 파일이 없을 때도 근거 카드로 선다)
     '/en/countries',

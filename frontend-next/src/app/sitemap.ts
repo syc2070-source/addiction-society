@@ -5,6 +5,7 @@ import { loadStatoryExport, typesWithCards } from '@/lib/statoryEvidence';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 import { loadStoreIndex } from '@/lib/addictStore';
 import { BOOK, BOOK_PAGES, bookHref } from '@/lib/book';
+import { INTRO_ESSAY_PATH } from '@/lib/introEssay';
 import { ESSAYS, ESSAY_PAGES, essayHref } from '@/lib/essays';
 
 /** 현존 페이지 (locale 무접두사 기준). 새 페이지 추가 시 여기에도 등록할 것 */
@@ -20,6 +21,7 @@ const PATHS = [
   '/gambling-policy',
   '/policy',
   '/research',
+  INTRO_ESSAY_PATH,
   '/recovery',
   '/about',
   '/evidence-map',

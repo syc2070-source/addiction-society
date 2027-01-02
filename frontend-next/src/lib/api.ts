@@ -425,9 +425,6 @@ export interface Report {
   sections_json: ReportSection[] | null;
 }
 
-export function fetchReports() {
-  return get<{ count: number; items: Report[] }>("/api/reports?limit=50");
-}
 
 export function fetchReport(id: string) {
   return get<{ found: boolean; item: Report | null }>(

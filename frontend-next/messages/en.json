@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Addiction Society — Addiction Data Observatory",
+    "title": "Addiction Society — Addiction statistics · policy · research",
     "description": "A collection of Korean and international statistics, policy and research on alcohol, drug, gambling and digital addiction."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "timelinePage": {
     "kicker": "Activity Timeline",
-    "title": "Observatory Activity Timeline",
+    "title": "Release and Revision Timeline",
     "desc": "A chronological record of when each institution published or updated something. The calendar shows what is expected; the timeline shows what actually happened.",
     "publishedAt": "published {date}",
     "activity": "{checks} log entries for {sources} sources in the last {days} days",
@@ -90,10 +90,9 @@
     "comparabilityWarning": "⚠️ The survey population changed between rounds, so year-to-year comparison requires caution. Movement in the line may not reflect real change."
   },
   "labPage": {
-    "kicker": "On the Addiction Society",
     "title": "On the Addiction Society",
     "sections": "{count} sections",
-    "backToList": "← On the Addiction Society",
+    "backToList": "← Research",
     "poweredBy": "Powered by",
     "notFound": "Report not found."
   },
@@ -190,7 +189,8 @@
     "typesDesc": "Papers checked before they are listed. Choose a type to see findings and sources.",
     "listTitle": "Newly published studies",
     "listDesc": "Publication details and summaries collected daily from academic databases.",
-    "typeCount": "{n} papers"
+    "typeCount": "{n} papers",
+    "introTitle": "Introduction to addiction"
   },
   "recoveryPage": {
     "kicker": "Recovery Support Services",
@@ -228,8 +228,6 @@
     "colType": "Addiction type",
     "colMinistry": "Ministry in charge",
     "colAgency": "Implementing agency",
-    "quote": "\"Each ministry operates under different laws, which makes it hard to build a cooperative framework.\"",
-    "quoteBy": "— Ministry of Health and Welfare official, 2025 parliamentary audit",
     "more": "More on policy →",
     "footnote": "With separate legal mandates and data systems, even information sharing is impossible — and no integrated system exists to support a single adolescent continuously from initial counseling through treatment and aftercare."
   },

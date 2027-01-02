@@ -9,35 +9,37 @@ import {
   labSummaryLabel,
   reportTitleLabel,
 } from '@/lib/enLabels';
+import { INTRO_ESSAY_ID, INTRO_ESSAY_PATH } from '@/lib/introEssay';
 import { selfMeta } from '@/lib/pageMeta';
 
-/** 중독사회론의 글 하나 — sections_json(텍스트 섹션) 단순 렌더 */
+/** 연구 자료의 「중독 입문 자료」 — sections_json(텍스트 섹션) 단순 렌더 */
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string; id: string }>;
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale, id } = await params;
-  const result = await fetchReport(id);
+  const { locale } = await params;
+  const result = await fetchReport(INTRO_ESSAY_ID);
   if (result?.item) {
-    return { title: reportTitleLabel(result.item, locale), ...selfMeta(locale, `/lab/${encodeURIComponent(id)}`) };
+    return { title: reportTitleLabel(result.item, locale), ...selfMeta(locale, INTRO_ESSAY_PATH) };
   }
-  const t = await getTranslations({ locale, namespace: 'labPage' });
+  const t = await getTranslations({ locale, namespace: 'researchPage' });
   // 없는 보고 · API 장애: 제 canonical 을 달지 않고 색인 0(R24 리뷰)
   return { title: t('title'), robots: { index: false, follow: true } };
 }
 
 export default async function LabDetailPage({
   params,
-}: PageProps<'/[locale]/lab/[id]'>) {
-  const { locale, id } = await params;
+}: PageProps<'/[locale]/research/what-is-addiction'>) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const l = locale as AppLocale;
 
   const t = await getTranslations('labPage');
+  const tr = await getTranslations('researchPage');
   const tc = await getTranslations('common');
-  const result = await fetchReport(id);
+  const result = await fetchReport(INTRO_ESSAY_ID);
   const report = result?.item ?? null;
 
   const sectionTitle = (s: ReportSection) =>
@@ -54,7 +56,7 @@ export default async function LabDetailPage({
   return (
     <main className="page-container page-boxes">
       <div className="page-header">
-        <Link href="/lab" className="ext-link">
+        <Link href="/research" className="ext-link">
           {t('backToList')}
         </Link>
 
@@ -65,7 +67,7 @@ export default async function LabDetailPage({
         ) : (
           <>
             <div className="page-kicker" style={{ marginTop: 'var(--space-2)' }}>
-              {t('kicker')}
+              {tr('title')}
             </div>
             <h1 className="page-title">
               {reportTitleLabel(report, l)}
