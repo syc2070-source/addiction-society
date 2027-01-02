@@ -21,7 +21,8 @@
     "countries": "Countries",
     "main": "Main",
     "menu": "Menu",
-    "admin": "Admin"
+    "admin": "Admin",
+    "slogan": "Addiction is not an individual's moral failure but a structural warning sign for society as a whole."
   },
   "footer": {
     "tagline": "Addiction statistics · policy · research",
@@ -175,7 +176,7 @@
   "researchPage": {
     "kicker": "Research",
     "title": "Research",
-    "desc": "Research on addiction. The first part lists checked papers by type of addiction; the second lists newly published studies with publication details and summaries.",
+    "desc": "Research on addiction. In order: checked papers by type of addiction, introductory material on addiction, and newly published studies with publication details and summaries.",
     "searchPlaceholder": "Search: title, authors, keywords",
     "basis": {
       "gate": "Addiction research",
@@ -229,7 +230,9 @@
     "colMinistry": "Ministry in charge",
     "colAgency": "Implementing agency",
     "more": "More on policy →",
-    "footnote": "With separate legal mandates and data systems, even information sharing is impossible — and no integrated system exists to support a single adolescent continuously from initial counseling through treatment and aftercare."
+    "footnote": "With separate legal mandates and data systems, even information sharing is impossible — and no integrated system exists to support a single adolescent continuously from initial counseling through treatment and aftercare.",
+    "sourceLabel": "Source",
+    "sourceName": "Maeil Business Newspaper, 2025-10-13"
   },
   "home": {
     "mapStudies": "{count} studies",
@@ -291,7 +294,7 @@
   },
   "homeV3": {
     "title": "Addiction trends in Korea (last 10 years)",
-    "lead": "Addiction is not an individual moral failure but a structural risk signal for society as a whole. Each type is drawn from one representative national indicator, exactly as published.",
+    "lead": "Each type is drawn from one representative national indicator, exactly as published.",
     "heroMeta": "{points} values · {from}–{to}",
     "heroRatio": "{lastYear} · {ratio}× the {firstYear} value of {firstValue}{unit}",
     "heroMax": "{period} · {value}{unit} peak",

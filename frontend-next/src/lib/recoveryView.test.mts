@@ -64,3 +64,15 @@ test('no observatory wording and no unsourced quotation in the screen text (SOC-
     assert.deepEqual(text.match(/\\"[^"]{6,}\\"|“[^”]{6,}”/g), null, f);
   }
 });
+
+test('the slogan lives only in the header text, and the agency note carries its source (SOC-ADDICT-15)', () => {
+  const read = (f: string) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
+  const ko = '중독은 개인의 도덕적 실패가 아니라 사회 전체의 구조적 위험 신호입니다.';
+  assert.equal(JSON.parse(read('messages/ko.json')).nav.slogan, ko);
+  for (const f of ['messages/ko.json', 'messages/preview/ko.json']) {
+    assert.equal(read(f).includes('도덕 실패'), false, f);
+    assert.equal(read(f).split(ko).length - 1, f === 'messages/ko.json' ? 1 : 0, f);
+  }
+  assert.match(read('src/components/SiteHeader.tsx'), /site-slogan/);
+  assert.match(read('src/data/ministry-map.ts'), /MINISTRY_NOTE_SOURCE = 'https:\/\/www\.mk\.co\.kr\//);
+});

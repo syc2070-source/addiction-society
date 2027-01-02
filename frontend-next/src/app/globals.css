@@ -222,6 +222,23 @@ a {
 
 /* ── 공용 레이아웃 (헤더·푸터) ── */
 
+/* 쪽 안의 자리로 뛸 때 고정된 머리에 가리지 않게 — 머리 높이(넓은 화면 120 · 그 아래 최대 172)보다 조금 크게 */
+html {
+  scroll-padding-top: 132px;
+}
+
+@media (max-width: 1279px) {
+  html {
+    scroll-padding-top: 184px;
+  }
+}
+
+@media (max-width: 859px) {
+  html {
+    scroll-padding-top: 166px;
+  }
+}
+
 .site-header {
   border-bottom: 1px solid var(--border);
   background: var(--bg); /* 비치지 않게 — 아래로 지나가는 파란 칸이 띠로 비쳤다(SOC-ADDICT-4 ■1) */
@@ -255,6 +272,45 @@ a {
   display: block;
   height: 64px;
   width: auto;
+}
+
+/* 슬로건 — 로고 오른쪽 한 줄. 자리가 모자라면 로고 아래로 내려간다 (SOC-ADDICT-15 ■1) */
+.site-slogan {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding-left: var(--space-1);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+@media (max-width: 1099px) {
+  .site-top {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .site-slogan {
+    order: 1;
+    flex-basis: 100%;
+    padding-left: 0;
+  }
+}
+
+/* 영어 글은 더 길다 */
+@media (max-width: 1279px) {
+  :lang(en) .site-top {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  :lang(en) .site-slogan {
+    order: 1;
+    flex-basis: 100%;
+    padding-left: 0;
+  }
 }
 
 .site-tools {
@@ -368,6 +424,19 @@ a {
     gap: 0;
   }
 
+  .site-top,
+  :lang(en) .site-top {
+    flex-wrap: nowrap;
+    row-gap: 0;
+  }
+
+  .site-slogan,
+  :lang(en) .site-slogan {
+    order: 0;
+    flex: none;
+    margin-top: 4px;
+  }
+
   .site-menu {
     margin: 0;
     padding: 0;
@@ -412,8 +481,8 @@ a {
     top: 100%;
     left: 0;
     right: 0;
-    max-height: calc(100vh - 120px);
-    max-height: calc(100dvh - 120px);
+    max-height: calc(100vh - 168px);
+    max-height: calc(100dvh - 168px);
     overflow-y: auto;
     padding: var(--space-1) var(--gutter) var(--space-3);
     background: var(--bg);
@@ -1035,6 +1104,13 @@ body:has(.page-boxes) .content-plate {
   color: var(--accent-text-soft);
   background: var(--accent-soft);
   border-color: #e0c3a8;
+}
+
+@media (max-width: 599px) {
+  .site-slogan {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
 }
 
 /* ── 좁은 화면의 누름 자리 (SOC-ADDICT-7 ■4) ──

@@ -22,7 +22,7 @@ import {
 import { dayText, isProvisional, timeText, withoutShown } from '@/lib/asOf';
 import { yearAges } from '@/lib/observationText';
 import { loadAddedCards, newCardsOfType } from '@/lib/newCards';
-import { MINISTRY_MAP } from '@/data/ministry-map';
+import { MINISTRY_MAP, MINISTRY_NOTE_SOURCE } from '@/data/ministry-map';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 import { pickTodaysNumber } from '@/lib/todayNumber';
 import {
@@ -679,6 +679,12 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
           </table>
         </div>
         <p className={v.footnote}>{t('ministry.footnote')}</p>
+        <p className={v.footnote} data-ministry-source>
+          {t('ministry.sourceLabel')} ·{' '}
+          <a href={MINISTRY_NOTE_SOURCE} target="_blank" rel="noopener noreferrer" className={v.link}>
+            {t('ministry.sourceName')}
+          </a>
+        </p>
         {/* SOC-R24 ■4: 이 표에서 정책 쪽으로(표 · 각주는 그대로) */}
         {pageOpens(standingSections()) && (
           <p className={v.more}>

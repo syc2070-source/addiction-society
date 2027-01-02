@@ -8,6 +8,9 @@ export interface MinistryRow {
   agency: { ko: string; en: string };
 }
 
+/** 표 아래 글(ministry.footnote)의 출처 — 매일경제 2025-10-13 보도(SOC-ADDICT-15 ■2) */
+export const MINISTRY_NOTE_SOURCE = 'https://www.mk.co.kr/news/it/11440355';
+
 export const MINISTRY_MAP: MinistryRow[] = [
   {
     type: { ko: '알코올·마약(치료)', en: 'Alcohol & drugs (treatment)' },

@@ -7,7 +7,7 @@ import { pageOpens, standingSections } from '@/lib/policyMap';
 
 /**
  * 공용 머리 두 줄 (SOC-ADDICT-12 ■1).
- * 윗줄 = 로고 그림(국 · 영문이 함께 든 그대로 · SOC-ADDICT-13 ■1) | 관리자 · 언어 · 중독뉴스. 아랫줄 = 차림표(데이터 · 분석 · 자료실 · 회복자원).
+ * 윗줄 = 로고 그림(국 · 영문이 함께 든 그대로 · SOC-ADDICT-13 ■1) · 슬로건(오너의 글 · SOC-ADDICT-15 ■1) | 관리자 · 언어 · 중독뉴스. 아랫줄 = 차림표(데이터 · 분석 · 자료실 · 회복자원).
  */
 export default async function SiteHeader() {
   const t = await getTranslations('nav');
@@ -28,6 +28,7 @@ export default async function SiteHeader() {
               priority
             />
           </Link>
+          <p className="site-slogan">{t('slogan')}</p>
           <div className="site-tools">
             <Link href="/admin" locale="ko" className="site-tool" prefetch={false} rel="nofollow">
               {t('admin')}

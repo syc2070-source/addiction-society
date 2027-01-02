@@ -19,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'researchPage' });
-  return { title: t('title'), ...selfMeta(locale, '/research') };
+  return { title: t('title'), description: t('desc'), ...selfMeta(locale, '/research') };
 }
 
 export default async function ResearchPage({

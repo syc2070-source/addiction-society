@@ -2,7 +2,7 @@
   "homeV3": {
     "metaTitle": "홈 v3 미리보기 (견본 A)",
     "title": "한국의 중독 추이(최근 10년)",
-    "lead": "중독은 개인의 도덕 실패가 아니라 사회 전체의 구조적 위험 신호입니다. 유형마다 대표 국가 지표 하나를 발표된 값 그대로 그렸습니다.",
+    "lead": "유형마다 대표 국가 지표 하나를 발표된 값 그대로 그렸습니다.",
     "heroMeta": "값 {points}개 · {from}~{to}",
     "heroRatio": "{lastYear}년 · {firstYear}년 {firstValue}{unit}의 {ratio}배",
     "heroMax": "{period} · {value}{unit} 최대",

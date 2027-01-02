@@ -2,7 +2,7 @@
   "homeV3": {
     "metaTitle": "Home v3 preview (layout A)",
     "title": "Addiction trends in Korea (last 10 years)",
-    "lead": "Addiction is not an individual moral failure but a structural risk signal for society as a whole. Each type is drawn from one representative national indicator, exactly as published.",
+    "lead": "Each type is drawn from one representative national indicator, exactly as published.",
     "heroMeta": "{points} values · {from}–{to}",
     "heroRatio": "{lastYear} · {ratio}× the {firstYear} value of {firstValue}{unit}",
     "heroMax": "{period} · {value}{unit} peak",
