@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
-/** 분석실 결과물 하단 명기 (블루프린트 제6장: "Powered by statory") */
+/** 중독사회론의 글 하단 명기 (블루프린트 제6장: "Powered by statory") */
 export default async function PoweredByStatory() {
   const t = await getTranslations('labPage');
   return (

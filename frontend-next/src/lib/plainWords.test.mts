@@ -18,7 +18,7 @@ export const WORK_WORDS: Array<[string, RegExp]> = [
   ['곳간', /곳간/],
   ['겹', /(?<![가-힣])겹(?![치쳐친칠])|[가-힣] 겹(?![치쳐친칠])/],
   ['서류철', /서류철/],
-  ['쪽', /(?<!오른|왼|위|아래|앞|뒤|양|한|이|그|저|어느 |안|바깥|동|서|남|북)쪽/],
+  ['쪽', /(?<!\d|\$1|오른|왼|위|아래|앞|뒤|양|한|이|그|저|어느 |안|바깥|동|서|남|북)쪽/],
   ['글쇠', /글쇠/],
   ['실린 값', /실린 값/],
   ['내보내기', /내보내기|내보낸|내보냄/],
@@ -85,7 +85,7 @@ test('plain words: the counter itself catches each word and lets direction words
   assert.deepEqual(hit('분야와 겹으로 나눈'), ['겹']);
   assert.deepEqual(hit('겹 3'), ['겹']);
   assert.deepEqual(hit('나라 쪽으로 갑니다'), ['쪽']);
-  assert.deepEqual(hit('36쪽'), ['쪽']);
+  assert.deepEqual(hit('36쪽'), []); // 보고서의 쪽 번호(SOC-ADDICT-11 ■5)
   assert.deepEqual(hit('화살표 글쇠'), ['글쇠']);
   assert.deepEqual(hit('나라마다 실린 값 그대로'), ['실린 값']);
   assert.deepEqual(hit('내보낸 날짜'), ['내보내기']);

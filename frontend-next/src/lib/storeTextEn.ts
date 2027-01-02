@@ -103,3 +103,13 @@ export function storeTextEn(table: StoreTextTable, code: string, ko: string | nu
 
 /** 범위 글의 영어에는 「일부만 잰 값」 머리말이 없다(화면의 표시가 그 말을 적는다) */
 export const isPartial = (ko: string | null): boolean => !!ko && PARTIAL.test(ko);
+
+/** 자료에 원래 이름만 적힌 기관의 영어 이름 — 기관이 정한 영어 이름을 찾지 못해 뜻을 그대로 옮겼다(SOC-ADDICT-11 ■5) */
+const AGENCY_EN: ReadonlyArray<[own: string, short: string, en: string]> = [
+  ['Gemeinsame Glücksspielbehörde der Länder', 'GGL', 'Joint Gambling Authority of the Federal States'],
+  ['Superintendencia de Casinos de Juego', 'SCJ', 'Superintendency of Casinos'],
+];
+
+/** 「원래 이름 (약칭)」 → 「영어 이름 (원래 이름, 약칭)」. 이미 영어 이름이 붙은 글은 그대로 */
+export const withAgencyEn = (label: string): string =>
+  AGENCY_EN.reduce((s, [own, short, en]) => s.replace(`${own} (${short})`, `${en} (${own}, ${short})`), label);

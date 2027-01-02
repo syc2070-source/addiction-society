@@ -54,6 +54,7 @@ import { GLOBE_POINTS_URL, GLOBE_SHAPES_URL, globeModel } from '../../countries/
 import HeroBoard, { type SeriesPanel } from './HeroBoard';
 import StatorySection from './StatorySection';
 import NewCardsList from './NewCardsList';
+import BookBand from './BookBand';
 import ReleaseNote from '@/components/ReleaseNote';
 import { serifKr } from './serifFont';
 import d from './v3.module.css';
@@ -422,6 +423,9 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
           </div>
         </section>
       )}
+
+      {/* 책 띠 — 지구본 바로 아래(SOC-ADDICT-11 ■3). 파일에 든 글만 쓰므로 다시 구워도 그대로 선다 */}
+      <BookBand locale={l} />
 
       {/* ① 한국 10년 — 지구본이 있으면 둘째 구간(제목은 h2), 없으면 맨 위(h1) */}
       <section className={`${v.section} ${v.tone0}`} aria-labelledby="v3-title">

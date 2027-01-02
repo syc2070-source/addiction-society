@@ -57,3 +57,12 @@ export function corrections(
       };
     });
 }
+
+/** 단서 글의 「p.13」 · 「n=3,045」 → 「13쪽」 · 「응답자 3,045명」 (SOC-ADDICT-11 ■5). 「 」 안은 원문을 옮긴 글이라 그대로 둔다. 영어 글은 바꾸지 않는다. */
+export const plainNoteKo = (note: string): string =>
+  note
+    .split(/(「[^」]*」)/)
+    .map((s) =>
+      s.startsWith('「') ? s : s.replace(/\bp\.\s?(\d+)/g, '$1쪽').replace(/\b[nN]\s?=\s?([\d,]*\d)/g, '응답자 $1명'),
+    )
+    .join('');

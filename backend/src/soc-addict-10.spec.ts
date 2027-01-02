@@ -14,6 +14,7 @@ import {
   PLAIN_METHOD,
   PLAIN_NOTE,
 } from './migrations/1789400000001-GameAgesAndPlainNotes';
+import { GAME_READING_NOTE } from './migrations/1789500000000-GameReadingNote';
 import { DAILY_STEPS, NEWS_STEPS } from './scheduler/daily-jobs.scheduler';
 
 const sources = (dir: string): string[] =>
@@ -101,8 +102,10 @@ describe('게임 이용률 (■2)', () => {
       breakYears: i.breakYears,
       nameKo: i.nameKo,
       nameEn: i.nameEn,
-      methodNote: i.methodNote,
+      // 읽는 법 글은 SOC-ADDICT-11 이 다시 다듬었다
+      methodNote: GAME_2024.methodNote,
     }).toEqual(GAME_2024);
+    expect(i.methodNote).toBe(GAME_READING_NOTE);
     expect(i.breakYears).toEqual([2023, 2024]);
   });
 

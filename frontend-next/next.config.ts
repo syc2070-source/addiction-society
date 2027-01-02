@@ -4,7 +4,19 @@ import createNextIntlPlugin from "next-intl/plugin";
 // next-intl 요청 설정(src/i18n/request.ts)을 빌드에 연결
 const withNextIntl = createNextIntlPlugin();
 
+/** 책으로 갈아 끼운 옛 글 「중독의 과거와 미래」의 주소(SOC-ADDICT-11 ■2) */
+const OLD_ESSAY = "/lab/b1000002-0002-4002-8002-000000000002";
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: `${OLD_ESSAY}/:rest*`, destination: "/book", permanent: true },
+      { source: `/ko${OLD_ESSAY}/:rest*`, destination: "/book", permanent: true },
+      { source: `/en${OLD_ESSAY}/:rest*`, destination: "/en/book", permanent: true },
+      // 책 본문은 한국어뿐이다 — 영어 주소는 영어 책 첫 화면으로
+      { source: "/en/book/:slug", destination: "/en/book", permanent: false },
+    ];
+  },
   // SOC-R20 ■5: Statory 카드 묶음(파일 운반)을 요청 때 다시 그리는 쪽(ISR)에도 싣는다 — 이 폴더의 json 만
   outputFileTracingIncludes: {
     "/*": ["./data/statory/*.json"],

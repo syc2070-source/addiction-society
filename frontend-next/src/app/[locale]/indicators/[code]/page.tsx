@@ -6,6 +6,7 @@ import { fetchIndicator, fetchReleases, type Observation } from '@/lib/api';
 import ReleaseNote from '@/components/ReleaseNote';
 import { isProvisional, monthName } from '@/lib/asOf';
 import { corrections, isCorrected, yearAges } from '@/lib/observationText';
+import { changeCells } from '@/lib/changeColumn';
 import { seriesBreakYears, splitAtBreaks } from '@/lib/seriesBreaks';
 import {
   definitionLabel,
@@ -154,6 +155,26 @@ export default async function IndicatorDetailPage({
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(o);
   }
+
+  // 「앞 해 대비」 — 한국어의 「명」만 수에 붙이고 나머지 단위는 띄운다
+  const unitText = indicator?.unit ? unitLabel(indicator.unit, l) : '';
+  const changes = changeCells(
+    observations,
+    indicator?.breakYears,
+    indicator?.unit,
+    unitText && (unitText === '명' ? unitText : ` ${unitText}`),
+  );
+  const changeCell = (o: Observation) => {
+    const c = changes.get(o.id);
+    if (!c || c.kind === 'none') return null;
+    if (c.kind === 'break') return <small className="cell-small">{t('notCompared')}</small>;
+    return (
+      <>
+        {c.text}
+        {c.from && <small className="cell-small">{t('changeFrom', { period: c.from })}</small>}
+      </>
+    );
+  };
 
   const hasTrend = totalSeries.length >= 2;
   // 회차마다 조사대상(note)이 다르면 추이 비교에 주의가 필요하다(AS-PDF-RUN).
@@ -332,6 +353,7 @@ export default async function IndicatorDetailPage({
                         <th>{t('colPeriod')}</th>
                         <th>{t('colGroup')}</th>
                         <th>{t('colValue')}</th>
+                        <th>{t('colChange')}</th>
                         <th>{t('colNote')}</th>
                         <th>{t('colSource')}</th>
                       </tr>
@@ -352,6 +374,7 @@ export default async function IndicatorDetailPage({
                               : ''}
                             {beside(o)}
                           </td>
+                          <td className="cell-change" data-change={o.period}>{changeCell(o)}</td>
                           <td className="cell-note">
                             {observationNoteLabel(indicator.code, o, l)}
                           </td>

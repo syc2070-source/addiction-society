@@ -3,6 +3,7 @@ import { evidenceTopics } from '@/lib/evidenceMap';
 import { loadStatoryExport, typesWithCards } from '@/lib/statoryEvidence';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 import { loadStoreIndex } from '@/lib/addictStore';
+import { BOOK, BOOK_PAGES, bookHref } from '@/lib/book';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
@@ -14,6 +15,8 @@ const PATHS = [
   '/indicators',
   '/timeline',
   '/lab',
+  // 책 첫 화면(한국어 · 영어) — 본문 아홉은 한국어뿐이라 아래에서 따로 넣는다(SOC-ADDICT-11)
+  '/book',
   '/policy',
   '/research',
   '/recovery',
@@ -37,7 +40,13 @@ function evidenceTypePaths(): string[] {
 
 /** sitemap.xml — ko(무접두사)·en 쌍 + hreflang alternate */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PATHS.map((p) => ({
+  const chapters: MetadataRoute.Sitemap = BOOK_PAGES.map((p) => ({
+    url: `${SITE_URL}${bookHref(p.slug)}`,
+    lastModified: BOOK.date,
+    changeFrequency: 'yearly',
+    priority: 0.7,
+  }));
+  const pages: MetadataRoute.Sitemap = PATHS.map((p) => ({
     url: `${SITE_URL}${p || '/'}`,
     lastModified: new Date(),
     changeFrequency: 'daily',
@@ -49,4 +58,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
   }));
+  return [...pages, ...chapters];
 }

@@ -638,3 +638,72 @@
   line-height: 1.5;
   color: var(--blue-text);
 }
+
+/* ── 책 띠 (SOC-ADDICT-11 ■3) ── */
+
+.bookBand {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.bookBand .title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.bookSubtitle {
+  font-size: 1.125rem;
+  color: var(--blue-text);
+  word-break: keep-all;
+}
+
+.bookBy {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  color: var(--blue-muted);
+}
+
+.bookActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.bookButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-link);
+  color: var(--blue-on-link);
+  font-weight: var(--fw-medium);
+}
+
+.bookChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-2);
+  list-style: none;
+}
+
+/* 좁은 화면에서는 한 줄로 두고 옆으로 민다 — 칸의 오른끝까지 이어져 더 있음이 보인다 */
+@media (max-width: 859px) {
+  .bookChips {
+    flex-wrap: nowrap;
+    margin-right: calc(-1 * var(--space-2));
+    padding-right: var(--space-2);
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue-line-2) transparent;
+  }
+
+  .bookChips li {
+    flex: none;
+  }
+}

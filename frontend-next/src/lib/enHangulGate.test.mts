@@ -91,7 +91,6 @@ function dynamicPaths(): string[] {
         }).indicators.map((i) => i.code),
     );
   const labIds = [
-    'b1000002-0002-4002-8002-000000000002',
     'b1000001-0001-4001-8001-000000000001',
   ];
   return [
@@ -107,7 +106,9 @@ function dynamicPaths(): string[] {
     ...[1, 2, 3, 4].map((p) => `/en/recovery?page=${p}`),
     '/en/research',
     '/en/sources',
+    '/en/lab',
     ...labIds.map((id) => `/en/lab/${id}`),
+    '/en/book',
     // SOC-ADDICT-1 ■3: 나라 목록 · 나라 쪽(한국은 곳간 파일이 없을 때도 근거 카드로 선다)
     '/en/countries',
     '/en/countries/KOR',

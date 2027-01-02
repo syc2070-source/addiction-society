@@ -21,7 +21,7 @@ import { isStatusGap, legalStatusNote, statusGap } from '@/lib/legalStatusNote';
 import { selfAlternates } from '@/lib/pageMeta';
 import { TILE_TYPES, loadStatoryExport } from '@/lib/statoryEvidence';
 import { middleDots, scopeFull } from '@/lib/storeText';
-import { storeTextEn } from '@/lib/storeTextEn';
+import { storeTextEn, withAgencyEn } from '@/lib/storeTextEn';
 import { storeTextTable } from '@/lib/storeTextTable';
 import styles from '../countries.module.css';
 import CountryNews, { countryNews } from './CountryNews';
@@ -99,7 +99,8 @@ export default async function CountryPage({ params }: { params: Promise<Params> 
   const own = (i: StoreIndicator, s: string | null) => (locale === 'ko' ? s : storeTextEn(storeTextTable(), i.code, s));
 
   const sourceCell = (i: StoreIndicator) => {
-    const label = own(i, i.source);
+    const named = own(i, i.source);
+    const label = named && locale !== 'ko' ? withAgencyEn(named) : named;
     const text = (label && middleDots(label)) ?? (i.source ? t('koreanTag') : null);
     if (i.source_url) {
       return (

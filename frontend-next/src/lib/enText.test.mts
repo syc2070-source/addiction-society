@@ -24,6 +24,7 @@ import {
   recoveryNameLabel,
   reportTitleLabel,
 } from './enLabels.ts';
+import { plainNoteKo } from './observationText.ts';
 import { BROADCAST_NAMES_EN } from './broadcastNamesEn.ts';
 import {
   DEFINITION_EN,
@@ -72,7 +73,7 @@ test('all 11 indicators have English definition and reading note; ko unchanged',
     assert.ok(definitionLabel(i, 'en').length > 40, i.code);
     assert.doesNotMatch(methodNoteLabel(i, 'en'), HANGUL, i.code);
     assert.equal(definitionLabel(i, 'ko'), i.definitionKo);
-    assert.equal(methodNoteLabel(i, 'ko'), i.methodNote ?? '');
+    assert.equal(methodNoteLabel(i, 'ko'), plainNoteKo(i.methodNote ?? ''));
   }
   // 10-19 /en/indicators 실측 첫 줄
   assert.match(

@@ -613,13 +613,27 @@ body:has(.page-boxes) .content-plate {
   padding: 2px 0;
 }
 
-.cell-note {
+.data-table td.cell-note {
+  white-space: normal; /* 긴 참고 글이 출처 칸을 덮지 않게 */
+  min-width: 18em;
   font-size: var(--fs-caption);
   color: var(--text-muted);
-  max-width: 22em;
+  max-width: 30em;
 }
 
-/* 분석실 Powered by statory */
+/* 「앞 해 대비」 칸 */
+.cell-change {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-small {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* 중독사회론 글의 Powered by statory */
 .powered-by {
   margin-top: var(--space-5);
   padding-top: var(--space-2);
@@ -632,7 +646,7 @@ body:has(.page-boxes) .content-plate {
   color: var(--link);
 }
 
-/* 분석실 상세 섹션 */
+/* 글 · 지표 상세 섹션 */
 .report-section {
   margin-top: var(--space-4);
 }

@@ -3,14 +3,14 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { AppLocale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { fetchReports, type Report } from '@/lib/api';
-import PoweredByStatory from '@/components/PoweredByStatory';
 import { labSummaryLabel, reportTitleLabel } from '@/lib/enLabels';
 import { selfAlternates } from '@/lib/pageMeta';
+import { BOOK, OLD_ESSAY_ID, bookHref } from '@/lib/book';
 import PageKicker from '@/components/PageKicker';
 
 /**
- * 분석실 (/lab) — statory 프록시(GET /api/reports) 결과물의 전시장.
- * 최소 개설: 목록 카드만. 자동 시리즈(P5)는 이번 범위 아님.
+ * 중독사회론 (/lab) — 책 「위험사회에서 중독사회로」와 글(GET /api/reports)의 목록 (SOC-ADDICT-11 ■2).
+ * 옛 글 「중독의 과거와 미래」는 책으로 갈아 끼워 목록에서 뺀다(자료는 남아 있다 · 주소는 next.config 가 책으로 넘긴다).
  */
 
 export async function generateMetadata({
@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'labPage' });
-  return { title: t('title'), alternates: selfAlternates(locale, '/lab') };
+  return { title: t('title'), description: t('desc'), alternates: selfAlternates(locale, '/lab') };
 }
 
 export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
@@ -33,6 +33,8 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
   const result = await fetchReports();
 
   const title = (r: Report) => reportTitleLabel(r, l);
+  const essays = result?.items.filter((r) => r.id !== OLD_ESSAY_ID) ?? [];
+  const en = l === 'en';
 
   return (
     <main className="page-container page-boxes">
@@ -42,13 +44,18 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
         <p className="page-desc">{t('desc')}</p>
       </div>
 
-      {!result ? (
-        <p className="status-note">{tc('unavailable')}</p>
-      ) : result.items.length === 0 ? (
-        <p className="status-note">{tc('collecting')}</p>
-      ) : (
-        <div className="list-grid">
-          {result.items.map((r) => (
+      <div className="list-grid">
+        <Link href={bookHref()} className="list-item">
+          <div className="list-item-meta">
+            <span className="tag">{BOOK.date}</span>
+            <span className="tag">{en ? BOOK.authorEn : BOOK.author}</span>
+          </div>
+          <h3 className="list-item-title">
+            {en ? `${BOOK.titleEn}: ${BOOK.subtitleEn}` : `${BOOK.title}: ${BOOK.subtitle}`}
+          </h3>
+          <p className="list-item-desc">{en ? BOOK.introEn : BOOK.intro}</p>
+        </Link>
+          {essays.map((r) => (
             <Link
               key={r.id}
               href={`/lab/${r.id}`}
@@ -70,10 +77,10 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
               )}
             </Link>
           ))}
-        </div>
-      )}
+      </div>
 
-      <PoweredByStatory />
+      {!result && <p className="status-note">{tc('unavailable')}</p>}
+
     </main>
   );
 }

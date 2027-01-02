@@ -11,7 +11,7 @@ import {
 } from '@/lib/enLabels';
 import { selfAlternates } from '@/lib/pageMeta';
 
-/** 분석실 상세 — sections_json(텍스트 섹션) 단순 렌더 */
+/** 중독사회론의 글 하나 — sections_json(텍스트 섹션) 단순 렌더 */
 
 export async function generateMetadata({
   params,

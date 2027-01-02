@@ -22,7 +22,7 @@ import {
 } from './enIndicators.ts';
 import { BROADCAST_NAMES_EN } from './broadcastNamesEn.ts';
 import { romanizeAddress } from './romanize.ts';
-import { isCorrected } from './observationText.ts';
+import { isCorrected, plainNoteKo } from './observationText.ts';
 import type { ObservationRevision } from './api';
 
 const HANGUL = /[가-힣ㄱ-ㆎ]/;
@@ -87,7 +87,7 @@ export function definitionLabel(ind: IndicatorText, locale: string): string {
 
 /** 이 지표 읽는 법(methodNote) */
 export function methodNoteLabel(ind: IndicatorText, locale: string): string {
-  if (locale !== 'en') return ind.methodNote ?? '';
+  if (locale !== 'en') return plainNoteKo(ind.methodNote ?? '');
   return METHOD_NOTE_EN[ind.code] ?? englishOnly(ind.methodNote);
 }
 
@@ -97,7 +97,7 @@ export function observationNoteLabel(
   obs: { period: string; note?: string | null; revisions?: ObservationRevision[] | null },
   locale: string,
 ): string {
-  if (locale !== 'en') return obs.note ?? '';
+  if (locale !== 'en') return plainNoteKo(obs.note ?? '');
   if (!obs.note) return '';
   // 고친 값의 단서는 새 글이라, 영어 표가 그 새 글에 맞춰진 것으로 적혀 있고 지금 글이 그것일 때만 표를 쓴다
   const fixed = CORRECTED_NOTE_EN[code]?.[obs.period];
