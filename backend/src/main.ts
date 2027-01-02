@@ -1,6 +1,14 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { JwtService } from '@nestjs/jwt';
+import {
+  json,
+  raw,
+  type NextFunction,
+  type Request,
+  type Response,
+} from 'express';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -38,6 +46,29 @@ async function bootstrap() {
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
+
+  // 글 저장은 본문이 길다(한 장 30만 자 · 그림 · PDF) — 이 길만 크게 받되, 로그인한 요청일 때만 읽는다(SOC-ADDICT-12 ■4)
+  const jwt = app.get(JwtService, { strict: false });
+  const bigJson = json({ limit: '12mb' });
+  const bigRaw = raw({ type: ['image/*', 'application/pdf'], limit: '60mb' });
+  app.use(
+    '/api/admin/writings',
+    (req: Request, res: Response, next: NextFunction) => {
+      // 사전 확인(OPTIONS)은 위 CORS 가 이미 답했다
+      try {
+        jwt.verify((req.headers.authorization ?? '').replace(/^Bearer /, ''));
+        next();
+      } catch {
+        res
+          .status(401)
+          .json({ statusCode: 401, message: '로그인이 필요합니다.' });
+      }
+    },
+    // 이름 없는 함수로 감싼다 — Nest 는 jsonParser 라는 이름이 이미 있으면 다른 모든 길의 본문 읽기를 달지 않는다
+    (req: Request, res: Response, next: NextFunction) =>
+      bigJson(req, res, next),
+    (req: Request, res: Response, next: NextFunction) => bigRaw(req, res, next),
+  );
 
   app.useGlobalPipes(
     new ValidationPipe({

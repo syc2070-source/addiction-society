@@ -3,6 +3,8 @@ export enum UserRole {
   USER = 'user',
   VIEWER = 'viewer',
   ADMIN = 'admin',
+  /** 시험용 계정 — 시험용 글만 고칠 수 있다(SOC-ADDICT-12) */
+  TRIAL = 'trial',
 }
 
 // 도메인 코드 (D0~D3)

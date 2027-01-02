@@ -30,3 +30,6 @@ Thumbs.db
 
 # Claude Code 개인 설정 (커밋 금지)
 .claude/
+
+# 오너에게만 주는 파일(한 번 쓰는 주소 등) — 커밋 금지
+.local/

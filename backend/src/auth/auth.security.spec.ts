@@ -8,6 +8,8 @@ import { UserRole } from '../common/enums';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { User } from './entities/user.entity';
+import { AdminSetupToken } from './entities/admin-setup-token.entity';
+import { LoginLimiter } from './login-limiter';
 
 describe('public registration security boundary', () => {
   let app: INestApplication;
@@ -27,6 +29,8 @@ describe('public registration security boundary', () => {
       controllers: [AuthController],
       providers: [
         AuthService,
+        LoginLimiter,
+        { provide: getRepositoryToken(AdminSetupToken), useValue: {} },
         {
           provide: getRepositoryToken(User),
           useValue: userRepository,

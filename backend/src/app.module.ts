@@ -28,6 +28,18 @@ import { JobRun } from './scheduler/entities/job-run.entity';
 import { EcoInboxItem } from './evidence/entities/eco-inbox.entity';
 import { NewsSnapshot } from './news/entities/news-snapshot.entity';
 import { WatchFailure } from './sources/entities/watch-failure.entity';
+import {
+  WritingImage,
+  WritingPdf,
+  WritingVersion,
+} from './writings/writings.entities';
+import { AdminSetupToken } from './auth/entities/admin-setup-token.entity';
+import {
+  PolicyUpdate,
+  PolicyWatchState,
+} from './policy-updates/policy-updates.entities';
+import { WritingsModule } from './writings/writings.module';
+import { PolicyUpdatesModule } from './policy-updates/policy-updates.module';
 import { EvidenceModule } from './evidence/evidence.module';
 import { validateJwtEnvironment } from './auth/jwt.config';
 import { HealthController } from './health.controller';
@@ -71,6 +83,12 @@ import { HealthController } from './health.controller';
           EcoInboxItem,
           NewsSnapshot,
           WatchFailure,
+          WritingVersion,
+          WritingImage,
+          WritingPdf,
+          AdminSetupToken,
+          PolicyUpdate,
+          PolicyWatchState,
         ],
         // 스키마 변경은 오직 마이그레이션으로만. DB_SYNCHRONIZE='true'를 명시한
         // 경우에만 켜짐(기본 false). 운영에서는 절대 금지(테이블 파괴 위험).
@@ -96,6 +114,8 @@ import { HealthController } from './health.controller';
     NewsModule,
     IndicatorsModule,
     EvidenceModule,
+    WritingsModule,
+    PolicyUpdatesModule,
   ],
   controllers: [HealthController],
 })

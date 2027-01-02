@@ -46,11 +46,10 @@ function srcEntityFiles(dir: string): string[] {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
     if (e.isDirectory()) found.push(...srcEntityFiles(p));
-    else if (
-      e.name.endsWith('.entity.ts') &&
-      readFileSync(p, 'utf8').includes('@Entity(')
-    ) {
-      found.push(p);
+    else if (/\.entit(?:y|ies)\.ts$/.test(e.name)) {
+      // 한 파일에 둘 이상일 수 있다 — 표마다 하나로 센다
+      const n = readFileSync(p, 'utf8').match(/^@Entity\(/gm)?.length ?? 0;
+      found.push(...Array.from({ length: n }, () => p));
     }
   }
   return found;

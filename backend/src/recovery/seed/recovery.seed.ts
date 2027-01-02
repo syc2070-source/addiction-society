@@ -53,6 +53,11 @@ async function run() {
       phone: row.phone ?? undefined,
       website: row.website ?? undefined,
       sourceUrl: row.sourceUrl,
+      kind: row.sourceUrl.includes('mohw.go.kr')
+        ? 'addiction_center'
+        : 'smart_rest_center',
+      // 두 목록과 한 줄씩 맞추어 본 날(SOC-ADDICT-12 ■6)
+      checkedOn: '2027-01-02',
       region: 'KR' as RecoveryResource['region'],
       // 공공 공식 목록 출처이므로 인증 표시. 연 1회 재크롤링으로 갱신(블루프린트 P6)
       isVerified: true,

@@ -12,6 +12,8 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import request from 'supertest';
 import { AuthService } from '../auth/auth.service';
 import { User } from '../auth/entities/user.entity';
+import { AdminSetupToken } from '../auth/entities/admin-setup-token.entity';
+import { LoginLimiter } from '../auth/login-limiter';
 import { JwtStrategy } from '../auth/jwt.strategy';
 import { UserRole } from '../common/enums';
 import { AddResearchReviewColumns1788400000000 } from '../migrations/1788400000000-AddResearchReviewColumns';
@@ -226,6 +228,8 @@ describe('PUT /api/admin/research/:id/review', () => {
             ),
           },
         },
+        LoginLimiter,
+        { provide: getRepositoryToken(AdminSetupToken), useValue: {} },
         { provide: getRepositoryToken(User), useValue: userRepository },
         { provide: ResearchService, useValue: researchService },
       ],

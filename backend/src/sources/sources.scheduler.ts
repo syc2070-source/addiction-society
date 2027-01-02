@@ -1,4 +1,9 @@
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  Optional,
+  type OnApplicationBootstrap,
+} from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -10,6 +15,7 @@ import { SourcesNotifier } from './discord.notifier';
 import { SourceEventsService } from './source-events.service';
 import { ReleaseWatchService } from './release-watch.service';
 import { WatchHealthService } from './watch-health.service';
+import { PolicyUpdatesService } from '../policy-updates/policy-updates.service';
 import { computeNextExpected, monthStartOf } from './next-expected.util';
 import {
   type HashFingerprint,
@@ -128,7 +134,7 @@ export interface ReconcileResult {
  *  - "발표 감시"까지만. 데이터 수집은 M3.
  */
 @Injectable()
-export class SourcesScheduler {
+export class SourcesScheduler implements OnApplicationBootstrap {
   private readonly logger = new Logger(SourcesScheduler.name);
 
   constructor(
@@ -138,7 +144,32 @@ export class SourcesScheduler {
     private readonly events: SourceEventsService,
     @Optional() private readonly releases?: ReleaseWatchService,
     @Optional() private readonly health?: WatchHealthService,
+    @Optional() private readonly policy?: PolicyUpdatesService,
   ) {}
+
+  /** 중독정책 공식 화면의 견줄 값이 하나도 없을 때만(이 기능이 처음 나간 배포 뒤) 한 번 읽어 둔다 */
+  onApplicationBootstrap(): void {
+    if (!process.env.RENDER || process.env.DAILY_JOBS_ENABLED === 'false')
+      return;
+    setTimeout(() => {
+      void this.policy
+        ?.hasBaseline()
+        .then((has) => (has ? undefined : this.watchPolicy()));
+    }, 40_000).unref();
+  }
+
+  /** 중독정책 공식 화면(법 다섯 · 센터 현황) — 바뀐 것만 알린다(SOC-ADDICT-12 ■5) */
+  private async watchPolicy(): Promise<void> {
+    try {
+      await this.policy?.watchPages({
+        notify: (text) => this.notifier.notifyText(text, 'policy'),
+        ok: async (key) => this.health?.ok(key),
+        fail: async (key, label, error) => this.health?.fail(key, label, error),
+      });
+    } catch (e: unknown) {
+      this.logger.error(`[policy] 예외(무시): ${String(e)}`);
+    }
+  }
 
   private sleep(ms: number) {
     return new Promise((r) => setTimeout(r, ms));
@@ -202,6 +233,7 @@ export class SourcesScheduler {
     // 지표가 걸린 조사는 예정일과 무관하게 날마다 「몇 년 결과까지 나왔나」를 읽는다(SOC-ADDICT-8 ■2).
     // 이월보다 먼저 — 여기서 발표를 잡으면 예정일이 그 자리에서 다시 계산된다.
     await this.releases?.runSafe();
+    await this.watchPolicy();
     await this.health?.flush();
     // 감시 후에 이월한다. 순서가 중요: 예정일이 지난 소스야말로 지금 확인해야 할
     // 대상이므로 먼저 감시하고(발간을 잡으면 그 자리에서 재계산됨),
@@ -248,6 +280,12 @@ export class SourcesScheduler {
       await this.health?.flush();
     } catch (e: any) {
       this.logger.error(`[cron:weekly] 최상위 예외(무시): ${e?.message || e}`);
+    }
+    // 중독정책 화면의 갱신 후보 — 관리자 화면에만 보인다(SOC-ADDICT-12 ■5)
+    try {
+      await this.policy?.collectNews();
+    } catch (e: unknown) {
+      this.logger.error(`[cron:weekly] 기사 후보 실패(무시): ${String(e)}`);
     }
   }
 

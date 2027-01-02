@@ -63,7 +63,7 @@ describe('PDF 자동 읽기를 걷어낸 뒤 (■1)', () => {
 
   it('nothing writes a value awaiting review any more', () => {
     expect(code).not.toMatch(
-      /status: 'pending'(?! \} \})|IndicatorPdf|extract-pdf/,
+      /status: 'pending'(?! \} \}| \|)|IndicatorPdf|extract-pdf/,
     );
   });
 

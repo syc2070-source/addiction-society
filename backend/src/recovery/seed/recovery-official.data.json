@@ -1,0 +1,1425 @@
+{
+ "checkedOn": "2027-01-02",
+ "resources": [
+  {
+   "kind": "gambling_center",
+   "name": "중앙센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "서울시 중구 퇴계로 173 남산스퀘어 8층 한국도박문제예방치유원",
+   "city": "서울",
+   "phone": "02-740-9100",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0100&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0100&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "경기북부도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "경기도 고양시 일산서구 일산로 684 희망빌딩 4층",
+   "city": "경기",
+   "phone": "031-919-0814",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0300&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0300&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "경기남부도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "경기도 수원시 팔달구 효원로 119 청궁빌딩 6층",
+   "city": "경기",
+   "phone": "031-243-8280",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0400&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0400&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "인천도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "인천광역시 남동구 예술로 206 중앙프라자 A동 901호 인천센터",
+   "city": "인천",
+   "phone": "032-438-6565",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0500&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0500&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "강원도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "강원특별자치도 원주시 혁신로19, (H타워) 2층 203호",
+   "city": "강원",
+   "phone": "033-813-1336",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0600&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0600&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "대전충남도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "대전광역시 서구 둔산서로 15 새천년빌딩 6층",
+   "city": "대전",
+   "phone": "042-867-0075",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0700&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0700&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "대구도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "대구광역시 중구 달성로 37 계성빌딩 5층 507호",
+   "city": "대구",
+   "phone": "053-256-1336",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0800&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0800&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "경남도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "경상남도 창원시 성산구 비음로4번길 36 법우빌딩 4층",
+   "city": "경남",
+   "phone": "055-264-7082",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0900&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=0900&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "광주도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "전남광주통합특별시 북구 운용로 79(북구 용봉동 1404-4, 광주개인택시신협 3층)",
+   "city": "광주",
+   "phone": "062-369-1368",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1000&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1000&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "부산울산도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "부산광역시 동구 중앙대로 197(초량동) 뉴포트 빌딩 5층",
+   "city": "부산",
+   "phone": "051-441-2190",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1100&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1100&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "세종충북도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "충청북도 청주시 흥덕구 경산로 1, 5층",
+   "city": "충북",
+   "phone": "043-275-0051",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1200&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1200&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "제주도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "제주특별자치도 제주시 서사로 184, 4층",
+   "city": "제주",
+   "phone": "064-751-1336",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1300&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1300&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "전북도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "전라북도 전주시 덕진구 백제대로 594 낙원빌딩 B동 2층",
+   "city": "전북",
+   "phone": "063-255-1336",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1400&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1400&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "경북도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "경상북도 포항시 북구 신덕로 274 승리빌딩 2층",
+   "city": "경북",
+   "phone": "054-256-1530",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1500&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1500&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "정선센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "강원도 정선군 사북읍 사북중앙로 53-2",
+   "city": "강원",
+   "phone": "033-592-8896",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1600&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1600&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "gambling_center",
+   "name": "전남도박문제예방치유센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)",
+   "address": "전라남도 여수시 시청로 6, 4층",
+   "city": "전남",
+   "phone": "061-692-1336",
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1700&tab=5&menuNo=200131",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcMap.do?cnterCd=1700&tab=5&menuNo=200131",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "중앙 함께한걸음센터",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "서울특별시 영등포구 당산로48길 10",
+   "city": "서울",
+   "phone": "02-2677-2344",
+   "website": "https://www.drugfree.or.kr/portal/kor/M874785501/contents.do",
+   "sourceUrl": "https://www.drugfree.or.kr/portal/kor/M195811010/contents.do",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 서울지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "서울 강남구 봉은사로114길30",
+   "city": "서울",
+   "phone": "02-598-8395",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe2a91d3ee98d60342f28473f4a1fdb3e4",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 부산지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "부산광역시 동구 중앙대로 272(부산시 약사회관 4층)",
+   "city": "부산",
+   "phone": "051-462-1022",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe498eb52eac6dac3cf5093420a0303807",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 대구지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "대구광역시 수성구 희망로 136",
+   "city": "대구",
+   "phone": "053-764-1207",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe5af0e69807254d86d6a4697a439067f4",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 인천지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "인천광역시 부평구 경인로 715(인천시 약사회관 3층)",
+   "city": "인천",
+   "phone": "032-437-7910~4",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffef9e0c3b93362784b5c16cb8ac077c709",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 광주지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "광주광역시 상무대로 1106, 5층",
+   "city": "광주",
+   "phone": "062-384-2818",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe04b930aaf4ff976a1b2120a7ae0856f3",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 대전지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "대전광역시 동구 대전로 866, 페이퍼칼라 302호",
+   "city": "대전",
+   "phone": "042-628-8675~6",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffeca7104cb22c14f432b2608d19cbfad3f",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 울산지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "울산광역시 중구 염포로 88, 2층",
+   "city": "울산",
+   "phone": "052-222-0600",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe008408f7cc9370f580423edaa3e0828e",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 경기지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "경기도 수원시 팔달구 경수대로 708, 2층",
+   "city": "경기",
+   "phone": "031-257-7582",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe9c6145aa1ec6350ed757d5e1317c9907",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 강원센터",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "강원도 강릉시 강릉대로 280, 2층",
+   "city": "강원",
+   "phone": "033-823-0626",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe5bb5743965757a5a120d755ada128c05",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 충북지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "충청북도 청주시 서원구 예체로 112, 5층",
+   "city": "충북",
+   "phone": "043-221-4133",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffecc7cc33d5625f3a1f445bfc417147598",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 충남지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "충청남도 천안시 서북구 쌍용대로 251, 3층",
+   "city": "충남",
+   "phone": "041-592-1341",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe4bd596b4ab312a7d15a8513a45a4a16d",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 전북지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "전라북도 전주시 완산구 백제대로 319, 5층",
+   "city": "전북",
+   "phone": "063-232-5112",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe4d2a37ac791a9872e35ac1e5f01772db",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 전남지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "전남 순천시 연향번영길 102, 2층",
+   "city": "전남",
+   "phone": "061-804-9777",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffea3108a8aef19d0b6968cce4fc5b5fe94",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 경북지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "경북 구미시 송원동로 14-8, 2층",
+   "city": "경북",
+   "phone": "054-451-0127",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffec74ae9ac9b4c3f24bf4693d916841766",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 경남지부",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "경상남도 창원시 성산구 중앙대로 257, 2층",
+   "city": "경남",
+   "phone": "055-287-9993",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe6d6b2f594acbf81f2d84229882a7388c",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_center",
+   "name": "함께한걸음센터 제주센터",
+   "type": "counseling",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)",
+   "address": "제주시 동광로 4, 삼옥빌딩 5층",
+   "city": "제주",
+   "phone": "064-805-9795",
+   "website": "https://www.drugfree.or.kr/portal/kor/M159251236/branch/intro/index.do?eSearchValue1=cb00d1a0008a85e71a41b8741facbffe899cfecb760a9c16c7fb82238fe7b651",
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/dscsnOrgList.es?mid=a30105020000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "서울특별시립은평병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "서울특별시 은평구 백련산길 93",
+   "city": "서울",
+   "phone": "02-300-8114",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "국립정신건강센터",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "서울특별시 광진구 용마산로 127",
+   "city": "서울",
+   "phone": "02-2204-0114",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "부산의료원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "부산광역시 연제구 월드컵대로 359",
+   "city": "부산",
+   "phone": "051-507-3000",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "부산시립정신병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "부산광역시 사상구 학감대로 39번길 104-36",
+   "city": "부산",
+   "phone": "051-310-7710",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "대구의료원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "대구광역시 서구 평리로 157",
+   "city": "대구",
+   "phone": "053-560-7575",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "대동병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "대구광역시 동구 화랑로 169",
+   "city": "대구",
+   "phone": "053-663-1008",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "인천광역시의료원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "인천광역시 동구 방축로 217",
+   "city": "인천",
+   "phone": "032-580-6000",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "인천참사랑병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "인천광역시 서구 원창로 240번길 9",
+   "city": "인천",
+   "phone": "032-571-9111",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "광주시립정신병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "광주광역시 광산구 삼도로 84-3",
+   "city": "광주",
+   "phone": "062-949-5200",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "다사랑병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "광주 서구 풍서우로 224",
+   "city": "광주",
+   "phone": "062-380-3800",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "천주의성요한병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "광주 북구 태봉로 32",
+   "city": "광주",
+   "phone": "062-510-3114",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "참다남병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "대전광역시 중구 보문로 254",
+   "city": "대전",
+   "phone": "042-222-0122",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "마인드병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "대전광역시 서구 대덕대로242번길 48",
+   "city": "대전",
+   "phone": "042-528-6550",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "마더스병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "울산광역시 남구 화합로 107",
+   "city": "울산",
+   "phone": "052-270-7000",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "경기도의료원의정부병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "경기도 의정부시 흥선로 142",
+   "city": "경기",
+   "phone": "031-828-5000",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "용인정신병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "경기도 용인시 기흥구 중부대로 940",
+   "city": "경기",
+   "phone": "031-288-0114",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "경기도립정신병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "경기도 용인시 기흥구 중부대로 940",
+   "city": "경기",
+   "phone": "031-330-6200",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "계요병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "경기도 의왕시 오전로 15",
+   "city": "경기",
+   "phone": "031-455-3333",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "아주편한병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "경기도 수원시 장안구 경수대로 1111 경기도건축사회관",
+   "city": "경기",
+   "phone": "031-269-5665",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "이천소망병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "경기 이천시 호법면 중부대로 797-26",
+   "city": "경기",
+   "phone": "031-637-7400",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "원주세브란스기독병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "강원 원주시 일산로 20",
+   "city": "강원",
+   "phone": "033-741-0114",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "국립춘천병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "강원도 춘천시 동산면 영서로 824",
+   "city": "강원",
+   "phone": "033-260-3000",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "충북대학교병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "충북 청주시 서원구 1순환로 776",
+   "city": "충북",
+   "phone": "043-269-7240",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "국립공주병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "충청남도 공주시 고분티로 623-21",
+   "city": "충남",
+   "phone": "041-850-5700",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "원광대학교병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "전라북도 익산시 무왕료 895",
+   "city": "전북",
+   "phone": "1577-3773",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "신세계병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "전라북도 김제시 금산면 구성5길 84-15",
+   "city": "전북",
+   "phone": "063-545-8700",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "전북특별자치도 마음사랑병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "전라북도 완주군 소양면 소양로 465-23",
+   "city": "전북",
+   "phone": "063-240-2100",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "국립나주병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "전라남도 나주시 산포면 세남로 1328-31",
+   "city": "전남",
+   "phone": "061-330-4114",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "포항의료원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "경상북도 포항시 북구 용흥로 36",
+   "city": "경북",
+   "phone": "054-247-0551",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "국립부곡병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "경상남도 창녕군 부곡면 부곡로 145",
+   "city": "경남",
+   "phone": "055-536-6440",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "양산병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "경상남도 양산시 모래들 1길 91",
+   "city": "경남",
+   "phone": "055-379-0202",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "한사랑병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정)",
+   "address": "경남 김해시 강동로 65",
+   "city": "경남",
+   "phone": "055-722-7065",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "drug_hospital",
+   "name": "연강참병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)",
+   "address": "제주특별자치도 제주시 죽성서로 14",
+   "city": "제주",
+   "phone": "064-759-9641",
+   "website": null,
+   "sourceUrl": "https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "alcohol_hospital",
+   "name": "온사랑병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "보건복지부 지정 알코올 전문병원 (2027~2029년)",
+   "address": "부산광역시 금정구 서동로 197-1",
+   "city": "부산",
+   "phone": "051-555-0808",
+   "website": "http://xn--9i2bp3htvdp8gdya.com/",
+   "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493391",
+   "contactSourceUrl": "http://xn--9i2bp3htvdp8gdya.com/",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "alcohol_hospital",
+   "name": "아주편한병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "보건복지부 지정 알코올 전문병원 (2027~2029년)",
+   "address": "경기도 수원시 장안구 경수대로 1111",
+   "city": "경기",
+   "phone": "031-269-5665",
+   "website": "http://www.ajougoodhospital.co.kr/",
+   "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493391",
+   "contactSourceUrl": "http://www.ajougoodhospital.co.kr/",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "alcohol_hospital",
+   "name": "다사랑중앙병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "보건복지부 지정 알코올 전문병원 (2027~2029년)",
+   "address": "경기도 의왕시 등칙골 1길 22",
+   "city": "경기",
+   "phone": "031-340-5000",
+   "website": null,
+   "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493391",
+   "contactSourceUrl": "https://www.bgnmh.go.kr/alcoholOrgan/hsptlList.es?mid=a20105020000",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "alcohol_hospital",
+   "name": "예사랑병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "보건복지부 지정 알코올 전문병원 (2027~2029년)",
+   "address": "충청북도 청주시 상당구 2순환로2031번길 6-9",
+   "city": "충북",
+   "phone": "1566-1308",
+   "website": "http://www.yehospital.com/",
+   "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493391",
+   "contactSourceUrl": "http://www.yehospital.com/",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "alcohol_hospital",
+   "name": "주사랑병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "보건복지부 지정 알코올 전문병원 (2027~2029년)",
+   "address": "충청북도 청주시 상당구 가덕면 보청대로 4673-61",
+   "city": "충북",
+   "phone": "043-286-0692",
+   "website": "http://www.lovegod.co.kr/",
+   "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493391",
+   "contactSourceUrl": "http://www.lovegod.co.kr/",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "alcohol_hospital",
+   "name": "다사랑병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "보건복지부 지정 알코올 전문병원 (2027~2029년)",
+   "address": "전남광주통합특별시 서구 풍서우로 224(벽진동 282-10번지)",
+   "city": "광주",
+   "phone": "062-380-3800",
+   "website": "http://www.dsrh.co.kr/main.php",
+   "sourceUrl": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493391",
+   "contactSourceUrl": "http://www.dsrh.co.kr/main.php",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "alcohol_hospital",
+   "name": "의료법인 보람의료재단 보람병원",
+   "type": "hospital",
+   "domains": [
+    "D0"
+   ],
+   "description": "보건복지부 지정 알코올 전문병원 (2026~2028년)",
+   "address": "인천 계양구 오조산로 11",
+   "city": "인천",
+   "phone": "1577-7519",
+   "website": "http://www.alcoholkorea.com/",
+   "sourceUrl": "https://www.mohw.go.kr/menu.es?mid=a10702010100",
+   "contactSourceUrl": "https://www.bgnmh.go.kr/alcoholOrgan/hsptlList.es?mid=a20105020000",
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "game_center",
+   "name": "게임과몰입힐링센터 허브센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)",
+   "address": "서울특별시 동작구 흑석로 102 중앙대학교병원 중앙관 지하 1층 정신건강의학과",
+   "city": "서울",
+   "phone": "02-6299-3877",
+   "website": "http://www.game-clinic.org",
+   "sourceUrl": "https://www.gameculture.or.kr/page/business/clinic",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "game_center",
+   "name": "경기게임과몰입힐링센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)",
+   "address": "경기도 남양주시 평내로29번길 49 온세병원 10층",
+   "city": "경기",
+   "phone": "031-594-7912",
+   "website": "https://onsehospital.co.kr/",
+   "sourceUrl": "https://www.gameculture.or.kr/page/business/clinic",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "game_center",
+   "name": "서울게임과몰입힐링센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)",
+   "address": "서울특별시 마포구 월드컵북로 494 4층 푸르메재단 넥슨어린이재활병원 정신건강의학과",
+   "city": "서울",
+   "phone": "02-6070-9193",
+   "website": "http://www.purmehospital.org",
+   "sourceUrl": "https://www.gameculture.or.kr/page/business/clinic",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "game_center",
+   "name": "부산게임과몰입힐링센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)",
+   "address": "부산광역시 해운대구 센텀동로 41 센텀벤처타운 403호 부산정보산업진흥원",
+   "city": "부산",
+   "phone": "051-749-9476",
+   "website": "http://www.busangcc.or.kr",
+   "sourceUrl": "https://www.gameculture.or.kr/page/business/clinic",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "game_center",
+   "name": "호남게임과몰입힐링센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)",
+   "address": "전남광주통합특별시 나주시 산포면 세남로 1328-31 국립나주병원 별관 2층",
+   "city": "전남",
+   "phone": "061-330-7742",
+   "website": "http://www.najumh.go.kr",
+   "sourceUrl": "https://www.gameculture.or.kr/page/business/clinic",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "game_center",
+   "name": "대구경북게임과몰입힐링센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)",
+   "address": "대구광역시 남구 두류공원로 17길 33 대구가톨릭대학교병원 라파엘관 2층",
+   "city": "대구",
+   "phone": "053-650-4759",
+   "website": "http://www.dcwee.co.kr",
+   "sourceUrl": "https://www.gameculture.or.kr/page/business/clinic",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "game_center",
+   "name": "충청게임과몰입힐링센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)",
+   "address": "충청북도 충주시 국원대로 82 건국대학교충주병원 별관 5층",
+   "city": "충북",
+   "phone": "043-840-8997",
+   "website": "http://www.kuh.co.kr",
+   "sourceUrl": "https://www.gameculture.or.kr/page/business/clinic",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "game_center",
+   "name": "강원게임과몰입힐링센터",
+   "type": "counseling",
+   "domains": [
+    "D1"
+   ],
+   "description": "게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)",
+   "address": "강원특별자치도 원주시 일산로20 원주세브란스기독병원 외래센터 7층 지능형모니터센터 5층",
+   "city": "강원",
+   "phone": "033-741-1260",
+   "website": "http://www.ywmc.or.kr",
+   "sourceUrl": "https://www.gameculture.or.kr/page/business/clinic",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "hotline",
+   "name": "한국도박문제예방치유원 헬프라인",
+   "type": "hotline",
+   "domains": [
+    "D1"
+   ],
+   "description": "도박문제 상담전화. 국번 없이 무료, 연중무휴 09:00~22:00",
+   "address": null,
+   "city": null,
+   "phone": "1336",
+   "website": "https://www.kcgp.or.kr/portal/main/main.do",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/lcSearch.do?menuNo=200131",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "hotline",
+   "name": "용기한걸음1342",
+   "type": "hotline",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 상담전화. 연중무휴 24시간",
+   "address": null,
+   "city": null,
+   "phone": "1342",
+   "website": "https://www.drugfree.or.kr/portal/kor/M888377383/contents.do",
+   "sourceUrl": "https://www.drugfree.or.kr/portal/kor/M888377383/contents.do",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "hotline",
+   "name": "정신건강 위기상담전화",
+   "type": "hotline",
+   "domains": [],
+   "description": "정신건강 위기 상담전화. 24시간",
+   "address": null,
+   "city": null,
+   "phone": "1577-0199",
+   "website": "https://www.mohw.go.kr/menu.es?mid=a10706040100",
+   "sourceUrl": "https://www.mohw.go.kr/menu.es?mid=a10706040100",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "hotline",
+   "name": "스마트쉼센터",
+   "type": "hotline",
+   "domains": [
+    "D2"
+   ],
+   "description": "스마트폰 과의존 대표 상담전화",
+   "address": null,
+   "city": null,
+   "phone": "1599-0075",
+   "website": "https://www.iapc.or.kr/",
+   "sourceUrl": "https://www.iapc.or.kr/",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "hotline",
+   "name": "자살예방상담전화",
+   "type": "hotline",
+   "domains": [],
+   "description": "자살예방 상담전화",
+   "address": null,
+   "city": null,
+   "phone": "109",
+   "website": "https://www.129.go.kr/109",
+   "sourceUrl": "https://www.129.go.kr/109",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "selfhelp_link",
+   "name": "한국도박문제예방치유원 단도박모임 안내",
+   "type": "self_help",
+   "domains": [
+    "D1"
+   ],
+   "description": "단도박모임과 가족모임을 안내하는 공공기관 화면",
+   "address": null,
+   "city": null,
+   "phone": null,
+   "website": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/anonList.do?menuNo=200133",
+   "sourceUrl": "https://www.kcgp.or.kr/portal/center/cnterIntrcn/anonList.do?menuNo=200133",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "selfhelp_link",
+   "name": "한국마약퇴치운동본부 함께한걸음센터 안내(자조모임)",
+   "type": "self_help",
+   "domains": [
+    "D0"
+   ],
+   "description": "마약류 자조모임을 안내하는 공공기관 화면",
+   "address": null,
+   "city": null,
+   "phone": null,
+   "website": "https://www.drugfree.or.kr/portal/kor/M874785501/contents.do",
+   "sourceUrl": "https://www.drugfree.or.kr/portal/kor/M874785501/contents.do",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  },
+  {
+   "kind": "selfhelp_link",
+   "name": "국립부곡병원 AA모임 안내",
+   "type": "self_help",
+   "domains": [
+    "D0"
+   ],
+   "description": "알코올 자조모임을 안내하는 공공기관 화면",
+   "address": null,
+   "city": null,
+   "phone": null,
+   "website": "https://www.bgnmh.go.kr/board.es?mid=a20103000000&bid=0021&act=view&list_no=339&nPage=1",
+   "sourceUrl": "https://www.bgnmh.go.kr/board.es?mid=a20103000000&bid=0021&act=view&list_no=339&nPage=1",
+   "contactSourceUrl": null,
+   "checkedOn": "2027-01-02"
+  }
+ ]
+}

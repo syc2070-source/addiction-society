@@ -18,6 +18,16 @@ import { JobRun } from './scheduler/entities/job-run.entity';
 import { EcoInboxItem } from './evidence/entities/eco-inbox.entity';
 import { NewsSnapshot } from './news/entities/news-snapshot.entity';
 import { WatchFailure } from './sources/entities/watch-failure.entity';
+import {
+  WritingImage,
+  WritingPdf,
+  WritingVersion,
+} from './writings/writings.entities';
+import { AdminSetupToken } from './auth/entities/admin-setup-token.entity';
+import {
+  PolicyUpdate,
+  PolicyWatchState,
+} from './policy-updates/policy-updates.entities';
 
 // CLI는 Nest 컨텍스트 밖에서 돌아가므로 .env를 직접 로드한다(app.module과 동일한 env 키).
 config();
@@ -45,7 +55,7 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME || 'addiction_society',
   // Supabase 등 원격 DB는 SSL 필요. 로컬은 DB_SSL 미설정(false)이라 영향 없음.
   ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
-  // app.module.ts의 entities 배열과 반드시 일치해야 한다(15개).
+  // app.module.ts의 entities 배열과 반드시 일치해야 한다(21개).
   entities: [
     User,
     Research,
@@ -62,6 +72,12 @@ export const AppDataSource = new DataSource({
     EcoInboxItem,
     NewsSnapshot,
     WatchFailure,
+    WritingVersion,
+    WritingImage,
+    WritingPdf,
+    AdminSetupToken,
+    PolicyUpdate,
+    PolicyWatchState,
   ],
   // CLI는 ts-node로 실행되므로 소스(.ts) 경로만 지정.
   // (dist/*.js를 함께 넣으면 watch 컴파일 산출물과 중복 로드되어 오류)

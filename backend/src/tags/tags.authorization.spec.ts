@@ -7,6 +7,8 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import request from 'supertest';
 import { AuthService } from '../auth/auth.service';
 import { User } from '../auth/entities/user.entity';
+import { AdminSetupToken } from '../auth/entities/admin-setup-token.entity';
+import { LoginLimiter } from '../auth/login-limiter';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { JwtStrategy } from '../auth/jwt.strategy';
@@ -54,6 +56,8 @@ describe('TagsController write authorization', () => {
             ),
           },
         },
+        LoginLimiter,
+        { provide: getRepositoryToken(AdminSetupToken), useValue: {} },
         {
           provide: getRepositoryToken(User),
           useValue: userRepository,

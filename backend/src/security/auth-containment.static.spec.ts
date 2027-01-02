@@ -28,6 +28,16 @@ const MUTATION_DECORATORS = new Map<string, MutationMethod>([
 const AUDITED_MUTATION_ENDPOINTS = [
   'backend/src/auth/auth.controller.ts POST /api/auth/login',
   'backend/src/auth/auth.controller.ts POST /api/auth/register',
+  // SOC-ADDICT-12 ■4 비밀번호 정하기(한 번 쓰는 주소) · 시험용 계정 지우기 · 글 고치기 · 정책 갱신 후보
+  'backend/src/auth/auth.controller.ts POST /api/auth/setup',
+  'backend/src/auth/auth.controller.ts DELETE /api/auth/trial',
+  'backend/src/policy-updates/policy-updates.controller.ts PUT /api/admin/policy-updates/reviewed',
+  'backend/src/policy-updates/policy-updates.controller.ts PUT /api/admin/policy-updates/:id',
+  'backend/src/writings/writings.controller.ts DELETE /api/admin/writings/trial',
+  'backend/src/writings/writings.controller.ts POST /api/admin/writings/versions/:id/restore',
+  'backend/src/writings/writings.controller.ts POST /api/admin/writings/:writing/images',
+  'backend/src/writings/writings.controller.ts PUT /api/admin/writings/:writing',
+  'backend/src/writings/writings.controller.ts PUT /api/admin/writings/:writing/pdf',
   // SOC-R15 ■4 받은 것 검수(관리자 JWT · research 검수 창과 같은 틀)
   'backend/src/evidence/eco-inbox.controller.ts PUT /api/admin/eco/:id/review',
   'backend/src/policy/policy.controller.ts DELETE /api/policy/documents/:id',
@@ -51,6 +61,8 @@ const AUDITED_MUTATION_ENDPOINTS = [
 ] as const;
 
 const PUBLIC_AUTH_MUTATIONS = new Set([
+  // 주소에 든 글자를 아는 사람만 · 한 번만 · 7일 안에만
+  'backend/src/auth/auth.controller.ts POST /api/auth/setup',
   'backend/src/auth/auth.controller.ts POST /api/auth/login',
   'backend/src/auth/auth.controller.ts POST /api/auth/register',
 ]);

@@ -52,6 +52,23 @@ export class RecoveryResource {
   @Column({ name: 'source_url', type: 'varchar', length: 500, nullable: true })
   sourceUrl: string | null;
 
+  /** 기관 유형(SOC-ADDICT-12 ■6) — 화면에서 유형별로 고르는 열쇠 */
+  @Column({ type: 'varchar', length: 30, nullable: true })
+  kind: string | null;
+
+  /** 주소 · 전화를 확인한 화면이 출처(목록)와 다를 때 */
+  @Column({
+    name: 'contact_source_url',
+    type: 'varchar',
+    length: 500,
+    nullable: true,
+  })
+  contactSourceUrl: string | null;
+
+  /** 공식 화면과 맞추어 본 날 */
+  @Column({ name: 'checked_on', type: 'date', nullable: true })
+  checkedOn: string | null;
+
   @Column({ name: 'is_verified', default: false })
   isVerified: boolean;
 
