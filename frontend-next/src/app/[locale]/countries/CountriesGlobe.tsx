@@ -209,7 +209,7 @@ export default function CountriesGlobe({
       )}
       <div className={styles.globeStage}>
         {state !== 'ready' && (
-          <div className={styles.globePlaceholder} data-variant={variant} role="status">
+          <div className={styles.globePlaceholder} style={{ maxWidth }} data-variant={variant} role="status">
             <span>{state === 'failed' ? labels.failed : labels.loading}</span>
           </div>
         )}

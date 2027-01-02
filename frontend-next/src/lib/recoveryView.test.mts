@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { RECOVERY_KINDS, filterRecovery, kindOf, provinceOf, telHref, uniquePlaces, webLink } from './recoveryView.ts';
 import { recoveryDescLabel, recoveryNameLabel } from './enLabels.ts';
+import { middleDots, plainKo, scopeFull } from './storeText.ts';
 import { siteUrl } from './siteUrl.ts';
 
 const read = (p: string) => JSON.parse(readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8'));
@@ -40,4 +41,11 @@ test('plain words on the Korean screens; the address of the site is www', () => 
   const ko = JSON.stringify([read('../../messages/ko.json'), read('../../messages/preview/ko.json')]);
   for (const w of ['나라', '연구 카드', '닿는 비율', '무엇으로 쟀나', '소관 부처', '회복자원']) assert.ok(!ko.includes(w), w);
   for (const v of [undefined, '', 'https://addictionsociety.net', 'https://www.addictionsociety.net']) assert.equal(siteUrl(v), 'https://www.addictionsociety.net');
+});
+
+test('notes from the country files are shown in plain words; quoted source text stays', () => {
+  assert.equal(middleDots('이 나라와 이 약물에서 — 가장 최근 값'), '이 국가와 이 약물에서 · 가장 최근 값');
+  assert.equal(scopeFull('나라 전체 — 나라 밖 사업자는 빠진다'), '국가 전체\n국외 사업자는 빠진다');
+  assert.equal(middleDots('출처의 글: 「나라 — 몫」'), '출처의 글: 「나라 — 몫」');
+  assert.equal(plainKo('e-나라지표'), 'e-나라지표');
 });
