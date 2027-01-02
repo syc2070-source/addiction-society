@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "중독사회 — 중독 데이터 관측소",
-    "description": "알코올·마약·도박·디지털 중독을 사회 구조의 신호로 읽는 데이터 관측소. 국내외 기관의 발표를 꾸준히 확인하고 지표·정책·연구를 모읍니다."
+    "description": "알코올 · 마약 · 도박 · 디지털 중독에 관한 국내외 통계와 정책, 연구 자료를 모은 사이트입니다."
   },
   "nav": {
     "groupData": "데이터",
@@ -21,13 +21,10 @@
     "countries": "국가",
     "main": "주 메뉴",
     "menu": "메뉴",
-    "tagline": "세계와 한국의 중독을 자료와 정책으로 읽습니다",
-    "admin": "관리자",
-    "siteName": "중독사회",
-    "siteNameSub": "addiction society"
+    "admin": "관리자"
   },
   "footer": {
-    "tagline": "중독을 사회 구조의 신호로 읽는 데이터 관측소",
+    "tagline": "중독 통계 · 정책 · 연구 자료",
     "ecosystem": "함께 보기",
     "addictionNews": "중독뉴스",
     "publisher": "라파중독연구소 · 충북 옥천군 안남면 지수2길 13-7",
@@ -39,7 +36,7 @@
     "orgName": "라파중독연구소",
     "addressLabel": "주소",
     "address": "충북 옥천군 안남면 지수2길 13-7",
-    "placeholder": "상세 소개 준비 중입니다."
+    "placeholder": "알코올 · 마약 · 도박 · 디지털 중독에 관한 국내외 통계와 정책, 연구 자료를 모은 사이트입니다."
   },
   "timelinePage": {
     "kicker": "활동 연대기",
@@ -75,7 +72,7 @@
     "backToList": "← 지표 목록",
     "notFound": "지표를 찾을 수 없습니다.",
     "definition": "정의",
-    "readGuide": "이 지표 읽는 법",
+    "readGuide": "조사 방법과 유의점",
     "trend": "추이",
     "trendPending": "값이 더 모이면 해마다의 추이를 보여드립니다.",
     "breakdown": "나누어 보기",
@@ -95,7 +92,6 @@
   "labPage": {
     "kicker": "중독사회론",
     "title": "중독사회론",
-    "desc": "중독을 사회 구조의 신호로 읽는 글을 모았습니다.",
     "sections": "섹션 {count}개",
     "backToList": "← 중독사회론 목록",
     "poweredBy": "Powered by",
@@ -293,8 +289,7 @@
     "nextKicker": "다음 발표",
     "nextTitle": "발표 예정",
     "nextEmpty": "이번 달 예정된 발표가 없습니다.",
-    "nextUpdatesMore": "최근 갱신은 연대기에서 →",
-    "footerStats": "살피는 자료 {sources} · 지표 {indicators} · 정책문서 {policy} · 회복 지원 기관 {recovery}"
+    "nextUpdatesMore": "최근 갱신은 연대기에서 →"
   },
   "homeV3": {
     "title": "한국의 중독 추이(최근 10년)",
@@ -328,8 +323,6 @@
     "allRegions": "{n}개 지역 전체 보기 →",
     "helpCardTitle": "지금 도움이 필요하면",
     "helpAll": "회복 지원 기관 전체 보기 →",
-    "bottomLeft": "중독사회 · 중독 연구 · 지표 · 연대기",
-    "bottomRight": "자료 출처는 각 그림과 표에 있습니다",
     "sameBroadcast": "같은 방송의 영상 {n}개",
     "whoLead": "중독 유형별로 정책을 맡은 부처와 집행 기관입니다.",
     "helpLead": "전국 {regions}개 시·도의 기관 {total}곳입니다. 지역이나 기관 이름으로 찾습니다."

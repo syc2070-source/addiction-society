@@ -6,6 +6,7 @@ import { countPage, type WritingPage } from '@/lib/writingBlocks';
 import type { Upload } from '@/lib/writingFiles';
 import { API, errorText, useAdmin } from '../adminClient';
 import { WRITINGS, download, fileImage, fileName, loadPage, today, withUploadedImages, type Loaded, type Writing } from './store';
+import IntroBox from './IntroBox';
 import s from '../admin.module.css';
 
 interface Live {
@@ -92,7 +93,7 @@ function One({ w }: { w: Writing }) {
     return makePdf(await pdfDefinition(await allPages(), { title: info.name, author: info.author, date: today() }, fileImage));
   };
 
-  const lastEdit = live?.pages.map((p) => p.updatedAt).sort().at(-1);
+  const lastEdit = live?.pages.filter((p) => p.slug !== 'intro').map((p) => p.updatedAt).sort().at(-1);
   const pdfOld = !!lastEdit && w !== 'trial' && (!live?.pdf || live.pdf.createdAt < lastEdit);
   const total = (pages: Record<string, WritingPage>) =>
     Object.values(pages).map(countPage).reduce((a, b) => ({ chars: a.chars + b.chars, images: a.images + b.images }), { chars: 0, images: 0 });
@@ -102,6 +103,7 @@ function One({ w }: { w: Writing }) {
       <h2 id={`w-${w}`} className="section-title">
         {info.name}
       </h2>
+      {w !== 'trial' && <IntroBox w={w} />}
       <ul className={s.pages}>
         {slugs.map((slug) => {
           const v = live?.pages.find((p) => p.slug === slug);

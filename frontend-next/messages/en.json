@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Addiction Society — Addiction Data Observatory",
-    "description": "A data observatory that reads alcohol, drug, gambling and digital addiction as structural signals of society. It follows releases from Korean and international institutions and brings together indicators, policy and research."
+    "description": "A collection of Korean and international statistics, policy and research on alcohol, drug, gambling and digital addiction."
   },
   "nav": {
     "groupData": "Data",
@@ -21,13 +21,10 @@
     "countries": "Countries",
     "main": "Main",
     "menu": "Menu",
-    "tagline": "Reading addiction in Korea and the world through data and policy",
-    "admin": "Admin",
-    "siteName": "Addiction Society",
-    "siteNameSub": ""
+    "admin": "Admin"
   },
   "footer": {
-    "tagline": "A data observatory reading addiction as a structural signal of society",
+    "tagline": "Addiction statistics · policy · research",
     "ecosystem": "Also see",
     "addictionNews": "Addiction News",
     "publisher": "Rapha Addiction Research Institute · 13-7 Jisu 2-gil, Annam-myeon, Okcheon-gun, Chungcheongbuk-do",
@@ -39,7 +36,7 @@
     "orgName": "Rapha Addiction Research Institute",
     "addressLabel": "Address",
     "address": "13-7 Jisu 2-gil, Annam-myeon, Okcheon-gun, Chungcheongbuk-do, Republic of Korea",
-    "placeholder": "Detailed introduction coming soon."
+    "placeholder": "A collection of Korean and international statistics, policy and research on alcohol, drug, gambling and digital addiction."
   },
   "timelinePage": {
     "kicker": "Activity Timeline",
@@ -75,7 +72,7 @@
     "backToList": "← Indicators",
     "notFound": "Indicator not found.",
     "definition": "Definition",
-    "readGuide": "How to read this indicator",
+    "readGuide": "Method and notes",
     "trend": "Trend",
     "trendPending": "Once there are more values, a year-by-year trend will appear here.",
     "breakdown": "Breakdown",
@@ -95,7 +92,6 @@
   "labPage": {
     "kicker": "On the Addiction Society",
     "title": "On the Addiction Society",
-    "desc": "Writings that read addiction as a signal of social structure.",
     "sections": "{count} sections",
     "backToList": "← On the Addiction Society",
     "poweredBy": "Powered by",
@@ -293,8 +289,7 @@
     "nextKicker": "Next releases",
     "nextTitle": "Upcoming releases",
     "nextEmpty": "No scheduled releases this month.",
-    "nextUpdatesMore": "Recent updates are in the timeline →",
-    "footerStats": "Sources followed {sources} · indicators {indicators} · policy documents {policy} · recovery resources {recovery}"
+    "nextUpdatesMore": "Recent updates are in the timeline →"
   },
   "homeV3": {
     "title": "Addiction trends in Korea (last 10 years)",
@@ -328,8 +323,6 @@
     "allRegions": "See all {n} regions →",
     "helpCardTitle": "If you need help now",
     "helpAll": "All recovery support services →",
-    "bottomLeft": "Addiction Society · addiction research, indicators and timeline",
-    "bottomRight": "Sources are given with each chart and table",
     "sameBroadcast": "{n} clips from this broadcast",
     "whoLead": "The ministries and implementing agencies for each type of addiction.",
     "helpLead": "{total} services in {regions} provinces and cities. Search by region or name."

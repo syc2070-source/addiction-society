@@ -390,37 +390,11 @@
 
 /* ── 바닥 한 줄 ── */
 
-.bottom {
-  background: var(--blue-deep);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--blue-line);
-  border-radius: var(--radius-lg);
-  font-size: var(--fs-sm);
-  color: var(--blue-muted);
-}
-
-.bottomInner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px var(--space-3);
-}
-
-.stats {
-  margin-top: 4px;
-  font-size: var(--fs-caption);
-  color: var(--blue-muted);
-}
-
 /* ── 390 폭 ── */
 
 @media (max-width: 599px) {
   .section {
     padding: var(--space-4) var(--space-2);
-  }
-
-  .bottom {
-    padding: var(--space-2);
   }
 
   .title {
@@ -521,14 +495,6 @@
   grid-area: text;
 }
 
-.worldTitle {
-  font-family: var(--font-serif-kr), 'Noto Serif KR', serif;
-  font-size: 2rem;
-  font-weight: var(--fw-medium);
-  line-height: 1.25;
-  word-break: keep-all;
-}
-
 .worldLine {
   margin-top: var(--space-1);
   line-height: var(--lh-body);
@@ -567,10 +533,6 @@
       'controls'
       'more';
     row-gap: var(--space-2);
-  }
-
-  .worldTitle {
-    font-size: 1.625rem;
   }
 
   .worldLine {

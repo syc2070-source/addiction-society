@@ -237,7 +237,7 @@ a {
   padding: 10px 0 8px;
 }
 
-/* 윗줄 — 왼쪽 제호와 소개 문구, 오른쪽 관리자 · 언어 · 중독뉴스 (SOC-ADDICT-12 ■1) */
+/* 윗줄 — 왼쪽 로고, 오른쪽 관리자 · 언어 · 중독뉴스 (SOC-ADDICT-12 ■1) */
 .site-top {
   display: flex;
   align-items: center;
@@ -245,38 +245,16 @@ a {
   gap: var(--space-2);
 }
 
-.site-brand {
-  min-width: 0;
-}
-
 .site-logo {
-  display: inline-flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 10px;
-  color: var(--text-main);
+  flex: none;
+  align-self: flex-start;
 }
 
-.site-name {
-  font-size: 2.25rem; /* 36 */
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.site-name-sub {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.site-tagline {
-  margin-top: 2px;
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-  color: var(--text-muted);
-  word-break: keep-all;
+/* 옛 높이 40 의 1.6배 */
+.site-logo img {
+  display: block;
+  height: 64px;
+  width: auto;
 }
 
 .site-tools {
@@ -382,29 +360,12 @@ a {
     min-height: 28px;
   }
 
-  /* 좁은 화면: 도구 셋 → 제호와 차림 단추 → 소개 문구 */
+  /* 좁은 화면: 도구 셋 → 로고와 차림 단추 */
   .site-top {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-  }
-
-  .site-name {
-    font-size: 1.875rem; /* 30 */
-  }
-
-  .site-name-sub {
-    font-size: 0.75rem;
-  }
-
-  .site-brand {
-    padding-right: 92px;
-  }
-
-  .site-tagline {
-    margin-right: -92px;
-    font-size: 0.8125rem;
   }
 
   .site-menu {
@@ -415,7 +376,7 @@ a {
 
   .site-menu-button {
     position: absolute;
-    top: 38px;
+    top: 46px;
     right: var(--gutter);
     display: inline-flex;
     align-items: center;
@@ -451,8 +412,8 @@ a {
     top: 100%;
     left: 0;
     right: 0;
-    max-height: calc(100vh - 110px);
-    max-height: calc(100dvh - 110px);
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
     overflow-y: auto;
     padding: var(--space-1) var(--gutter) var(--space-3);
     background: var(--bg);

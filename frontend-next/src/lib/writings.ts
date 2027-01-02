@@ -3,8 +3,8 @@
  * 저장하면 관리자 화면이 곧바로 비우고(/api/revalidate/writings), 비우지 못해도 60초 안에 새 글이 실린다.
  * 서버를 읽지 못하면: 빌드 때는 처음 글로 그리고, 실행 중에는 던져서 앞서 그린 화면을 그대로 둔다(옛 글로 되돌아가지 않게).
  */
-import { BOOK_PAGES, bookPage, sectionsOf } from './book';
-import { ESSAY_PAGES, essayPage } from './essays';
+import { BOOK, BOOK_PAGES, bookPage, sectionsOf } from './book';
+import { ESSAYS, ESSAY_PAGES, essayPage } from './essays';
 import type { WritingPage } from './writingBlocks';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
@@ -36,6 +36,25 @@ export const basePage = (w: WritingKey, slug: string): Promise<WritingPage | nul
 
 export async function livePage(w: WritingKey, slug: string): Promise<(WritingPage & { updatedAt?: string }) | null> {
   return (await read<WritingPage & { updatedAt: string }>(`${w}/${slug}`)) ?? (await basePage(w, slug));
+}
+
+/** 두 글의 소개 — 관리자 화면에서 고친 것이 있으면 그것을(제목 자리 = 한국어 · 첫 문단 = 영어). 서버를 읽지 못하면 처음 소개로 그린다. */
+export interface Intro {
+  ko: string;
+  en: string;
+}
+export const BASE_INTRO: Record<'book' | 'gambling-policy', Intro> = {
+  book: { ko: BOOK.intro, en: BOOK.introEn },
+  'gambling-policy': { ko: ESSAYS.intro, en: ESSAYS.introEn },
+};
+export async function liveIntro(w: 'book' | 'gambling-policy'): Promise<Intro> {
+  const v = await read<WritingPage>(`${w}/intro`).catch(() => null);
+  const first = v?.blocks[0];
+  return v ? { ko: v.title, en: first && 's' in first ? first.s : BASE_INTRO[w].en } : BASE_INTRO[w];
+}
+export async function liveIntros(): Promise<Record<'book' | 'gambling-policy', Intro>> {
+  const [book, essays] = await Promise.all([liveIntro('book'), liveIntro('gambling-policy')]);
+  return { book, 'gambling-policy': essays };
 }
 
 const pdfDate = (iso: string) => new Date(Date.parse(iso) + 9 * 3600_000).toISOString().slice(0, 10);

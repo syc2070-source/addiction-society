@@ -3,9 +3,9 @@ import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { WritingBody } from '@/components/WritingArticle';
 import { selfAlternates } from '@/lib/pageMeta';
-import { ESSAYS, essayHref, essayTitleEn } from '@/lib/essays';
+import { ESSAYS, SOURCES_NOTE, essayHref, essayTitleEn } from '@/lib/essays';
 import { essaysJsonLd } from '@/lib/bookMeta';
-import { essayContents, livePage } from '@/lib/writings';
+import { essayContents, liveIntro, livePage } from '@/lib/writings';
 import { serifKr } from '../preview/home/serifFont';
 import s from '../book/book.module.css';
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const en = locale === 'en';
   const title = en ? ESSAYS.titleEn : ESSAYS.title;
-  const description = en ? ESSAYS.introEn : ESSAYS.intro;
+  const description = (await liveIntro('gambling-policy'))[en ? 'en' : 'ko'];
   const alternates = selfAlternates(locale, essayHref());
   return {
     title,
@@ -34,10 +34,11 @@ export default async function EssaysFrontPage({ params }: { params: Promise<{ lo
   setRequestLocale(locale);
   const en = locale === 'en';
   const [{ pages, pdf }, sources] = await Promise.all([essayContents(), en ? null : livePage('gambling-policy', 'sources')]);
+  const intro = (await liveIntro('gambling-policy'))[en ? 'en' : 'ko'];
   const ko = en ? { hrefLang: 'ko' } : {};
   return (
     <main className={`${s.book} ${serifKr.variable}`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: essaysJsonLd(locale) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: essaysJsonLd(locale, intro) }} />
       <div className={s.kicker}>
         <Link href="/lab">{en ? 'On the Addiction Society' : '중독사회론'}</Link>
       </div>
@@ -45,7 +46,7 @@ export default async function EssaysFrontPage({ params }: { params: Promise<{ lo
       <p className={s.by}>
         {en ? ESSAYS.authorEn : ESSAYS.author} · <time dateTime={ESSAYS.date}>{ESSAYS.date}</time>
       </p>
-      <p className={s.intro}>{en ? ESSAYS.introEn : ESSAYS.intro}</p>
+      <p className={s.intro}>{intro}</p>
       {en && <p className={s.by}>The essays are in Korean. The links below open the Korean pages.</p>}
       <div className={s.actions}>
         <a href={essayHref('part-1')} className={s.button} {...ko}>
@@ -77,6 +78,7 @@ export default async function EssaysFrontPage({ params }: { params: Promise<{ lo
           <h2 id="sources-title" className={s.contentsTitle}>
             {sources.title}
           </h2>
+          <p className={s.line}>{SOURCES_NOTE}</p>
           <WritingBody blocks={sources.blocks} headings={false} />
         </section>
       )}

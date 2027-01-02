@@ -6,6 +6,7 @@ import { fetchReports, type Report } from '@/lib/api';
 import { labSummaryLabel, reportTitleLabel } from '@/lib/enLabels';
 import { selfMeta } from '@/lib/pageMeta';
 import { BOOK, OLD_ESSAY_ID, bookHref } from '@/lib/book';
+import { liveIntros } from '@/lib/writings';
 import { ESSAYS, ESSAY_PAGES, essayHref } from '@/lib/essays';
 
 /**
@@ -20,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'labPage' });
-  return { title: t('title'), description: t('desc'), ...selfMeta(locale, '/lab') };
+  return { title: t('title'), ...selfMeta(locale, '/lab') };
 }
 
 export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
@@ -30,7 +31,7 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
 
   const t = await getTranslations('labPage');
   const tc = await getTranslations('common');
-  const result = await fetchReports();
+  const [result, intros] = await Promise.all([fetchReports(), liveIntros()]);
 
   const title = (r: Report) => reportTitleLabel(r, l);
   const essays = result?.items.filter((r) => r.id !== OLD_ESSAY_ID) ?? [];
@@ -40,7 +41,6 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
     <main className="page-container page-boxes">
       <div className="page-header">
         <h1 className="page-title page-title-large">{t('title')}</h1>
-        <p className="page-desc">{t('desc')}</p>
       </div>
 
       <div className="list-grid list-grid-pair">
@@ -52,7 +52,7 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
           <h2 className="list-item-title">
             {en ? `${BOOK.titleEn}: ${BOOK.subtitleEn}` : `${BOOK.title}: ${BOOK.subtitle}`}
           </h2>
-          <p className="list-item-desc">{en ? BOOK.introEn : BOOK.intro}</p>
+          <p className="list-item-desc">{intros.book[l]}</p>
         </Link>
         <Link href={essayHref()} className="list-item">
           <div className="list-item-meta">
@@ -61,7 +61,7 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
             <span className="tag">{en ? `${ESSAY_PAGES.length} essays` : `글 ${ESSAY_PAGES.length}편`}</span>
           </div>
           <h2 className="list-item-title">{en ? ESSAYS.titleEn : ESSAYS.title}</h2>
-          <p className="list-item-desc">{en ? ESSAYS.introEn : ESSAYS.intro}</p>
+          <p className="list-item-desc">{intros['gambling-policy'][l]}</p>
         </Link>
       </div>
 

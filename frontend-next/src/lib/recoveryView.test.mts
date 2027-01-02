@@ -49,3 +49,10 @@ test('notes from the country files are shown in plain words; quoted source text 
   assert.equal(middleDots('출처의 글: 「나라 — 몫」'), '출처의 글: 「나라 — 몫」');
   assert.equal(plainKo('e-나라지표'), 'e-나라지표');
 });
+
+test('screen text states what is there, without rhetorical endings (SOC-ADDICT-13 ■9)', () => {
+  for (const f of ['messages/ko.json', 'messages/preview/ko.json', 'src/lib/book.ts', 'src/lib/essays.ts', 'src/data/policy-map.ts']) {
+    const text = readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
+    assert.deepEqual(text.match(/읽습니다|읽는 (?:글|법|데이터)|묻습니다|따라가며|들여다봅니다/g), null, f);
+  }
+});

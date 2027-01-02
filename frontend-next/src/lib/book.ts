@@ -9,13 +9,12 @@ export const BOOK = {
   subtitle: '혁명의 전개와 위험, 중독',
   author: '송용찬',
   date: '2027-01-02',
-  intro:
-    '인지혁명에서 지식혁명까지, 혁명이 만든 위험과 중독의 역사를 따라가며 우리가 지금 어디에 서 있고 어디로 가고 있는지를 묻습니다.',
+  intro: '인지혁명에서 지식혁명까지 각 혁명의 전개 과정과 그에 따른 위험, 중독의 역사를 다룬 글입니다.',
   titleEn: 'From Risk Society to Addiction Society',
   subtitleEn: 'Revolutions, Risk, and Addiction',
   authorEn: 'Song Yongchan',
   introEn:
-    'Following the history of the risks and addictions that revolutions have made, from the Cognitive Revolution to the Knowledge Revolution, this book asks where we stand now and where we are going.',
+    'A history of how each revolution unfolded, from the Cognitive Revolution to the Knowledge Revolution, and of the risks and addictions that came with it.',
   pdf: '/book-files/risk-society-to-addiction-society-2027-01-02.pdf',
   pdfName: '위험사회에서_중독사회로_2027-01-02.pdf',
 } as const;

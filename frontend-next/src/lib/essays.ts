@@ -6,11 +6,10 @@ export const ESSAYS = {
   title: '도박중독과 정책',
   author: '송용찬',
   date: '2027-01-02',
-  intro: '도박중독은 무엇이고 왜 빠지는지, 처벌과 치료 사이에서 정책은 무엇을 놓치고 있는지를 열한 편의 글로 묻습니다.',
+  intro: '도박중독의 개념과 원인, 처벌과 치료를 중심으로 한 정책의 문제점을 열한 편으로 나누어 다룬 글입니다.',
   titleEn: 'Gambling Addiction and Policy',
   authorEn: 'Song Yongchan',
-  introEn:
-    'Eleven essays asking what gambling addiction is, why people fall into it, and what policy misses between punishment and treatment.',
+  introEn: 'Eleven essays on the concept and causes of gambling addiction and on the problems of policy, centred on punishment and treatment.',
 } as const;
 
 const TITLE_EN = [
@@ -36,6 +35,9 @@ export async function essayPage(slug: string): Promise<WritingPage | null> {
   if (slug !== 'sources' && !ESSAY_PAGES.some((p) => p.slug === slug)) return null;
   return (await import(`../../data/gambling-policy/${slug}.json`)).default as WritingPage;
 }
+
+/** 출처 위의 한 줄(SOC-ADDICT-13 ■8) */
+export const SOURCES_NOTE = '이 글의 수치 가운데 일부는 원 보고서가 아니라 이를 인용한 보도에서 가져왔습니다.';
 
 /** 검색 설명 = 첫 문단의 앞 문장 */
 export function firstSentences(page: WritingPage): string {

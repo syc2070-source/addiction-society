@@ -19,7 +19,9 @@ import {
 
 /** 고칠 수 있는 글과 그 화면. trial 은 시험용 — 사이트 어디에도 연결하지 않는다 */
 export const WRITINGS: Record<string, readonly string[]> = {
+  // intro = 목록과 차례에 보이는 소개 글(제목 자리 한국어 · 첫 문단 영어 · SOC-ADDICT-13 ■4)
   book: [
+    'intro',
     'part-1',
     'chapter-1',
     'chapter-2',
@@ -31,6 +33,7 @@ export const WRITINGS: Record<string, readonly string[]> = {
     'references',
   ],
   'gambling-policy': [
+    'intro',
     ...Array.from({ length: 11 }, (_, i) => `part-${i + 1}`),
     'sources',
   ],

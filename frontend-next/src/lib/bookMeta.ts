@@ -8,7 +8,7 @@ const url = (slug?: string) => `${SITE_URL}${bookHref(slug)}`;
 const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
 const author = (en = false) => ({ '@type': 'Person', name: en ? BOOK.authorEn : BOOK.author });
 
-export function bookJsonLd(locale: string): string {
+export function bookJsonLd(locale: string, description: string): string {
   const en = locale === 'en';
   return json({
     '@context': 'https://schema.org',
@@ -20,7 +20,7 @@ export function bookJsonLd(locale: string): string {
     author: author(en),
     datePublished: BOOK.date,
     inLanguage: 'ko',
-    description: en ? BOOK.introEn : BOOK.intro,
+    description,
     hasPart: BOOK_PAGES.map((p, i) => ({ '@type': 'Chapter', position: i + 1, name: en ? bookTitleEn(p.slug) : p.title, url: url(p.slug) })),
   });
 }
@@ -42,7 +42,7 @@ export function chapterJsonLd(p: { slug: string; title: string; desc: string }):
 
 const essaysUrl = (slug?: string) => `${SITE_URL}${essayHref(slug)}`;
 
-export function essaysJsonLd(locale: string): string {
+export function essaysJsonLd(locale: string, description: string): string {
   const en = locale === 'en';
   return json({
     '@context': 'https://schema.org',
@@ -53,7 +53,7 @@ export function essaysJsonLd(locale: string): string {
     author: author(en),
     datePublished: ESSAYS.date,
     inLanguage: 'ko',
-    description: en ? ESSAYS.introEn : ESSAYS.intro,
+    description,
     hasPart: ESSAY_PAGES.map((p, i) => ({ '@type': 'Article', position: i + 1, headline: en ? essayTitleEn(i) : p.title, url: essaysUrl(p.slug) })),
   });
 }

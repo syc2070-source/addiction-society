@@ -10,7 +10,6 @@ import {
   fetchIndicator,
   fetchIndicators,
   fetchNewsHome,
-  fetchPolicyDocuments,
   fetchRecoveryAll,
   fetchReleases,
   fetchSources,
@@ -56,6 +55,7 @@ import HeroBoard, { type SeriesPanel } from './HeroBoard';
 import StatorySection from './StatorySection';
 import NewCardsList from './NewCardsList';
 import BookBand from './BookBand';
+import { liveIntros } from '@/lib/writings';
 import ReleaseNote from '@/components/ReleaseNote';
 import { serifKr } from './serifFont';
 import d from './v3.module.css';
@@ -144,7 +144,6 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
   const [
     summary,
     indicatorList,
-    policy,
     timeline,
     calendar,
     sourceList,
@@ -155,7 +154,6 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
   ] = await Promise.all([
       fetchSourcesSummary(),
       fetchIndicators(),
-      fetchPolicyDocuments({ page: 1 }),
       // 사건 대부분은 「변경」이라 50 이면 지난달 발표가 잘려 나간다(SOC-ADDICT-6 ■3)
       fetchTimeline({ limit: 200 }),
       fetchCalendar(),
@@ -378,7 +376,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
         <section className={`${v.section} ${v.worldSection} ${v.toneDown}`} aria-labelledby="world-title">
           <div className={`${v.inner} ${v.world}`}>
             <div className={v.worldText}>
-              <h1 id="world-title" className={v.worldTitle}>
+              <h1 id="world-title" className={v.title}>
                 {t('countries.homeTitle')}
               </h1>
               <p className={v.desc}>{t('countries.homeLead')}</p>
@@ -425,13 +423,13 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
         </section>
       )}
 
-      {/* 책 띠 — 지구본 바로 아래(SOC-ADDICT-11 ■3). 파일에 든 글만 쓰므로 다시 구워도 그대로 선다 */}
-      <BookBand locale={l} />
+      {/* 책 띠 — 지구본 바로 아래(SOC-ADDICT-11 ■3). 소개 글만 관리자 화면에서 고친 것을 쓴다(SOC-ADDICT-13 ■4) */}
+      <BookBand locale={l} intros={await liveIntros()} />
 
       {/* ① 한국 10년 — 지구본이 있으면 둘째 구간(제목은 h2), 없으면 맨 위(h1) */}
       <section className={`${v.section} ${v.tone0}`} aria-labelledby="v3-title">
         <div className={v.inner}>
-          <KoreaTitle id="v3-title" className={d.title}>
+          <KoreaTitle id="v3-title" className={v.title}>
             {t3('title')}
           </KoreaTitle>
           <p className={d.lead}>{t3('lead')}</p>
@@ -891,22 +889,6 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
           </aside>
         </div>
       </Section>
-
-      {/* ⑥ 바닥 한 줄 */}
-      <footer className={v.bottom}>
-        <div className={v.bottomInner}>
-          <span>{t4('bottomLeft')}</span>
-          <span>{t4('bottomRight')}</span>
-        </div>
-        <p className={v.stats}>
-          {tv('footerStats', {
-            sources: summary ? fmt(summary.total) : '—',
-            indicators: indicatorList ? fmt(indicatorList.total) : '—',
-            policy: policy ? fmt(policy.total) : '—',
-            recovery: recoveryAll ? fmt(places.length) : '—',
-          })}
-        </p>
-      </footer>
     </main>
   );
 }

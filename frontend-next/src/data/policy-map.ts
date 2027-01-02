@@ -734,7 +734,7 @@ export const GAPS: GapItem[] = [
   },
   {
     label: {
-      ko: '마약류 중독 치료 실적 가운데 인천참사랑병원 · 국립부곡병원 두 곳의 비중',
+      ko: '마약류 중독 인천참사랑병원·국립부곡병원 치료비율',
       en: 'Share of drug-addiction treatment at two hospitals (Incheon Chamsarang, National Bugok)',
     },
     value: { ko: '97%(2022) → 86%(2023) → 77%(2024년 1~9월)', en: '97% (2022) → 86% (2023) → 77% (Jan–Sep 2024)' },

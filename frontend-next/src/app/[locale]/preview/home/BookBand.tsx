@@ -2,17 +2,18 @@ import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { BOOK, BOOK_PAGES, bookHref } from '@/lib/book';
 import { ESSAYS, ESSAY_PAGES, essayHref } from '@/lib/essays';
+import type { Intro } from '@/lib/writings';
 import v from './v4.module.css';
 
-/** 대문의 「중독사회론」 띠 (SOC-ADDICT-11 ■3 · SOC-ADDICT-12 ■3) — 책과 「도박중독과 정책」. 서버 자료를 읽지 않는다. 영어는 소개와 차례로 가는 길만(본문은 한국어). */
-export default function BookBand({ locale }: { locale: AppLocale }) {
+/** 대문의 「중독사회론」 띠 (SOC-ADDICT-11 ■3 · SOC-ADDICT-12 ■3) — 책과 「도박중독과 정책」. 영어는 소개와 차례로 가는 길만(본문은 한국어). */
+export default function BookBand({ locale, intros }: { locale: AppLocale; intros: Record<'book' | 'gambling-policy', Intro> }) {
   const en = locale === 'en';
   const works = [
     {
       key: 'book',
       title: en ? BOOK.titleEn : BOOK.title,
       sub: en ? BOOK.subtitleEn : BOOK.subtitle,
-      intro: en ? BOOK.introEn : BOOK.intro,
+      intro: intros.book[locale],
       by: `${en ? BOOK.authorEn : BOOK.author} · ${BOOK.date}`,
       front: bookHref(),
       first: bookHref(BOOK_PAGES[0].slug),
@@ -22,7 +23,7 @@ export default function BookBand({ locale }: { locale: AppLocale }) {
       key: 'essays',
       title: en ? ESSAYS.titleEn : ESSAYS.title,
       sub: en ? 'Eleven essays' : `글 ${ESSAY_PAGES.length}편`,
-      intro: en ? ESSAYS.introEn : ESSAYS.intro,
+      intro: intros['gambling-policy'][locale],
       by: `${en ? ESSAYS.authorEn : ESSAYS.author} · ${ESSAYS.date}`,
       front: essayHref(),
       first: essayHref(ESSAY_PAGES[0].slug),

@@ -1,4 +1,5 @@
-import { getTranslations } from 'next-intl/server';
+import Image from 'next/image';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import HeaderMenu from './HeaderMenu';
 import LocaleSwitch from './LocaleSwitch';
@@ -6,22 +7,27 @@ import { pageOpens, standingSections } from '@/lib/policyMap';
 
 /**
  * 공용 머리 두 줄 (SOC-ADDICT-12 ■1).
- * 윗줄 = 제호 · 소개 문구 | 관리자 · 언어 · 중독뉴스. 아랫줄 = 차림표(데이터 · 분석 · 자료실 · 회복자원).
+ * 윗줄 = 로고 그림(국 · 영문이 함께 든 그대로 · SOC-ADDICT-13 ■1) | 관리자 · 언어 · 중독뉴스. 아랫줄 = 차림표(데이터 · 분석 · 자료실 · 회복자원).
  */
 export default async function SiteHeader() {
   const t = await getTranslations('nav');
+  const locale = await getLocale();
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <div className="site-top">
-          <div className="site-brand">
-            <Link href="/" className="site-logo">
-              <span className="site-name">{t('siteName')}</span>
-              {t('siteNameSub') && <span className="site-name-sub">{t('siteNameSub')}</span>}
-            </Link>
-            <p className="site-tagline">{t('tagline')}</p>
-          </div>
+          {/* 원본(588×242)을 그대로 보낸다 — 줄여 다시 만든 그림은 촘촘한 화면에서 흐려진다 */}
+          <Link href="/" className="site-logo">
+            <Image
+              src="/logo-dark-ink.png"
+              alt={locale === 'en' ? 'addiction society' : '중독사회 addiction society'}
+              width={588}
+              height={242}
+              unoptimized
+              priority
+            />
+          </Link>
           <div className="site-tools">
             <Link href="/admin" locale="ko" className="site-tool" prefetch={false} rel="nofollow">
               {t('admin')}

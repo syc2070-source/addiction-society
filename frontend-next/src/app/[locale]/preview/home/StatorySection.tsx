@@ -12,6 +12,7 @@ import {
   type LoadedExport,
 } from '@/lib/statoryEvidence';
 import styles from './v3.module.css';
+import v4 from './v4.module.css';
 
 /**
  * 「연구는 무엇을 말하나 · Statory 서재」 (SOC-R20 ■5 · R22 ■1) — 유형 타일 여섯.
@@ -63,7 +64,7 @@ export default async function StatorySection({
 
   return (
     <section className={className ?? styles.statory} aria-labelledby="v3-statory-title">
-      <h2 id="v3-statory-title" className={styles.h2}>
+      <h2 id="v3-statory-title" className={v4.title}>
         {t('title')}
       </h2>
       <p className={styles.lead}>{t('desc')}</p>

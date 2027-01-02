@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { selfAlternates } from '@/lib/pageMeta';
 import { BOOK, PART_2, bookHref, bookTitleEn, isPart2 } from '@/lib/book';
-import { bookContents } from '@/lib/writings';
+import { bookContents, liveIntro } from '@/lib/writings';
 import { bookJsonLd } from '@/lib/bookMeta';
 import { serifKr } from '../preview/home/serifFont';
 import s from './book.module.css';
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const en = locale === 'en';
   const title = en ? `${BOOK.titleEn}: ${BOOK.subtitleEn}` : `${BOOK.title}: ${BOOK.subtitle}`;
-  const description = en ? BOOK.introEn : BOOK.intro;
+  const description = (await liveIntro('book'))[en ? 'en' : 'ko'];
   const alternates = selfAlternates(locale, bookHref());
   return {
     title,
@@ -33,6 +33,7 @@ export default async function BookFrontPage({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const en = locale === 'en';
   const { pages, part2, pdf } = await bookContents();
+  const intro = (await liveIntro('book'))[en ? 'en' : 'ko'];
   const name = (slug: string, title: string) => (en ? bookTitleEn(slug) : title);
   // 영어 화면에서도 본문은 한국어 주소로(링크의 hreflang 으로 알린다)
   const to = (slug: string, hash = '') => `${bookHref(slug)}${hash}`;
@@ -58,7 +59,7 @@ export default async function BookFrontPage({ params }: { params: Promise<{ loca
 
   return (
     <main className={`${s.book} ${serifKr.variable}`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: bookJsonLd(locale) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: bookJsonLd(locale, intro) }} />
       <div className={s.kicker}>
         <Link href="/lab">{en ? 'On the Addiction Society' : '중독사회론'}</Link>
       </div>
@@ -67,7 +68,7 @@ export default async function BookFrontPage({ params }: { params: Promise<{ loca
       <p className={s.by}>
         {en ? BOOK.authorEn : BOOK.author} · <time dateTime={BOOK.date}>{BOOK.date}</time>
       </p>
-      <p className={s.intro}>{en ? BOOK.introEn : BOOK.intro}</p>
+      <p className={s.intro}>{intro}</p>
       {en && <p className={s.by}>The book is in Korean. The links below open the Korean pages.</p>}
       <div className={s.actions}>
         <a href={to('part-1')} className={s.button} {...(en ? { hrefLang: 'ko' } : {})}>

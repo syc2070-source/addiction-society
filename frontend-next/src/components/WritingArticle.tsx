@@ -137,6 +137,7 @@ export default function WritingArticle({
   next,
   jsonLd,
   unit,
+  foot,
 }: {
   page: WritingPage;
   slug: string;
@@ -148,6 +149,8 @@ export default function WritingArticle({
   jsonLd?: string;
   /** 앞뒤로 가는 단위의 이름: 장 · 편 */
   unit: string;
+  /** 본문 아래 — 출처로 가는 줄 */
+  foot?: React.ReactNode;
 }) {
   const ids = headingIds(page.blocks);
   const sections = page.blocks.flatMap((b, i) => (b.t === 'h2' ? [{ id: ids[i]!, s: b.s }] : []));
@@ -195,6 +198,7 @@ export default function WritingArticle({
         )}
         <WritingBody blocks={page.blocks} />
       </article>
+      {foot}
       <nav className={s.pager} aria-label={`앞뒤 ${unit}`}>
         {prev ? (
           <Link href={prev.href} rel="prev">

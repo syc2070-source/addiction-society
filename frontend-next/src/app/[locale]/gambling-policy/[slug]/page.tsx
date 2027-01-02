@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import WritingArticle from '@/components/WritingArticle';
-import { ESSAYS, ESSAY_PAGES, essayHref, firstSentences } from '@/lib/essays';
+import { ESSAYS, ESSAY_PAGES, SOURCES_NOTE, essayHref, firstSentences } from '@/lib/essays';
 import { essayJsonLd } from '@/lib/bookMeta';
 import { essayContents, livePage } from '@/lib/writings';
 import { serifKr } from '../../preview/home/serifFont';
@@ -57,6 +58,14 @@ export default async function EssayPage({ params }: Props) {
         next={near(at + 1)}
         jsonLd={essayJsonLd({ slug, title: page.title, desc: firstSentences(page) })}
         unit="편"
+        foot={
+          <aside className={s.sourcesNote} data-sources-note>
+            <p>{SOURCES_NOTE}</p>
+            <Link href={`${essayHref()}#sources`} className={s.link}>
+              출처
+            </Link>
+          </aside>
+        }
       />
     </main>
   );

@@ -253,3 +253,20 @@
   padding: 20px;
   border: 1px solid var(--border);
 }
+
+.intro {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.intro label {
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-sm);
+}
+
+.intro textarea {
+  width: 100%;
+  line-height: 1.6;
+}
