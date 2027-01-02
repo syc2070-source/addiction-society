@@ -55,9 +55,9 @@ export const METHOD_NOTE_EN: Record<string, string> = {
   kcgp_youth_v2:
     'Korea Problem Gambling Agency "Youth Gambling Survey" (2024 onward · approved national statistics No. 469001). Because the survey design changed, its figures cannot be compared with the 2015–2022 "Youth Gambling Problem Survey" (2024 report, explanatory note 10) — so it is kept as a separate indicator from the youth gambling problem severity, at-risk and problem group rates. Weighted values. From 2026 the lifetime question changed (one question on ever having gambled → asked for each type of gambling, and anyone with one or more counts) — not compared with earlier years (2026 report p.21).',
   kocca_game_usage_rate:
-    'KOCCA "Game User Survey" (approved national statistics). 2016–2022 ages 10–65 (the 2022 report also says 10–64 in places) · 2023 ages 10–64 · from 2024 ages 10–69. Because the age range widened, 2023 and 2024 are not compared. Years from 2024 on cover the same ages and can be compared with each other. For ages 10–64 alone the rate was 62.8% in 2024 and 52.7% in 2025 (2025 report p.15). The method changed a little every year (2023 sample 3,000 → 10,000 · 2024 larger online share) — compare years with caution. The −11.5%p in 2023 falls in the year of the design change. From 2026 the arcade answer option says it includes crane machines, and the report advises caution in direct comparison with the previous year (2026 report p.19).',
+    'KOCCA "Game User Survey" (approved national statistics). 2016–2022 ages 10–65 (the 2022 report also says 10–64 in places) · 2023 ages 10–64 · from 2024 ages 10–69. Because the age range widened, 2023 and 2024 are not compared. Years from 2024 on cover the same ages and are compared with each other. For ages 10–64 alone the rate was 62.8% in 2024 and 52.7% in 2025 (2025 report p.15). Up to 2024 the method also changed a little every year, so compare those years with caution (2023 sample 3,000 → 10,000 · 2024 larger online share). The −11.5%p in 2023 falls in the year of the design change. However, from 2026 the arcade answer option says it includes crane machines, so keep this in mind when comparing 2025 with 2026 (2026 report p.19).',
   nia_smartphone_overdependence_rate:
-    'Ministry of Science and ICT and National Information Society Agency (NIA) "Smartphone Overdependence Survey" (approved national statistics). Face-to-face interviews in 10,000 households nationwide · 20,000–30,000 household members. One "smartphone overdependence scale" since 2016 · ages 3–69 — not comparable with values before 2015 (2025 report p.38). Only the overall values stated in press releases and reports; no calculation here.',
+    'Ministry of Science and ICT and National Information Society Agency (NIA) "Smartphone Overdependence Survey" (approved national statistics). Face-to-face interviews in 10,000 households nationwide · 20,000–30,000 household members. One "smartphone overdependence scale" since 2016 · ages 3–69 — not comparable with values before 2015 (2025 report p.38). Overall values as stated in press releases and reports.',
 };
 
 /** WHO GHO 표시값(점추정 [구간]) — 해마다 같은 꼴 */
@@ -237,7 +237,7 @@ export const OBSERVATION_NOTE_EN: Record<string, Record<string, string>> = {
 };
 
 /**
- * 고친 값인데 위 영어 단서가 이미 새 값에 맞춰져 있는 것 — 지표 code → 기간 → 새 한국어 단서의 첫머리.
+ * 고쳐 실은 값 가운데 위 영어 단서가 새 값에 맞춰져 있는 것 — 지표 code → 기간 → 새 한국어 단서의 첫머리.
  * 첫머리가 같을 때만 위 표를 쓴다(다음에 또 고치면 저절로 쓰이지 않는다).
  */
 export const CORRECTED_NOTE_EN: Record<string, Record<string, string>> = {

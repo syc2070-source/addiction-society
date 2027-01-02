@@ -97,7 +97,7 @@ test('every observation note the seed writes has an English note (98 observation
       if (!hasNote) continue;
       noted++;
       want.push(o.period);
-      const en = observationNoteLabel(i.code, { period: o.period, note: 'x' }, 'en');
+      const en = observationNoteLabel(i.code, { period: o.period, note: o.note ?? 'x' }, 'en');
       assert.ok(en, `${i.code} ${o.period}`);
       assert.doesNotMatch(en, HANGUL, `${i.code} ${o.period}`);
     }

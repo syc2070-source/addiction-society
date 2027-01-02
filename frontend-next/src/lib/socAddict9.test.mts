@@ -62,9 +62,9 @@ test('lead study skips poisoning papers by title only, and every type still has 
     data.cards.filter((x) => isPoisoning(x)).map((x) => x.card_id.slice(0, 8)).sort(),
     ['2a81f90d', '3a29f7e6', '6604b540', '8459ae64', 'b178a5de', 'be39806b', 'f320ba6e'],
   );
-  for (const t of ['급성 메탄올 중독', '농약 음독 환자', '식중독 환자', '일산화탄소 중독', 'Acute drug poisoning', 'Carbon monoxide poisoning'])
+  for (const t of ['급성 메탄올 중독', '농약 음독 환자', '식중독 환자', '일산화탄소 중독', 'Acute drug poisoning', 'Carbon monoxide poisoning', 'Carbon monoxide intoxication in adults', '급성 카페인 중독 증례', 'Self-poisoning by paracetamol overdose', 'Acute caffeine intoxication'])
     assert.ok(isPoisoning(c(t) as never), t);
-  for (const t of ['음식중독과 비만', '흡연자의 날숨 일산화탄소', 'Opioid overdose deaths', 'Opioid poisoning deaths', "Recreational use of 'pesticides'", 'Alcohol intoxication and cognition', '비자살적 자해와 SNS 중독', '농약과 흡연', '급성 스트레스와 스마트폰 중독', '마음독서 치료', '생물농약 사용', '알코올 중독', '스마트폰 중독'])
+  for (const t of ['음식중독과 비만', '흡연자의 날숨 일산화탄소', 'Opioid overdose deaths', 'Opioid poisoning deaths', "Recreational use of 'pesticides'", 'Alcohol intoxication and cognition', '비자살적 자해와 SNS 중독', '농약과 흡연', 'Problematic internet use and deliberate self-harm in adolescents', 'Effects of acute alcohol intoxication on risky gambling', 'Acute cannabis intoxication and driving', 'Drug poisoning deaths involving cocaine', '소음독성과 청력', '급성 스트레스와 스마트폰 중독', '마음독서 치료', '생물농약 사용', '알코올 중독', '스마트폰 중독'])
     assert.ok(!isPoisoning(c(t) as never), t);
   assert.ok(!isPoisoning(c('전자담배 고찰', '급성 니코틴 중독이 보고되었다') as never));
 });
