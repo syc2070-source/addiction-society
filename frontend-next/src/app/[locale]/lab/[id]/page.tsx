@@ -9,7 +9,7 @@ import {
   labSummaryLabel,
   reportTitleLabel,
 } from '@/lib/enLabels';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 
 /** 중독사회론의 글 하나 — sections_json(텍스트 섹션) 단순 렌더 */
 
@@ -21,7 +21,7 @@ export async function generateMetadata({
   const { locale, id } = await params;
   const result = await fetchReport(id);
   if (result?.item) {
-    return { title: reportTitleLabel(result.item, locale), alternates: selfAlternates(locale, `/lab/${encodeURIComponent(id)}`) };
+    return { title: reportTitleLabel(result.item, locale), ...selfMeta(locale, `/lab/${encodeURIComponent(id)}`) };
   }
   const t = await getTranslations({ locale, namespace: 'labPage' });
   // 없는 보고 · API 장애: 제 canonical 을 달지 않고 색인 0(R24 리뷰)

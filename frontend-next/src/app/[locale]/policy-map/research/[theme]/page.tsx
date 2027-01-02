@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { byYearDesc, loadStatoryExport, CARD_TYPES } from '@/lib/statoryEvidence';
 import { cardsOfTheme, isTheme, themeCounts } from '@/lib/policyThemes';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import CardList from '../../../evidence/CardList';
 import { serifKr } from '../../../preview/home/serifFont';
 import styles from '../../../preview/home/v3.module.css';
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const t = await getTranslations({ locale, namespace: 'policyMap' });
   return {
     title: isTheme(theme) ? `${t(`theme.${theme}`)} · ${t('title')}` : t('title'),
-    alternates: selfAlternates(locale, `/policy-map/research/${theme}`),
+    ...selfMeta(locale, `/policy-map/research/${theme}`),
     robots: { index: false, follow: true },
   };
 }

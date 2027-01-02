@@ -4,9 +4,9 @@ import type { AppLocale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { fetchReports, type Report } from '@/lib/api';
 import { labSummaryLabel, reportTitleLabel } from '@/lib/enLabels';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import { BOOK, OLD_ESSAY_ID, bookHref } from '@/lib/book';
-import PageKicker from '@/components/PageKicker';
+import { ESSAYS, ESSAY_PAGES, essayHref } from '@/lib/essays';
 
 /**
  * 중독사회론 (/lab) — 책 「위험사회에서 중독사회로」와 글(GET /api/reports)의 목록 (SOC-ADDICT-11 ■2).
@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'labPage' });
-  return { title: t('title'), description: t('desc'), alternates: selfAlternates(locale, '/lab') };
+  return { title: t('title'), description: t('desc'), ...selfMeta(locale, '/lab') };
 }
 
 export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
@@ -39,22 +39,34 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
   return (
     <main className="page-container page-boxes">
       <div className="page-header">
-        <PageKicker text={t('kicker')} title={t('title')} />
-        <h1 className="page-title">{t('title')}</h1>
+        <h1 className="page-title page-title-large">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
       </div>
 
-      <div className="list-grid">
+      <div className="list-grid list-grid-pair">
         <Link href={bookHref()} className="list-item">
           <div className="list-item-meta">
             <span className="tag">{BOOK.date}</span>
             <span className="tag">{en ? BOOK.authorEn : BOOK.author}</span>
           </div>
-          <h3 className="list-item-title">
+          <h2 className="list-item-title">
             {en ? `${BOOK.titleEn}: ${BOOK.subtitleEn}` : `${BOOK.title}: ${BOOK.subtitle}`}
-          </h3>
+          </h2>
           <p className="list-item-desc">{en ? BOOK.introEn : BOOK.intro}</p>
         </Link>
+        <Link href={essayHref()} className="list-item">
+          <div className="list-item-meta">
+            <span className="tag">{ESSAYS.date}</span>
+            <span className="tag">{en ? ESSAYS.authorEn : ESSAYS.author}</span>
+            <span className="tag">{en ? `${ESSAY_PAGES.length} essays` : `글 ${ESSAY_PAGES.length}편`}</span>
+          </div>
+          <h2 className="list-item-title">{en ? ESSAYS.titleEn : ESSAYS.title}</h2>
+          <p className="list-item-desc">{en ? ESSAYS.introEn : ESSAYS.intro}</p>
+        </Link>
+      </div>
+
+      {essays.length > 0 && (
+      <div className="list-grid">
           {essays.map((r) => (
             <Link
               key={r.id}
@@ -78,6 +90,7 @@ export default async function LabPage({ params }: PageProps<'/[locale]/lab'>) {
             </Link>
           ))}
       </div>
+      )}
 
       {!result && <p className="status-note">{tc('unavailable')}</p>}
 

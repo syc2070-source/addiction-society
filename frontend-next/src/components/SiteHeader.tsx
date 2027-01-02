@@ -1,30 +1,37 @@
-import Image from 'next/image';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import HeaderMenu from './HeaderMenu';
 import LocaleSwitch from './LocaleSwitch';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 
 /**
- * 공용 헤더 — 블루프린트 제2장 4그룹 내비.
+ * 공용 머리 두 줄 (SOC-ADDICT-12 ■1).
+ * 윗줄 = 제호 · 소개 문구 | 관리자 · 언어 · 중독뉴스. 아랫줄 = 차림표(데이터 · 분석 · 자료실 · 회복자원).
  */
 export default async function SiteHeader() {
   const t = await getTranslations('nav');
-  const locale = await getLocale();
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        {/* 로고에 국·영문이 모두 포함되어 있으므로 영문 병기 텍스트는 두지 않는다. ko/en 동일. */}
-        <Link href="/" className="site-logo">
-          <Image
-            src="/logo-dark-ink.png"
-            alt={locale === 'en' ? 'addiction society' : '중독사회 addiction society'}
-            width={97}
-            height={40}
-            priority
-          />
-        </Link>
+        <div className="site-top">
+          <div className="site-brand">
+            <Link href="/" className="site-logo">
+              <span className="site-name">{t('siteName')}</span>
+              {t('siteNameSub') && <span className="site-name-sub">{t('siteNameSub')}</span>}
+            </Link>
+            <p className="site-tagline">{t('tagline')}</p>
+          </div>
+          <div className="site-tools">
+            <Link href="/admin" locale="ko" className="site-tool" prefetch={false} rel="nofollow">
+              {t('admin')}
+            </Link>
+            <LocaleSwitch />
+            <a href="https://addictionnews.net" target="_blank" rel="noopener noreferrer" className="site-tool nav-external">
+              {t('addictionNews')}
+            </a>
+          </div>
+        </div>
 
         <HeaderMenu label={t('menu')}>
         <nav id="site-nav" className="site-nav" aria-label={t('main')}>
@@ -55,20 +62,8 @@ export default async function SiteHeader() {
           <span className="nav-group">
             <Link href="/recovery" className="nav-group-label">{t('recovery')}</Link>
           </span>
-          <span className="nav-sep" aria-hidden="true" />
-          {/* 생태계 외부 링크 — 내부 nav와 시각 구분(↗ + 앞의 금) */}
-          <a
-            href="https://addictionnews.net"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-external"
-          >
-            {t('addictionNews')}
-          </a>
         </nav>
         </HeaderMenu>
-
-        <LocaleSwitch />
       </div>
     </header>
   );

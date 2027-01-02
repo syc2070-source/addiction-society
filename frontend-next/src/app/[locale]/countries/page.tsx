@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { byContinent, labelText } from '@/lib/countryPages';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import { TILE_TYPES } from '@/lib/statoryEvidence';
 import CountriesGlobe from './CountriesGlobe';
 import { GLOBE_POINTS_URL, GLOBE_SHAPES_URL, globeModel } from './globeModel';
@@ -19,7 +19,7 @@ import styles from './countries.module.css';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'countries' });
-  return { title: t('title'), description: t('desc'), alternates: selfAlternates(locale, '/countries') };
+  return { title: t('title'), description: t('desc'), ...selfMeta(locale, '/countries') };
 }
 
 export default async function CountriesPage({ params }: { params: Promise<{ locale: string }> }) {

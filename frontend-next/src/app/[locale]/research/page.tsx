@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { fetchResearch } from '@/lib/api';
 import ListPagination from '@/components/ListPagination';
-import { selfAlternates } from '@/lib/pageMeta';
-import PageKicker from '@/components/PageKicker';
+import { selfMeta } from '@/lib/pageMeta';
+import { Link } from '@/i18n/navigation';
+import { typeColorVar } from '@/lib/addictionTypes';
+import { loadStatoryExport, typeTiles } from '@/lib/statoryEvidence';
 
-/** 연구자료 목록 (/research) — 카드 + 검색 수준 이식 */
+/** 연구 자료 (/research) — 위는 유형별 연구 논문으로 가는 길, 아래는 새로 나온 학술 연구의 목록. 두 이름을 하나로 합쳤다(SOC-ADDICT-12 ■2) */
 
 export async function generateMetadata({
   params,
@@ -14,7 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'researchPage' });
-  return { title: t('title'), alternates: selfAlternates(locale, '/research') };
+  return { title: t('title'), ...selfMeta(locale, '/research') };
 }
 
 export default async function ResearchPage({
@@ -31,15 +33,42 @@ export default async function ResearchPage({
   const tc = await getTranslations('common');
   const result = await fetchResearch({ page, search });
   const totalPages = result ? Math.ceil(result.total / result.limit) : 0;
+  const tt = await getTranslations('addictionType');
+  const papers = loadStatoryExport();
+  const tiles = papers ? typeTiles(papers.data, { includeEmpty: false, locale }).filter((x) => x.n > 0) : [];
 
   return (
     <main className="page-container page-boxes">
       <div className="page-header">
-        <PageKicker text={t('kicker')} title={t('title')} />
         <h1 className="page-title">{t('title')}</h1>
         <p className="page-desc">{t('desc')}</p>
       </div>
 
+      {tiles.length > 0 && (
+        <section className="section-block" aria-labelledby="papers-title">
+          <h2 id="papers-title" className="section-title">
+            {t('typesTitle')}
+          </h2>
+          <p className="page-desc">{t('typesDesc')}</p>
+          <ul className="type-links">
+            {tiles.map((x) => (
+              <li key={x.type}>
+                <Link href={`/evidence/${x.type}`} className="type-link">
+                  <span className="type-link-dot" style={{ background: typeColorVar(x.type) }} aria-hidden />
+                  {tt(x.type)}
+                  <span className="type-link-n">{t('typeCount', { n: x.n.toLocaleString(locale) })}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="section-block" aria-labelledby="list-title">
+        <h2 id="list-title" className="section-title">
+          {t('listTitle')}
+        </h2>
+        <p className="page-desc">{t('listDesc')}</p>
       <form method="get" className="search-form">
         <input
           type="text"
@@ -52,6 +81,7 @@ export default async function ResearchPage({
           {tc('searchButton')}
         </button>
       </form>
+      </section>
 
       {!result ? (
         <p className="status-note">{tc('unavailable')}</p>

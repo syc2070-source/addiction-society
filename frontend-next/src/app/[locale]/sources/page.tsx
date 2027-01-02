@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { fetchSources, type Source } from "@/lib/api";
 import { orgLabel } from "@/lib/enLabels";
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import PageKicker from '@/components/PageKicker';
 
 /**
@@ -18,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "sources" });
-  return { title: t("title"), alternates: selfAlternates(locale, '/sources') };
+  return { title: t("title"), ...selfMeta(locale, '/sources') };
 }
 
 const DOMAINS = ["alcohol", "drug", "gambling", "digital", "policy", "multi"];

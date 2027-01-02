@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { AppLocale } from '@/i18n/routing';
 import { fetchTimeline, type TimelineEvent } from '@/lib/api';
 import { broadcastLineLabels, orgLabel } from '@/lib/enLabels';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import { groupBroadcasts } from '@/lib/recentFive';
 import PageKicker from '@/components/PageKicker';
 
@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'timelinePage' });
-  return { title: t('title'), alternates: selfAlternates(locale, '/timeline') };
+  return { title: t('title'), ...selfMeta(locale, '/timeline') };
 }
 
 export default async function TimelinePage({

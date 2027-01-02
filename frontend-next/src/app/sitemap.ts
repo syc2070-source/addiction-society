@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/siteUrl';
 import { evidenceTopics } from '@/lib/evidenceMap';
 import { loadStatoryExport, typesWithCards } from '@/lib/statoryEvidence';
 import { pageOpens, standingSections } from '@/lib/policyMap';
 import { loadStoreIndex } from '@/lib/addictStore';
 import { BOOK, BOOK_PAGES, bookHref } from '@/lib/book';
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+import { ESSAYS, ESSAY_PAGES, essayHref } from '@/lib/essays';
 
 /** 현존 페이지 (locale 무접두사 기준). 새 페이지 추가 시 여기에도 등록할 것 */
 const PATHS = [
@@ -17,6 +17,7 @@ const PATHS = [
   '/lab',
   // 책 첫 화면(한국어 · 영어) — 본문 아홉은 한국어뿐이라 아래에서 따로 넣는다(SOC-ADDICT-11)
   '/book',
+  '/gambling-policy',
   '/policy',
   '/research',
   '/recovery',
@@ -40,9 +41,12 @@ function evidenceTypePaths(): string[] {
 
 /** sitemap.xml — ko(무접두사)·en 쌍 + hreflang alternate */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const chapters: MetadataRoute.Sitemap = BOOK_PAGES.map((p) => ({
-    url: `${SITE_URL}${bookHref(p.slug)}`,
-    lastModified: BOOK.date,
+  const chapters: MetadataRoute.Sitemap = [
+    ...BOOK_PAGES.map((p) => ({ path: bookHref(p.slug), date: BOOK.date })),
+    ...ESSAY_PAGES.map((p) => ({ path: essayHref(p.slug), date: ESSAYS.date })),
+  ].map((p) => ({
+    url: `${SITE_URL}${p.path}`,
+    lastModified: p.date,
     changeFrequency: 'yearly',
     priority: 0.7,
   }));

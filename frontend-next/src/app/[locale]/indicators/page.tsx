@@ -7,7 +7,7 @@ import ReleaseNote from '@/components/ReleaseNote';
 import { dayText, timeText } from '@/lib/asOf';
 import { definitionLabel, unitLabel } from '@/lib/enLabels';
 import { ADDICTION_TYPES, indicatorType } from '@/lib/addictionTypes';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import PageKicker from '@/components/PageKicker';
 
 /** 지표 목록 (/indicators) — 블루프린트 제2장: "숫자는 무엇인가". 지표당 1페이지(SEO). */
@@ -19,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'indicatorsPage' });
-  return { title: t('title'), alternates: selfAlternates(locale, '/indicators') };
+  return { title: t('title'), ...selfMeta(locale, '/indicators') };
 }
 
 export default async function IndicatorsPage({

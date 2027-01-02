@@ -116,5 +116,5 @@ test('menu: group names are bold and stand out more than the items; Recovery fol
   const header = read('src', 'components', 'SiteHeader.tsx');
   assert.match(header, /<Link href="\/recovery" className="nav-group-label">/);
   assert.equal([...header.matchAll(/<span className="nav-group-label">/g)].length, 3);
-  assert.equal([...header.matchAll(/className="nav-sep" aria-hidden="true"/g)].length, 4);
+  assert.equal([...header.matchAll(/className="nav-sep" aria-hidden="true"/g)].length, 3);
 });

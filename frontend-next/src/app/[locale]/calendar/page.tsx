@@ -8,7 +8,7 @@ import {
   type Source,
 } from "@/lib/api";
 import { orgLabel } from "@/lib/enLabels";
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import PageKicker from '@/components/PageKicker';
 
 /**
@@ -25,7 +25,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "calendarPage" });
-  return { title: t("title"), alternates: selfAlternates(locale, '/calendar') };
+  return { title: t("title"), ...selfMeta(locale, '/calendar') };
 }
 
 const EN_MONTHS = [

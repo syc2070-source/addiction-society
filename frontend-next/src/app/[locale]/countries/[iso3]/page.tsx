@@ -18,7 +18,7 @@ import {
 import { fieldToken } from '@/lib/countryFocus';
 import { countriesModel, countryNameOf, labelText, unitText } from '@/lib/countryPages';
 import { isStatusGap, legalStatusNote, statusGap } from '@/lib/legalStatusNote';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import { TILE_TYPES, loadStatoryExport } from '@/lib/statoryEvidence';
 import { middleDots, scopeFull } from '@/lib/storeText';
 import { storeTextEn, withAgencyEn } from '@/lib/storeTextEn';
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const row = rows(locale).find((r) => r.iso3 === iso3);
   return {
     title: row ? `${row.name} · ${t('title')}` : t('title'),
-    alternates: selfAlternates(locale, `/countries/${iso3}`),
+    ...selfMeta(locale, `/countries/${iso3}`),
     // 「자료 준비 중」인 나라 쪽(카드 수만)은 색인하지 않는다 — 곳간 파일이 실리면 열린다
     ...(loadStoreIndex() ? {} : { robots: { index: false, follow: true } }),
   };

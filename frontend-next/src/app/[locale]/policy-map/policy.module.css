@@ -75,6 +75,18 @@
   color: var(--blue-muted);
 }
 
+.figYear {
+  font-size: var(--fs-sm);
+  color: var(--blue-muted);
+}
+
+.updates {
+  margin-top: var(--space-2);
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+}
+
 .figMeasure {
   margin-top: 8px;
   font-size: var(--fs-sm);

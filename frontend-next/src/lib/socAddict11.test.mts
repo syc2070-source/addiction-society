@@ -20,7 +20,7 @@ test('book: the nine pages carry the Word text exactly, in order, with every pic
     ...p.blocks.map((b) => (b.t === 'img' ? b.cap : b.s)),
   ]);
   assert.deepEqual(shown, body.map((p) => p.text).filter(Boolean));
-  assert.equal(ns(shown.join('')).length, 237993);
+  assert.equal(ns(shown.join('')).length, 237777);
   const imgs = pages.flatMap((p) => p.blocks).filter((b) => b.t === 'img');
   assert.equal(imgs.length, body.filter((p) => p.image).length);
   assert.equal(imgs.length, 71);

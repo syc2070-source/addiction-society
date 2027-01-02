@@ -7,18 +7,21 @@ export default async function ListPagination({
   page,
   totalPages,
   search,
+  query,
 }: {
   basePath: string;
   page: number;
   totalPages: number;
   search?: string;
+  /** 골라 둔 다른 조건 */
+  query?: Record<string, string>;
 }) {
   if (totalPages <= 1) return null;
   const tc = await getTranslations('common');
 
   const href = (p: number) => ({
     pathname: basePath,
-    query: { ...(search ? { search } : {}), ...(p > 1 ? { page: p } : {}) },
+    query: { ...query, ...(search ? { search } : {}), ...(p > 1 ? { page: p } : {}) },
   });
 
   return (

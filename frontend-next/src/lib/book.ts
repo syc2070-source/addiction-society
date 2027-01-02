@@ -1,8 +1,8 @@
 /** 책 「위험사회에서 중독사회로」 — 화면 자료(data/book · tools/book-build.mts 가 Word 파일에서 만든다)와 영어 차례 (SOC-ADDICT-11). */
 import index from '../../data/book/index.json';
-import type { BookBlock, BookPage } from './bookDocx';
+import type { BookPage } from './bookDocx';
 
-export type { BookBlock, BookImage, BookPage } from './bookDocx';
+export type { BookPage } from './bookDocx';
 
 export const BOOK = {
   title: '위험사회에서 중독사회로',
@@ -58,18 +58,3 @@ export function sectionsOf(slug: string): string[] {
   for (let i = at + 1; i < index.contents.length && index.contents[i].level > index.contents[at].level; i += 1) out.push(index.contents[i].text);
   return out;
 }
-
-/** 제목마다 자리 이름 — 절은 s1, 그 아래는 s1-2 … */
-export function headingIds(blocks: readonly BookBlock[]): (string | undefined)[] {
-  const n = [0, 0, 0, 0];
-  return blocks.map((b) => {
-    if (b.t === 'img' || b.t === 'p' || b.t === 'li') return undefined;
-    const d = Number(b.t[1]) - 2;
-    n[d] += 1;
-    n.fill(0, d + 1);
-    return `s${n.slice(0, d + 1).join('-')}`;
-  });
-}
-
-/** 사진의 대신 읽을 글 — 사진 글에서 번호와 출처를 뺀 설명 */
-export const imageAlt = (cap: string) => cap.replace(/^<[^>]*>\s*/, '').replace(/\s*출처: [\s\S]*$/, '');

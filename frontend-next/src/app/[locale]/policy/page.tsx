@@ -8,7 +8,7 @@ import {
   englishOrEmpty,
 } from '@/lib/enLabels';
 import { withoutFieldCodes } from '@/lib/policyText';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 import PageKicker from '@/components/PageKicker';
 
 /** 정책문서 목록 (/policy) — 카드 + 검색 수준 이식 (관리자 기능 제외) */
@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'policyPage' });
-  return { title: t('title'), alternates: selfAlternates(locale, '/policy') };
+  return { title: t('title'), ...selfMeta(locale, '/policy') };
 }
 
 export default async function PolicyPage({

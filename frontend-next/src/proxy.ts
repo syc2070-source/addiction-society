@@ -11,10 +11,10 @@ const handle = createMiddleware(routing);
 export default function proxy(request: NextRequest) {
   const response = handle(request);
   // 책 본문은 한국어뿐이다 — 없는 영어 짝을 검색 기계에 알리는 머리글을 뺀다(SOC-ADDICT-11)
-  if (/^\/book\/./.test(request.nextUrl.pathname)) response.headers.delete('link');
+  if (/^\/(?:book|gambling-policy|writings)\/./.test(request.nextUrl.pathname)) response.headers.delete('link');
   return response;
 }
 
 export const config = {
-  matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)',
+  matcher: '/((?!api|trpc|_next|_vercel|book-files/|.*\\..*).*)',
 };

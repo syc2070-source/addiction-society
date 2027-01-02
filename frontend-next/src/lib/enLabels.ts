@@ -178,10 +178,34 @@ export const RECOVERY_DESC_EN: Record<string, string> = {
     'Integrated counseling and rehabilitation for the four major addictions, including alcohol (Addiction Management Center designated by the Ministry of Health and Welfare)',
   '인터넷·스마트폰 과의존 예방 및 상담 (한국지능정보사회진흥원 스마트쉼센터)':
     'Prevention and counseling for internet and smartphone overdependence (Smart Shim Center, National Information Society Agency)',
+  '도박문제 예방과 상담, 치유와 재활 지원 (한국도박문제예방치유원 지역센터)':
+    'Prevention, counseling, treatment and rehabilitation support for gambling problems (regional center of the Korea Problem Gambling Agency)',
+  '마약류 중독 상담과 재활 지원 (한국마약퇴치운동본부)':
+    'Counseling and rehabilitation support for drug addiction (Korean Association Against Drug Abuse)',
+  '마약류 중독자 치료보호기관 (정부 지정)': 'Government-designated treatment institution for drug addiction',
+  '마약류 중독자 치료보호기관 (정부 지정, 권역 치료보호기관)':
+    'Government-designated treatment institution for drug addiction (regional lead institution)',
+  '보건복지부 지정 알코올 전문병원 (2027~2029년)':
+    'Specialty hospital for alcohol disorders, designated by the Ministry of Health and Welfare (2027–2029)',
+  '보건복지부 지정 알코올 전문병원 (2026~2028년)':
+    'Specialty hospital for alcohol disorders, designated by the Ministry of Health and Welfare (2026–2028)',
+  '게임 과몰입 상담과 치료 (게임문화재단 게임과몰입힐링센터)':
+    'Counseling and treatment for game overuse (Game Culture Foundation)',
+  '도박문제 상담전화. 국번 없이 무료, 연중무휴 09:00~22:00':
+    'Gambling problems. Free within Korea, every day 09:00–22:00',
+  '마약류 상담전화. 연중무휴 24시간': 'Drug problems. 24 hours, every day',
+  '정신건강 위기 상담전화. 24시간': 'Mental health crisis. 24 hours',
+  '스마트폰 과의존 대표 상담전화': 'Smartphone overdependence',
+  '자살예방 상담전화': 'Suicide prevention',
+  '단도박모임과 가족모임을 안내하는 공공기관 화면': 'Public agency page listing meetings for gamblers and families',
+  '마약류 자조모임을 안내하는 공공기관 화면': 'Public agency page on self-help groups for drug recovery',
+  '알코올 자조모임을 안내하는 공공기관 화면': 'Public hospital page on self-help meetings for alcohol',
 };
 
 /** 기관 종류 — 이름 끝(긴 것부터) */
 const CENTER_KIND_EN: [string, string][] = [
+  ['도박문제예방치유센터', 'Problem Gambling Prevention and Healing Center'],
+  ['게임과몰입힐링센터', 'Game Overuse Healing Center'],
   ['광역중독관리통합지원센터', 'Metropolitan Addiction Management Center'],
   ['중독관리통합지원센터', 'Addiction Management Center'],
   ['스마트쉼센터', 'Smart Shim Center'],
@@ -230,14 +254,53 @@ function regionPrefix(prefix: string): string {
   return romanizeAddress(prefix);
 }
 
+/** 이름 규칙으로 옮길 수 없는 기관 — 공식 영어 이름이 있으면 그것으로 */
+const RECOVERY_NAME_EN: Record<string, string> = {
+  중앙센터: 'Central Center (Korea Problem Gambling Agency)',
+  정선센터: 'Jeongseon Center (Korea Problem Gambling Agency)',
+  '중앙 함께한걸음센터': 'Central Hamkke Han-georeum Center',
+  '게임과몰입힐링센터 허브센터': 'Game Overuse Healing Center (hub)',
+  국립정신건강센터: 'National Center for Mental Health',
+  국립춘천병원: 'Chuncheon National Hospital',
+  국립공주병원: 'Gongju National Hospital',
+  국립나주병원: 'Naju National Hospital',
+  국립부곡병원: 'Bugok National Hospital',
+  충북대학교병원: 'Chungbuk National University Hospital',
+  원광대학교병원: 'Wonkwang University Hospital',
+  원주세브란스기독병원: 'Wonju Severance Christian Hospital',
+  서울특별시립은평병원: 'Seoul Metropolitan Eunpyeong Hospital',
+  인천광역시의료원: 'Incheon Medical Center',
+  경기도의료원의정부병원: 'Gyeonggi Provincial Medical Center Uijeongbu Hospital',
+  경기도립정신병원: 'Gyeonggi Provincial Psychiatric Hospital',
+  부산시립정신병원: 'Busan Municipal Psychiatric Hospital',
+  광주시립정신병원: 'Gwangju Municipal Psychiatric Hospital',
+  용인정신병원: 'Yongin Psychiatric Hospital',
+  '전북특별자치도 마음사랑병원': 'Maeumsarang Hospital (Jeonbuk)',
+  천주의성요한병원: 'St. John of God Hospital',
+  '의료법인 보람의료재단 보람병원': 'Boram Hospital',
+  '한국도박문제예방치유원 헬프라인': 'Problem gambling helpline (Korea Problem Gambling Agency)',
+  용기한걸음1342: 'Drug helpline 1342',
+  '정신건강 위기상담전화': 'Mental health crisis line',
+  스마트쉼센터: 'Smartphone overdependence helpline (Smart Shim Center)',
+  자살예방상담전화: 'Suicide prevention line',
+  '한국도박문제예방치유원 단도박모임 안내': 'Gamblers Anonymous meetings: guide by the Korea Problem Gambling Agency',
+  '한국마약퇴치운동본부 함께한걸음센터 안내(자조모임)': 'Drug recovery self-help groups: guide by the Korean Association Against Drug Abuse',
+  '국립부곡병원 AA모임 안내': 'Alcoholics Anonymous meetings: guide by Bugok National Hospital',
+};
+
 export function recoveryNameLabel(name: string, locale: string): string {
   if (locale !== 'en') return name;
+  if (RECOVERY_NAME_EN[name]) return RECOVERY_NAME_EN[name];
+  const branch = /^함께한걸음센터 (.+?)(지부|센터)$/.exec(name);
+  if (branch) return `Hamkke Han-georeum Center, ${regionPrefix(branch[1])}`;
   for (const [ko, en] of CENTER_KIND_EN) {
     if (name.endsWith(ko)) {
       const prefix = name.slice(0, -ko.length).trim();
       return prefix ? `${regionPrefix(prefix)} ${en}` : en;
     }
   }
+  const hospital = /^(.+?)(의료원|병원)$/.exec(name);
+  if (hospital) return `${regionPrefix(hospital[1])} ${hospital[2] === '병원' ? 'Hospital' : 'Medical Center'}`;
   return romanizeAddress(name);
 }
 

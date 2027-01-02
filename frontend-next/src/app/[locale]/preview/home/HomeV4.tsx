@@ -1,3 +1,4 @@
+import { kindOf, provinceOf, telHref, uniquePlaces } from '@/lib/recoveryView';
 import { Fragment, type ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -104,18 +105,16 @@ function dotJoin(parts: ReactNode[]): ReactNode {
   ));
 }
 
-/** 구간 하나 — 꼬리말 → 제목 → 한 줄 설명 → 내용 (R21 ■7 문법) */
+/** 구간 하나 — 제목 → 한 줄 설명 → 내용 (SOC-ADDICT-12 ■2: 제목 위의 작은 머리표는 두지 않는다) */
 function Section({
   id,
   tone,
-  kicker,
   title,
   desc,
   children,
 }: {
   id: string;
   tone: string;
-  kicker: string;
   title: string;
   desc?: string;
   children: ReactNode;
@@ -123,7 +122,6 @@ function Section({
   return (
     <section className={`${v.section} ${tone}`} aria-labelledby={id}>
       <div className={v.inner}>
-        <div className={v.kicker}>{kicker}</div>
         <h2 id={id} className={v.title}>
           {title}
         </h2>
@@ -348,12 +346,14 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
 
   // ⑤ 회복자원 — 지역별 곳 수 · 상위 6 + 펼침 · 상담전화(저장된 hotline 행 그대로 · 지금 0)
   const resources = recoveryAll?.data ?? [];
+  // 한 병원이 두 가지로 지정받은 곳은 하나로 센다 · 상담전화와 안내 화면은 기관 수에 넣지 않는다
+  const places = uniquePlaces(resources);
   const byCity = new Map<string, number>();
-  for (const r of resources) if (r.city) byCity.set(r.city, (byCity.get(r.city) ?? 0) + 1);
+  for (const r of places) byCity.set(provinceOf(r.city)!, (byCity.get(provinceOf(r.city)!) ?? 0) + 1);
   const cityRows = [...byCity.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
   const cityMax = Math.max(1, ...cityRows.map(([, n]) => n));
   const TOP = 6;
-  const hotlines = resources.filter((r) => r.type === 'hotline' && r.phone);
+  const hotlines = resources.filter((r) => kindOf(r) === 'hotline' && r.phone);
   const recoveryAction = l === routing.defaultLocale ? '/recovery' : `/${l}/recovery`;
   const bars = (rows: Array<[string, number]>) => (
     <ul className={v.bars}>
@@ -378,10 +378,10 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
         <section className={`${v.section} ${v.worldSection} ${v.toneDown}`} aria-labelledby="world-title">
           <div className={`${v.inner} ${v.world}`}>
             <div className={v.worldText}>
-              <div className={v.kicker}>{t('countries.homeKicker')}</div>
               <h1 id="world-title" className={v.worldTitle}>
                 {t('countries.homeTitle')}
               </h1>
+              <p className={v.desc}>{t('countries.homeLead')}</p>
               <p className={v.worldLine}>
                 <strong>{t('countries.homeTotal', { n: fmt(world.coverage.total) })}</strong>
                 {world.coverage.fields.map((f) => (
@@ -400,6 +400,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
             </div>
             <CountriesGlobe
               variant="home"
+              maxWidth={256}
               locale={l}
               shapesUrl={GLOBE_SHAPES_URL}
               pointsUrl={GLOBE_POINTS_URL}
@@ -430,7 +431,6 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
       {/* ① 한국 10년 — 지구본이 있으면 둘째 구간(제목은 h2), 없으면 맨 위(h1) */}
       <section className={`${v.section} ${v.tone0}`} aria-labelledby="v3-title">
         <div className={v.inner}>
-          <div className={d.kicker}>{t3('kicker')}</div>
           <KoreaTitle id="v3-title" className={d.title}>
             {t3('title')}
           </KoreaTitle>
@@ -657,9 +657,8 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
       <Section
         id="v4-who"
         tone={v.toneUp}
-        kicker={t4('whoKicker')}
         title={t4('whoTitle')}
-        desc={t('ministry.desc')}
+        desc={t4('whoLead')}
       >
         <div className={v.tableWrap}>
           <table className={v.table} aria-label={t('ministry.tableLabel')}>
@@ -698,7 +697,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
 
       {/* ④-앞 중독뉴스에서 온 소식 — 서버가 하루 두 번 받아 둔 것(SOC-ADDICT-8 ■3). 받아 둔 것이 없으면 구간 자체가 없다 */}
       {newsLines.length > 0 && (
-        <Section id="v4-news" tone={v.tone0} kicker={t('news.kicker')} title={t('news.title')} desc={t('news.desc')}>
+        <Section id="v4-news" tone={v.tone0} title={t('news.title')} desc={t('news.desc')}>
           <p className={v.asOf} data-as-of="news">
             {t('news.asOf', { at: timeText(news?.fetchedAt, l) ?? '' })}
           </p>
@@ -736,7 +735,6 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
       <Section
         id="v4-what"
         tone={v.toneDown}
-        kicker={t4('whatKicker')}
         title={t4('whatTitle')}
         desc={t4('whatDesc')}
       >
@@ -832,13 +830,12 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
       <Section
         id="v4-help"
         tone={v.tone0}
-        kicker={t4('helpKicker')}
-        title={
+        title={t4('helpTitle')}
+        desc={
           recoveryAll
-            ? t4('helpTitle', { total: fmt(recoveryAll.total), regions: fmt(cityRows.length) })
-            : tv('recoveryTitle')
+            ? t4('helpLead', { total: fmt(places.length), regions: fmt(cityRows.length) })
+            : t4('helpDesc')
         }
-        desc={t4('helpDesc')}
       >
         <div className={v.helpGrid}>
           <div>
@@ -878,9 +875,8 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
               <ul className={v.helpList} aria-label={t('home.recoveryType.hotline')}>
                 {hotlines.map((r) => (
                   <li key={r.id}>
-                    <span className={v.meta}>{t('home.recoveryType.hotline')}</span>
                     {recoveryNameLabel(r.name, l)}
-                    <a href={`tel:${r.phone}`} className={`${v.link} ${v.phone}`}>
+                    <a href={telHref(r.phone!)} className={`${v.link} ${v.phone}`}>
                       {r.phone}
                     </a>
                   </li>
@@ -907,7 +903,7 @@ export default async function HomeV4({ locale, mode }: { locale: AppLocale; mode
             sources: summary ? fmt(summary.total) : '—',
             indicators: indicatorList ? fmt(indicatorList.total) : '—',
             policy: policy ? fmt(policy.total) : '—',
-            recovery: recoveryAll ? fmt(recoveryAll.total) : '—',
+            recovery: recoveryAll ? fmt(places.length) : '—',
           })}
         </p>
       </footer>

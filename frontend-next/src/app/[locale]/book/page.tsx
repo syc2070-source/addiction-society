@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { selfAlternates } from '@/lib/pageMeta';
-import { BOOK, BOOK_PAGES, PART_2, bookHref, bookTitleEn, isPart2, sectionsOf } from '@/lib/book';
+import { BOOK, PART_2, bookHref, bookTitleEn, isPart2 } from '@/lib/book';
+import { bookContents } from '@/lib/writings';
 import { bookJsonLd } from '@/lib/bookMeta';
 import { serifKr } from '../preview/home/serifFont';
 import s from './book.module.css';
@@ -10,18 +11,20 @@ import s from './book.module.css';
 /** 책 첫 화면 (SOC-ADDICT-11 ■1 · ■4) — 제목 · 소개 · 차례 · PDF. 영어는 소개와 차례만 싣고 본문은 한국어 화면으로 보낸다. */
 
 export const dynamic = 'force-static';
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const en = locale === 'en';
   const title = en ? `${BOOK.titleEn}: ${BOOK.subtitleEn}` : `${BOOK.title}: ${BOOK.subtitle}`;
   const description = en ? BOOK.introEn : BOOK.intro;
+  const alternates = selfAlternates(locale, bookHref());
   return {
     title,
     description,
     authors: [{ name: en ? BOOK.authorEn : BOOK.author }],
-    alternates: selfAlternates(locale, bookHref()),
-    openGraph: { type: 'book', title, description, releaseDate: BOOK.date, siteName: 'Addiction Society', locale: en ? 'en_US' : 'ko_KR' },
+    alternates,
+    openGraph: { type: 'book', url: alternates.canonical, title, description, releaseDate: BOOK.date, siteName: 'Addiction Society', locale: en ? 'en_US' : 'ko_KR' },
   };
 }
 
@@ -29,18 +32,19 @@ export default async function BookFrontPage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   setRequestLocale(locale);
   const en = locale === 'en';
+  const { pages, part2, pdf } = await bookContents();
   const name = (slug: string, title: string) => (en ? bookTitleEn(slug) : title);
   // 영어 화면에서도 본문은 한국어 주소로(링크의 hreflang 으로 알린다)
   const to = (slug: string, hash = '') => `${bookHref(slug)}${hash}`;
-  const pageItem = (p: (typeof BOOK_PAGES)[number]) => (
+  const pageItem = (p: (typeof pages)[number]) => (
     <li key={p.slug}>
       <a href={to(p.slug)} className={s.pageLink} {...(en ? { hrefLang: 'ko' } : {})}>
         {name(p.slug, p.title)}
       </a>
-      {!en && sectionsOf(p.slug).length > 0 && (
+      {!en && p.sections.length > 0 && (
         <ul className={s.sections}>
-          {sectionsOf(p.slug).map((x, i) => (
-            <li key={x}>
+          {p.sections.map((x, i) => (
+            <li key={i}>
               <a href={to(p.slug, `#s${i + 1}`)}>{x}</a>
             </li>
           ))}
@@ -48,9 +52,9 @@ export default async function BookFrontPage({ params }: { params: Promise<{ loca
       )}
     </li>
   );
-  const before = BOOK_PAGES.filter((p, i) => !isPart2(p.slug) && i === 0);
-  const inside = BOOK_PAGES.filter((p) => isPart2(p.slug));
-  const after = BOOK_PAGES.filter((p, i) => !isPart2(p.slug) && i > 0);
+  const before = pages.filter((p, i) => !isPart2(p.slug) && i === 0);
+  const inside = pages.filter((p) => isPart2(p.slug));
+  const after = pages.filter((p, i) => !isPart2(p.slug) && i > 0);
 
   return (
     <main className={`${s.book} ${serifKr.variable}`}>
@@ -69,8 +73,13 @@ export default async function BookFrontPage({ params }: { params: Promise<{ loca
         <a href={to('part-1')} className={s.button} {...(en ? { hrefLang: 'ko' } : {})}>
           {en ? 'Read (in Korean)' : '처음부터 읽기'}
         </a>
-        <a href={BOOK.pdf} className={s.link} download={en ? '' : BOOK.pdfName} type="application/pdf">
-          {en ? 'Download the whole book (PDF, in Korean)' : '책 전체 받기 (PDF)'}
+        <a
+          href={pdf ? '/book-files/pdf/book.pdf' : BOOK.pdf}
+          className={s.link}
+          download={en ? '' : pdf ? `위험사회에서_중독사회로_${pdf}.pdf` : BOOK.pdfName}
+          type="application/pdf"
+        >
+          {en ? `Download the whole book (PDF, in Korean, ${pdf ?? BOOK.date})` : `책 전체 내려받기 (PDF, ${pdf ?? BOOK.date})`}
         </a>
       </div>
 
@@ -81,7 +90,7 @@ export default async function BookFrontPage({ params }: { params: Promise<{ loca
         <ul className={s.contentsList}>
           {before.map(pageItem)}
           <li>
-            <div className={s.partName}>{en ? bookTitleEn('part-2') : PART_2}</div>
+            <div className={s.partName}>{en ? bookTitleEn('part-2') : (part2 ?? PART_2)}</div>
             <ul className={s.nested}>{inside.map(pageItem)}</ul>
           </li>
           {after.map(pageItem)}

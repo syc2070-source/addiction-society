@@ -16,7 +16,7 @@ import {
   unitLabel,
 } from '@/lib/enLabels';
 import { indicatorType } from '@/lib/addictionTypes';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 
 /** 지표 상세 (/indicators/{code}) — 정의·읽는 법 + 추이(시계열 차트) + 분해 + 원본 딥링크(원칙3). */
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
       locale === 'en' && result.indicator.nameEn
         ? result.indicator.nameEn
         : result.indicator.nameKo;
-    return { title, alternates: selfAlternates(locale, `/indicators/${encodeURIComponent(code)}`) };
+    return { title, ...selfMeta(locale, `/indicators/${encodeURIComponent(code)}`) };
   }
   const t = await getTranslations({ locale, namespace: 'indicatorsPage' });
   // 없는 코드 · API 장애: 제 canonical 을 달지 않고 색인 0(R24 리뷰 — 200 짜리 빈 쪽이 색인되지 않게)

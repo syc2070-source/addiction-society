@@ -158,6 +158,11 @@ export interface RecoveryResource {
   phone: string | null;
   website: string | null;
   isVerified: boolean;
+  /** 기관 유형 · 출처 · 확인한 날(SOC-ADDICT-12 ■6) */
+  kind?: string | null;
+  sourceUrl?: string | null;
+  contactSourceUrl?: string | null;
+  checkedOn?: string | null;
 }
 
 function pagedQuery(params: { page?: number; search?: string }, limit = 12) {
@@ -186,16 +191,7 @@ export function fetchResearch(params: { page?: number; search?: string }) {
   ]);
 }
 
-export function fetchRecoveryResources(params: {
-  page?: number;
-  search?: string;
-}) {
-  return get<Paginated<RecoveryResource>>(
-    `/api/recovery/resources?${pagedQuery(params, 24)}`,
-  );
-}
-
-/** 첫 화면 회복자원 상자용 — 유형·지역을 세려고 한 번에 읽는다(지금 73곳). */
+/** 회복 지원 기관 전부 — 유형과 시 · 도로 세고 고르려고 한 번에 읽는다 */
 export function fetchRecoveryAll() {
   return get<Paginated<RecoveryResource>>(
     `/api/recovery/resources?page=1&limit=500`,

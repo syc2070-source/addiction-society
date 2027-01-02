@@ -7,7 +7,11 @@ import { cardsOfType, loadStatoryExport, TILE_TYPES } from '@/lib/statoryEvidenc
 import { subtopicsOf, hrefOf } from '@/lib/evidencePages';
 import { themeCounts } from '@/lib/policyThemes';
 import { pageOpens, standingSections, timelineAreaCounts, type SectionKey } from '@/lib/policyMap';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
+import { fetchIndicator, fetchSources, type Observation } from '@/lib/api';
+import { isProvisional } from '@/lib/asOf';
+import { orgLabel } from '@/lib/enLabels';
+import { POLICY_REVIEWED_ON, fetchPolicyUpdates } from '@/lib/policyUpdates';
 import {
   AREAS4,
   COUNTRIES,
@@ -20,9 +24,12 @@ import {
   REFERENCE,
   RESEARCH,
   SOURCES,
+  SOURCES_CHECKED_ON,
   TIMELINE,
   type Area,
+  type Figure,
   type L10n,
+  type Source,
   type SourceId,
 } from '@/data/policy-map';
 import { serifKr } from '../preview/home/serifFont';
@@ -35,7 +42,7 @@ import p from './policy.module.css';
  * 칸 일곱 — ① 얼마나 ② 누가 맡고 있나(네 줄) ③ 무엇이 바뀌었나 ④ 어디가 비어 있나 ⑤ 다른 나라는 ⑥ 연구는 무엇을 말하나 ⑦ 지역은 지금.
  * 내용은 data/policy-map.ts(원자료 대조표에서 확인한 것만) · 칸 문턱은 lib/policyMap · 수치마다 출처 줄(누르면 원자료).
  * ⑥ 은 근거 카드로 잇는다(유형마다 정책 갈래 · 낱말 규칙 주제 둘) — 모델 판정 0.
- * 모두 빌드 때 정적(쿼리 0 · 클라이언트 JS 0). 서는 칸이 셋 이하면 noindex(미리보기 길만) — 결정 7.
+ * 같은 지표가 지표 자료에 있는 수치는 거기서 읽고(대문과 같은 값), 승인된 갱신도 서버에서 읽는다(SOC-ADDICT-12 ■5). 서는 칸이 셋 이하면 noindex(미리보기 길만) — 결정 7.
  */
 
 type Params = { locale: string };
@@ -55,15 +62,18 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: t('title'),
     description: t('desc'),
-    alternates: selfAlternates(locale, '/policy-map'),
+    ...selfMeta(locale, '/policy-map'),
     robots: pageOpens(standingSections()) ? undefined : { index: false, follow: true },
   };
 }
 
-function Sources({ ids, locale, label }: { ids: SourceId[]; locale: string; label: string }) {
+/** 확인한 날은 그 줄의 출처 가운데 가장 이른 날로 적는다 */
+async function Sources({ ids, locale, label }: { ids: SourceId[]; locale: string; label: string }) {
   if (ids.length === 0) return null;
+  const t = await getTranslations('policyMap');
+  const checked = ids.map((id) => (SOURCES[id] as Source).checkedOn ?? SOURCES_CHECKED_ON).sort()[0];
   return (
-    <p className={p.src}>
+    <p className={p.src} data-policy-source>
       {label} ·{' '}
       {ids.map((id, i) => {
         const s = SOURCES[id];
@@ -77,6 +87,8 @@ function Sources({ ids, locale, label }: { ids: SourceId[]; locale: string; labe
           </span>
         );
       })}
+      {' · '}
+      {t('checkedOn', { date: checked })}
     </p>
   );
 }
@@ -84,14 +96,12 @@ function Sources({ ids, locale, label }: { ids: SourceId[]; locale: string; labe
 function Section({
   id,
   tone,
-  kicker,
   title,
   desc,
   children,
 }: {
   id: string;
   tone: string;
-  kicker: string;
   title: string;
   desc?: string;
   children: ReactNode;
@@ -99,7 +109,6 @@ function Section({
   return (
     <section className={`${v.section} ${tone}`} aria-labelledby={id} id={id.replace(/^h-/, '')}>
       <div className={v.inner}>
-        <div className={v.kicker}>{kicker}</div>
         <h2 id={id} className={v.title}>
           {title}
         </h2>
@@ -141,6 +150,49 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
   const themes = loaded ? themeCounts(loaded.data.cards) : [];
   const counts = timelineAreaCounts();
 
+  // ① 지표 자료에 있는 수치 — 가장 최근 값 · 연도 · 잠정 여부 · 출처
+  const figures = [...FIGURES, ...MORE_FIGURES];
+  const [details, sourceList, updates] = await Promise.all([
+    Promise.all(figures.map((f) => (f.indicator ? fetchIndicator(f.indicator) : null))),
+    fetchSources({}),
+    fetchPolicyUpdates(),
+  ]);
+  const live = new Map<string, { o: Observation; org: string }>();
+  figures.forEach((f, i) => {
+    const d = details[i];
+    const o = d?.observations
+      .filter((x) => x.geo === 'KR' && (!x.qualifier || x.qualifier === 'total'))
+      .sort((a, b) => b.period.localeCompare(a.period))[0];
+    const src = sourceList?.data.find((s) => s.id === (o?.sourceId ?? d?.indicator.sourceId));
+    if (f.indicator && o) live.set(f.indicator, { o, org: src ? orgLabel(src, locale) : '' });
+  });
+  const valueOf = (f: Figure) => {
+    if (!f.indicator) return f.value;
+    const x = live.get(f.indicator);
+    if (!x) return null;
+    return f.unit ? Number(x.o.value).toLocaleString(locale) : `${x.o.value}%`;
+  };
+  const figureNote = (f: Figure) => {
+    const x = f.indicator ? live.get(f.indicator) : undefined;
+    if (!x) return <Sources ids={f.src} locale={locale} label={srcLabel} />;
+    return (
+      <p className={p.src} data-policy-source>
+        {srcLabel} ·{' '}
+        <a href={x.o.sourceUrl} target="_blank" rel="noopener noreferrer">
+          {x.org || srcLabel}
+        </a>
+        {' · '}
+        {t('checkedOn', { date: x.o.fetchedAt.slice(0, 10) })}
+        {' · '}
+        <Link href={`/indicators/${f.indicator}`}>{t('indicatorLink')}</Link>
+      </p>
+    );
+  };
+  const yearOf = (f: Figure) => {
+    const x = f.indicator ? live.get(f.indicator) : undefined;
+    return x ? `${t('fromIndicator', { year: x.o.period })}${isProvisional(x.o) ? ` · ${t('provisional')}` : ''}` : null;
+  };
+
   const order: SectionKey[] = ['size', 'who', 'changes', 'gaps', 'abroad', 'research', 'local'];
   const tones = [v.tone0, v.toneUp, v.toneDown];
   const shownOrder = order.filter((k) => standing.has(k));
@@ -150,7 +202,6 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
     <main className={`${styles.dark} ${styles.page} ${v.page} ${serifKr.variable} blue-preview`}>
       <section className={`${v.section} ${v.tone0}`} aria-labelledby="h-policy">
         <div className={v.inner}>
-          <div className={v.kicker}>{t('kicker')}</div>
           <h1 id="h-policy" className={styles.title}>
             {t('title')}
           </h1>
@@ -168,7 +219,7 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
       </section>
 
       {standing.has('size') && (
-        <Section id="h-size" tone={tone('size')} kicker={t('size.kicker')} title={t('size.title')} desc={t('size.desc')}>
+        <Section id="h-size" tone={tone('size')} title={t('size.title')} desc={t('size.desc')}>
           <ul className={p.figGrid} style={{ listStyle: 'none' }}>
             {FIGURES.map((f) => (
               <li
@@ -179,14 +230,15 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
                 <AreaTag area={f.area} label={area(f.area)} />
                 <div className={p.figLabel}>{L(f.label, locale)}</div>
                 <div className={p.figValue}>
-                  {f.value}
+                  {valueOf(f) ?? '—'}
                   {f.unit && <span className={p.figUnit}>{t(`unit.${f.unit}`)}</span>}
                 </div>
+                {yearOf(f) && <p className={p.figYear}>{yearOf(f)}</p>}
                 <p className={p.figMeasure}>
                   <span className={p.soLabel}>{t('size.measuredBy')}</span>
                   {L(f.measure, locale)}
                 </p>
-                <Sources ids={f.src} locale={locale} label={srcLabel} />
+                {figureNote(f)}
               </li>
             ))}
           </ul>
@@ -197,11 +249,12 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
               <li key={f.label.en} className={p.moreItem}>
                 <AreaTag area={f.area} label={area(f.area)} />
                 <div>
-                  {L(f.label, locale)} · <span className={p.moreValue}>{f.value}</span>
+                  {L(f.label, locale)} · <span className={p.moreValue}>{valueOf(f) ?? '—'}</span>
                   {f.unit && t(`unit.${f.unit}`)}
+                  {yearOf(f) && ` · ${yearOf(f)}`}
                 </div>
                 <p className={p.figMeasure}>{L(f.measure, locale)}</p>
-                <Sources ids={f.src} locale={locale} label={srcLabel} />
+                {figureNote(f)}
               </li>
             ))}
           </ul>
@@ -209,7 +262,7 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
       )}
 
       {standing.has('who') && (
-        <Section id="h-who" tone={tone('who')} kicker={t('who.kicker')} title={t('who.title')} desc={t('who.desc')}>
+        <Section id="h-who" tone={tone('who')} title={t('who.title')} desc={t('who.desc')}>
           <div className={p.layers}>
             <div className={p.layer}>
               <h3 className={p.layerTitle}>{t('who.row.ministry')}</h3>
@@ -257,7 +310,7 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
         <Section
           id="h-changes"
           tone={tone('changes')}
-          kicker={t('changes.kicker')}
+         
           title={t('changes.title')}
           desc={t('changes.desc')}
         >
@@ -282,11 +335,32 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
               list: counts.map((c) => `${area(c.area)} ${c.n}`).join(' · '),
             })}
           </p>
+          {updates && updates.items.length > 0 && (
+            <>
+              <h3 className={p.moreTitle}>{t('updatesTitle')}</h3>
+              <ul className={p.updates}>
+                {updates.items.map((u) => (
+                  <li key={u.id}>
+                    {locale === 'ko' ? u.title : t('updateKorean')}
+                    <p className={p.src} data-policy-source>
+                      {srcLabel} ·{' '}
+                      <a href={u.url} target="_blank" rel="noopener noreferrer">
+                        {locale === 'ko' ? u.org : t('updateOriginal')}
+                      </a>
+                      {' · '}
+                      {u.date}
+                      {u.checkedOn && ` · ${t('checkedOn', { date: u.checkedOn })}`}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </Section>
       )}
 
       {standing.has('gaps') && (
-        <Section id="h-gaps" tone={tone('gaps')} kicker={t('gaps.kicker')} title={t('gaps.title')} desc={t('gaps.desc')}>
+        <Section id="h-gaps" tone={tone('gaps')} title={t('gaps.title')} desc={t('gaps.desc')}>
           <ul className={p.kv}>
             {GAPS.map((g) => (
               <li key={g.label.en} className={p.kvItem}>
@@ -304,7 +378,7 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
       )}
 
       {standing.has('abroad') && (
-        <Section id="h-abroad" tone={tone('abroad')} kicker={t('abroad.kicker')} title={t('abroad.title')} desc={t('abroad.desc')}>
+        <Section id="h-abroad" tone={tone('abroad')} title={t('abroad.title')} desc={t('abroad.desc')}>
           <ul className={p.countries}>
             {COUNTRIES.map((c) => (
               <li key={c.country.en} className={p.country}>
@@ -328,7 +402,7 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
         <Section
           id="h-research"
           tone={tone('research')}
-          kicker={t('research.kicker')}
+         
           title={t('research.title')}
           desc={t('research.desc')}
         >
@@ -379,7 +453,7 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
       )}
 
       {standing.has('local') && (
-        <Section id="h-local" tone={tone('local')} kicker={t('local.kicker')} title={t('local.title')} desc={t('local.desc')}>
+        <Section id="h-local" tone={tone('local')} title={t('local.title')} desc={t('local.desc')}>
           <ul className={p.kv}>
             {LOCAL.map((g) => (
               <li key={g.label.en} className={p.kvItem}>
@@ -397,6 +471,9 @@ export default async function PolicyMapPage({ params }: { params: Promise<Params
 
       <section className={`${v.section} ${v.toneDown}`} aria-label={t('referenceLabel')}>
         <div className={v.inner}>
+          <p className={p.reference} data-policy-review>
+            {t('review', { date: [updates?.reviewedOn ?? '', POLICY_REVIEWED_ON].sort()[1] })}
+          </p>
           <p className={p.reference}>{L(REFERENCE, locale)}</p>
           <p className={p.reference}>
             <Link href="/" className={v.link}>

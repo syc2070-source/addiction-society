@@ -48,6 +48,7 @@ export default function CountriesGlobe({
   labels,
   scopes,
   variant = 'page',
+  maxWidth = 440,
 }: {
   locale: string;
   shapesUrl: string;
@@ -60,6 +61,8 @@ export default function CountriesGlobe({
   /** 영어 화면의 범위 글 — 열쇠는 한국어 범위 글의 지문 · 없으면 「일부만 잰 값」 알림만 */
   scopes?: Record<string, string>;
   variant?: 'page' | 'home';
+  /** 지구본의 가장 큰 너비(px) */
+  maxWidth?: number;
 }) {
   const mount = useRef<HTMLDivElement>(null);
   const globe = useRef<Globe | null>(null);
@@ -95,7 +98,7 @@ export default function CountriesGlobe({
           shapes,
           points: (small as { points?: unknown[] }).points ?? [],
           locale,
-          maxWidth: 440,
+          maxWidth,
           linkable: (iso3: string) => linkSet.has(iso3),
           hrefFor,
           onPick: (iso3: string) => router.push(`/countries/${iso3}${picked.current}`),

@@ -16,7 +16,12 @@ export interface Source {
   /** 발행 · 공포 · 보도 시점(화면의 출처 줄) */
   date: string;
   url: string;
+  /** 원문과 맞추어 본 날 — 없으면 SOURCES_CHECKED_ON */
+  checkedOn?: string;
 }
+
+/** 출처를 열어 수치와 조문을 맞추어 본 날(SOC-ADDICT-12 ■5). 그날 열리지 않은 원문은 앞서 확인한 날을 따로 적는다 */
+export const SOURCES_CHECKED_ON = '2027-01-02';
 
 const law = (name: string) => `https://www.law.go.kr/법령/${name}`;
 
@@ -100,6 +105,7 @@ export const SOURCES = {
     title: { ko: '보도자료(학교 도박 예방교육 연 2회 이상)', en: 'Press release (school gambling-prevention education twice a year)' },
     date: '2026.5.7',
     url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=280710',
+    checkedOn: '2026-11-12',
   },
   mohw20260508: {
     org: { ko: '보건복지부', en: 'Ministry of Health and Welfare' },
@@ -112,12 +118,31 @@ export const SOURCES = {
     title: { ko: '2027년 예산안 보도자료', en: '2027 budget proposal press release' },
     date: '2026.9.4',
     url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=286351',
+    checkedOn: '2026-11-12',
   },
   ncmhSurvey2021: {
     org: { ko: '보건복지부 · 국립정신건강센터', en: 'Ministry of Health and Welfare · National Center for Mental Health' },
     title: { ko: '2021년 정신건강실태조사', en: 'National Mental Health Survey 2021' },
     date: '2021',
     url: 'https://mhs.ncmh.go.kr/menu.es?mid=a10501070000',
+  },
+  mohw20261230: {
+    org: { ko: '보건복지부', en: 'Ministry of Health and Welfare' },
+    title: { ko: '제6기 1차 연도 전문병원 지정 보도자료', en: 'Press release: specialty hospitals, 6th cycle, 1st year' },
+    date: '2026.12',
+    url: 'https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493391',
+  },
+  mohwSpecialty: {
+    org: { ko: '보건복지부', en: 'Ministry of Health and Welfare' },
+    title: { ko: '전문병원 지정 현황', en: 'List of designated specialty hospitals' },
+    date: '현행',
+    url: 'https://www.mohw.go.kr/menu.es?mid=a10702010100',
+  },
+  bugokHospitals: {
+    org: { ko: '국립부곡병원', en: 'Bugok National Hospital' },
+    title: { ko: '마약류 중독자 치료보호기관 목록', en: 'List of drug treatment-protection institutions' },
+    date: '현행',
+    url: 'https://www.bgnmh.go.kr/drugOrgan/mdtrtOrgList.es?mid=a30105010000',
   },
   mohw20231229: {
     org: { ko: '보건복지부', en: 'Ministry of Health and Welfare' },
@@ -137,6 +162,7 @@ export const SOURCES = {
     title: { ko: 'Brown 외, CCBHC 시범사업의 응급실 방문 · 입원 효과', en: 'Brown et al., Impacts of the CCBHC Demonstration on ED Visits and Hospitalizations' },
     date: '2023',
     url: 'https://doi.org/10.1176/appi.ps.20220410',
+    checkedOn: '2026-11-12',
   },
   caOntario2020: {
     org: { ko: '캐나다 온타리오주 보건부', en: 'Ontario Ministry of Health' },
@@ -149,6 +175,7 @@ export const SOURCES = {
     title: { ko: 'Mental Health and Addictions Centre of Excellence Act, 2019', en: 'Mental Health and Addictions Centre of Excellence Act, 2019' },
     date: '2019.12',
     url: 'https://www.ontario.ca/laws/statute/19m17',
+    checkedOn: '2026-11-12',
   },
   auWa2015: {
     org: { ko: '호주 서호주 주정부', en: 'Government of Western Australia' },
@@ -204,12 +231,14 @@ export const SOURCES = {
     title: { ko: 'Hughes 외, 아동기 부정적 경험의 건강 영향 메타분석', en: 'Hughes et al., effect of multiple adverse childhood experiences on health' },
     date: '2017',
     url: 'https://doi.org/10.1016/S2468-2667(17)30118-4',
+    checkedOn: '2026-11-12',
   },
   hawkins1992: {
     org: { ko: 'Psychological Bulletin', en: 'Psychological Bulletin' },
     title: { ko: 'Hawkins · Catalano · Miller, 위험 · 보호 요인', en: 'Hawkins, Catalano & Miller, risk and protective factors' },
     date: '1992',
     url: 'https://doi.org/10.1037/0033-2909.112.1.64',
+    checkedOn: '2026-11-12',
   },
   // ── ① 얼마나 — 국가 조사 · 백서 ──
   kostatSdg2026: {
@@ -235,6 +264,7 @@ export const SOURCES = {
     title: { ko: '2025년 스마트폰 과의존 실태조사 결과 보도자료, 4페이지', en: '2025 Smartphone Overdependence Survey press release, p.4' },
     date: '2026.3.26',
     url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=278528',
+    checkedOn: '2026-11-12',
   },
   spoWhitePaper2025: {
     org: { ko: '공소청(옛 대검찰청)', en: "Public Prosecution Service (formerly Supreme Prosecutors' Office)" },
@@ -259,6 +289,7 @@ export const SOURCES = {
     title: { ko: '제20차(2024년) 청소년건강행태조사 통계, 결과표 13', en: '20th (2024) Youth Health Behavior Survey statistics, Table 13' },
     date: '2024.12',
     url: 'https://kdca.go.kr/yhs/yhshmpg/result/yhsresult/statsBookList.do',
+    checkedOn: '2026-11-12',
   },
 } satisfies Record<string, Source>;
 
@@ -445,7 +476,9 @@ export const LAYERS: LayerRow[] = [
 export interface Figure {
   area: Area4;
   label: L10n;
-  value: string;
+  /** 지표 자료에 같은 지표가 있으면 그 지표 — 값 · 연도 · 잠정 여부 · 출처를 거기서 읽고 value 는 비워 둔다 */
+  indicator?: string;
+  value: string | null;
   /** 값 뒤에 붙는 단위(% 는 값에 들어 있음) */
   unit: 'people' | 'age' | null;
   /** 무엇으로 쟀나(대상 · 정의 · 자료 연도) */
@@ -461,24 +494,26 @@ export const FIGURES: Figure[] = [
   {
     area: 'alcohol',
     label: { ko: '성인 고위험음주율', en: 'Adult high-risk drinking' },
-    value: '13.8%',
+    indicator: 'knhanes_high_risk_drinking_rate',
+    value: null,
     unit: null,
     measure: {
-      ko: '19세 이상 · 한 번에 남 7잔(여 5잔) 이상을 주 2회 이상 · 2005년 인구로 연령표준화 · 2023년 · 국민건강영양조사',
-      en: 'Adults 19+ · 7+ drinks (women 5+) per occasion at least twice a week · age-standardised to 2005 population · 2023 · KNHANES',
+      ko: '19세 이상 · 한 번에 남자 7잔(여자 5잔) 이상을 주 2회 이상 마시는 비율 · 2005년 인구로 연령표준화 · 국민건강영양조사',
+      en: 'Adults 19+ · 7+ drinks (women 5+) per occasion at least twice a week · age-standardised to 2005 population · KNHANES',
     },
-    src: ['kostatSdg2026'],
+    src: [],
   },
   {
     area: 'drugs',
     label: { ko: '마약류 사범 단속 인원', en: 'People arrested for drug offences' },
-    value: '23,403',
+    indicator: 'spo_drug_offenders_total',
+    value: null,
     unit: 'people',
     measure: {
-      ko: '모든 단속 기관이 붙잡은 사람 수(사용 실태가 아니다) · 2025년',
-      en: 'People caught by all enforcement agencies (not a measure of use) · 2025',
+      ko: '모든 단속 기관이 적발한 인원(사용 실태가 아니다) · 마약류 범죄백서',
+      en: 'People caught by all enforcement agencies (not a measure of use) · Drug Crime White Paper',
     },
-    src: ['spoWhitePaper2025'],
+    src: [],
   },
   {
     area: 'gambling',
@@ -494,13 +529,14 @@ export const FIGURES: Figure[] = [
   {
     area: 'digital',
     label: { ko: '스마트폰 과의존 위험군', en: 'Smartphone overdependence risk group' },
-    value: '22.7%',
+    indicator: 'nia_smartphone_overdependence_rate',
+    value: null,
     unit: null,
     measure: {
-      ko: '3~69세 스마트폰 이용자 · 1만 가구 면접 · 잠재적 위험군 + 고위험군 · 2025년',
-      en: 'Smartphone users aged 3–69 · 10,000 households, face-to-face · potential + high risk · 2025',
+      ko: '3~69세 스마트폰 이용자 · 1만 가구 면접 · 잠재적 위험군 + 고위험군 · 스마트폰 과의존 실태조사',
+      en: 'Smartphone users aged 3–69 · 10,000 households, face-to-face · potential + high risk · Smartphone Overdependence Survey',
     },
-    src: ['msit20260326'],
+    src: [],
   },
 ];
 
@@ -516,11 +552,15 @@ export const MORE_FIGURES: Figure[] = [
   },
   {
     area: 'gambling',
-    label: { ko: '도박 경험률(초4~고3)', en: 'Ever gambled (grade 4 to grade 12)' },
-    value: '4.3%',
+    label: { ko: '청소년 도박 경험률(초4~고3)', en: 'Youth who ever gambled (grade 4 to grade 12)' },
+    indicator: 'kcgp_youth_v2',
+    value: null,
     unit: null,
-    measure: { ko: '재학생 1만3,368명 · 한 번이라도 · 2024년 승인통계', en: '13,368 students · ever, at least once · 2024 approved statistic' },
-    src: ['kcgp2024'],
+    measure: {
+      ko: '재학생 가운데 한 번이라도 도박을 해 보았다고 답한 비율 · 2026년부터 도박 유형별로 물어 집계하므로 이전 해와 비교하지 않는다 · 청소년 도박 실태조사',
+      en: 'Students who have ever gambled · from 2026 the survey asks by type of gambling, so earlier years are not compared · Youth Gambling Survey',
+    },
+    src: [],
   },
   {
     area: 'gambling',
@@ -528,14 +568,14 @@ export const MORE_FIGURES: Figure[] = [
     value: '11.3',
     unit: 'age',
     measure: {
-      ko: '2022년 시범 조사(승인통계 전) — 2024년 승인통계(12.9세)와 설계가 달라 이어 보지 않는다',
+      ko: '2022년 시범 조사(승인통계 전) — 2024년 승인통계(12.9세)와 설계가 달라 비교하지 않는다',
       en: '2022 pilot round (before approval) — different design from the 2024 approved survey (12.9), not a trend',
     },
     src: ['mogef20240328', 'kcgp2024'],
   },
   {
     area: 'gambling',
-    label: { ko: '불법도박 매출 가운데 온라인 몫', en: 'Online share of illegal-gambling turnover' },
+    label: { ko: '불법도박 매출 가운데 온라인 비중', en: 'Online share of illegal-gambling turnover' },
     value: '71.2%',
     unit: null,
     measure: {
@@ -557,7 +597,7 @@ export const MORE_FIGURES: Figure[] = [
     label: { ko: '마약류 사범 가운데 20 · 30대', en: 'Drug offenders in their 20s and 30s' },
     value: '59.4%',
     unit: null,
-    measure: { ko: '2025년 단속 인원 기준(백서에 찍힌 값)', en: 'Share of 2025 arrests (as printed in the white paper)' },
+    measure: { ko: '2025년 단속 인원 기준(백서에 표기된 값)', en: 'Share of 2025 arrests (as printed in the white paper)' },
     src: ['spoWhitePaper2025'],
   },
   {
@@ -694,7 +734,7 @@ export const GAPS: GapItem[] = [
   },
   {
     label: {
-      ko: '마약류 중독 치료비율 가운데 인천참사랑병원 · 국립부곡병원 두 곳의 몫',
+      ko: '마약류 중독 치료 실적 가운데 인천참사랑병원 · 국립부곡병원 두 곳의 비중',
       en: 'Share of drug-addiction treatment at two hospitals (Incheon Chamsarang, National Bugok)',
     },
     value: { ko: '97%(2022) → 86%(2023) → 77%(2024년 1~9월)', en: '97% (2022) → 86% (2023) → 77% (Jan–Sep 2024)' },
@@ -703,14 +743,23 @@ export const GAPS: GapItem[] = [
   },
   {
     label: { ko: '알코올 질환 전문병원', en: 'Specialty hospitals for alcohol disorders' },
-    value: { ko: '2024년 운영 8곳(제5기 지정 7곳)', en: '8 operating in 2024 (7 designated in the 5th cycle)' },
-    note: { ko: '2023.12.29 지정 발표', en: 'Designation announced 29 Dec 2023' },
-    src: ['mohw20231229'],
+    value: { ko: '7곳(2027년 1월)', en: '7 (January 2027)' },
+    note: {
+      ko: '2026년 12월 30일 발표에서 6곳이 2027~2029년 전문병원으로 지정되었고, 1곳은 2026~2028년 지정 기관이다. 2024년에는 8곳이었다.',
+      en: 'Six were designated for 2027–2029 in the 30 Dec 2026 announcement; one holds a 2026–2028 designation. There were 8 in 2024.',
+    },
+    src: ['mohw20261230', 'mohwSpecialty', 'mohw20231229'],
   },
   {
     label: { ko: '중독관리통합지원센터', en: 'Addiction Management Support Centers' },
-    value: { ko: '60곳(2025)', en: '60 (2025)' },
-    src: ['mohw20250306'],
+    value: { ko: '63곳', en: '63' },
+    note: { ko: '보건복지부 현황 목록(2026년 3월 수정)', en: 'Ministry list (updated March 2026)' },
+    src: ['mohwCenters'],
+  },
+  {
+    label: { ko: '마약류 중독자 치료보호기관', en: 'Designated drug treatment-protection institutions' },
+    value: { ko: '33곳(권역 치료보호기관 11곳 포함)', en: '33 (including 11 regional lead institutions)' },
+    src: ['bugokHospitals'],
   },
   {
     label: { ko: '마약류 투약사범의 치료보호 참여율', en: 'Treatment-protection participation of drug users charged with use' },
@@ -724,7 +773,7 @@ export const GAPS: GapItem[] = [
   },
 ];
 
-// ─────────────────────────────── ⑤ 다른 나라는 ───────────────────────────────
+// ─────────────────────────────── ⑤ 해외 사례 ───────────────────────────────
 
 export interface CountryItem {
   country: L10n;
@@ -889,7 +938,7 @@ export const LOCAL: LocalItem[] = [
     label: { ko: '대전의 센터', en: 'Centers in Daejeon' },
     value: { ko: '5곳 — 대덕구 · 동구 · 서구 · 유성구 · 중구', en: '5 — Daedeok-gu, Dong-gu, Seo-gu, Yuseong-gu, Jung-gu' },
     note: {
-      ko: '같은 페이지 위의 지역별 요약에는 「대전(4)」로 적혀 있다',
+      ko: '같은 화면의 지역별 요약에는 「대전(4)」로 표기되어 있다',
       en: 'The regional summary at the top of the same page says "Daejeon (4)"',
     },
     src: ['mohwCenters'],
@@ -904,6 +953,6 @@ export const LOCAL: LocalItem[] = [
 // ─────────────────────────────── 참고(강연 · 틀로만) ───────────────────────────────
 
 export const REFERENCE: L10n = {
-  ko: '참고: 이 페이지는 무엇을 어떤 차례로 볼지의 틀을 김영호(을지대학교), 「변화하는 중독문제와 지역 중독정책의 방향」, 2026년 중독예방의 날 기념 정책토론회 「대전의 중독관리, 기반을 전략으로」 기조강연(2026)에서 빌렸다. 수치와 문장은 강연 자료가 아니라 각 칸의 원자료에서 확인해 새로 썼다.',
+  ko: '참고: 이 페이지는 구성의 틀을 김영호(을지대학교), 「변화하는 중독문제와 지역 중독정책의 방향」, 2026년 중독예방의 날 기념 정책토론회 「대전의 중독관리, 기반을 전략으로」 기조강연(2026)에서 참고하였다. 수치와 문장은 강연 자료가 아니라 각 칸의 원자료에서 확인해 새로 썼다.',
   en: 'Reference: the order of this page follows the outline of a keynote by Kim Young-ho (Eulji University), "Changing addiction problems and the direction of local addiction policy", at the 2026 Addiction Prevention Day policy forum in Daejeon (2026). Figures and text were checked against the primary sources cited in each section, not taken from the talk.',
 };

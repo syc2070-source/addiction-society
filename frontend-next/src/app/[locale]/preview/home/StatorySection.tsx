@@ -63,7 +63,6 @@ export default async function StatorySection({
 
   return (
     <section className={className ?? styles.statory} aria-labelledby="v3-statory-title">
-      <div className={styles.kicker}>{t('kicker')}</div>
       <h2 id="v3-statory-title" className={styles.h2}>
         {t('title')}
       </h2>

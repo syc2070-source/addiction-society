@@ -54,7 +54,12 @@ test('every shown value has at least one source; every source id exists and link
     ...RESEARCH,
     ...LOCAL.filter((g) => g.value !== null),
   ];
-  for (const x of shown) assert.ok(x!.src.length > 0, JSON.stringify(x).slice(0, 80));
+  // 지표 자료에서 읽는 수치는 출처도 거기서 온다(SOC-ADDICT-12 ■5) — 값을 여기 적어 두지 않는다
+  for (const x of shown) {
+    const live = (x as { indicator?: string }).indicator;
+    if (live) assert.equal((x as { value: unknown }).value, null, live);
+    else assert.ok(x!.src.length > 0, JSON.stringify(x).slice(0, 80));
+  }
   for (const id of usedSourceIds()) assert.ok(hasSource(id), id);
   for (const [id, s] of Object.entries(SOURCES)) assert.match(s.url, /^https:\/\//, id);
   // 비어 있다고 적는 칸은 출처를 달지 않는다(지어내기 0)

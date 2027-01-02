@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl';
 import { routing, type AppLocale } from '@/i18n/routing';
 import type { Metadata } from 'next';
 import HomeV4 from './preview/home/HomeV4';
-import { selfAlternates } from '@/lib/pageMeta';
+import { selfMeta } from '@/lib/pageMeta';
 
 /**
  * 대문 / · /en (SOC-R22 ■2) — 전체 파랑 v4(R21 미리보기와 같은 HomeV4 · mode 'home').
@@ -16,7 +16,7 @@ import { selfAlternates } from '@/lib/pageMeta';
 /** 대문의 canonical = / · /en (SOC-R24 ■5 — 레이아웃은 이제 박지 않는다) */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { alternates: selfAlternates(locale, '') };
+  return { ...selfMeta(locale, '') };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

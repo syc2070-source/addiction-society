@@ -234,32 +234,105 @@ a {
   max-width: var(--content-max);
   width: calc(100% - 2 * var(--gutter));
   margin: 0 auto;
-  padding: var(--space-2) 0;
+  padding: 10px 0 8px;
+}
+
+/* 윗줄 — 왼쪽 제호와 소개 문구, 오른쪽 관리자 · 언어 · 중독뉴스 (SOC-ADDICT-12 ■1) */
+.site-top {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
-/* 로고 이미지(국·영문 포함) — 텍스트 병기 없음 */
+.site-brand {
+  min-width: 0;
+}
+
 .site-logo {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  color: var(--text-main);
 }
 
-.site-logo img {
-  display: block;
-  height: 40px;
-  width: auto;
+.site-name {
+  font-size: 2.25rem; /* 36 */
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.site-name-sub {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.site-tagline {
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.site-tools {
+  display: flex;
+  align-items: center;
+  gap: 0 var(--space-2);
+  flex: none;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.site-tool {
+  color: var(--text-muted);
+}
+
+.site-tool:hover {
+  color: var(--text-main);
+}
+
+.nav-external,
+.site-tool.nav-external {
+  color: var(--link);
+}
+
+.locale-switch {
+  display: flex;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.locale-switch a.active {
+  color: var(--text-main);
+  font-weight: var(--fw-medium);
+}
+
+/* 아랫줄 — 차림표 */
+.site-menu {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.site-menu-button {
+  display: none;
 }
 
 .site-nav {
   display: flex;
-  gap: var(--space-1) var(--space-2);
   flex-wrap: wrap;
+  gap: 2px var(--space-2);
   font-size: var(--fs-sm);
   color: var(--text-muted);
-  margin-left: auto;
+}
+
+.site-nav a {
+  white-space: nowrap;
 }
 
 .site-nav a:hover,
@@ -270,25 +343,11 @@ a {
 .nav-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-1);
+  gap: 0 12px;
   align-items: baseline;
 }
 
-/* 좁은 화면에서 이름이 낱말 가운데서 꺾이지 않게 — 묶음 안에서 이름째로 줄을 바꾼다(SOC-ADDICT-2 · 「나라」를 더한 뒤) */
-.site-nav a {
-  white-space: nowrap;
-}
-
-/* 외부(생태계) 링크 — 앞의 금(.nav-sep)과 링크 색으로 구분 */
-.nav-external {
-  color: var(--link);
-}
-
-.nav-external:hover {
-  color: var(--text-main);
-}
-
-/* 묶음 이름(SOC-ADDICT-5 ■3): 항목보다 굵고 진하게. 항목 없이 혼자 있는 「회복자원」도 같은 규칙 */
+/* 묶음 이름 — 아래 항목보다 굵게 */
 .nav-group-label,
 .site-nav a.nav-group-label {
   font-weight: var(--fw-strong);
@@ -299,7 +358,6 @@ a {
   color: var(--link);
 }
 
-/* 묶음 사이의 세로 금 */
 .nav-sep {
   align-self: center;
   width: 1px;
@@ -308,111 +366,62 @@ a {
   opacity: 0.6;
 }
 
-.locale-switch {
-  display: flex;
-  gap: var(--space-1);
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-
-.locale-switch a.active {
-  color: var(--text-main);
-  font-weight: var(--fw-medium);
-}
-
-/* 차림표 단추 — 좁은 화면에서만 보인다(SOC-ADDICT-4 ■6) */
-.site-menu {
-  margin-left: auto;
-}
-
-.site-menu-button {
-  display: none;
-}
-
-/* 한 줄에 다 들어가지 않을 때(영어 화면 · 1312 아래)는 첫 줄에 로고와 언어, 둘째 줄에 차림표. 두 줄 모두 칸의 왼끝에서 시작해 오른끝에서 끝난다 */
-@media (min-width: 1130px) and (max-width: 1311px) {
+@media (max-width: 859px) {
   .site-header-inner {
-    row-gap: var(--space-1);
+    padding: 8px 0;
   }
 
-  .site-header-inner .locale-switch {
-    margin-left: auto;
+  .site-top {
+    display: block;
   }
 
-  .site-menu {
-    order: 3;
-    flex-basis: 100%;
+  .site-tools {
+    order: -1;
+    justify-content: flex-end;
+    font-size: 0.8125rem;
+    min-height: 28px;
   }
 
-  .site-menu .site-nav {
-    justify-content: space-between;
-  }
-}
-
-@media (min-width: 1130px) {
-  .site-header-inner:lang(en) {
-    row-gap: var(--space-1);
+  /* 좁은 화면: 도구 셋 → 제호와 차림 단추 → 소개 문구 */
+  .site-top {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
   }
 
-  .site-header-inner:lang(en) .locale-switch {
-    margin-left: auto;
+  .site-name {
+    font-size: 1.875rem; /* 30 */
   }
 
-  .site-header-inner:lang(en) .site-menu {
-    order: 3;
-    flex-basis: 100%;
-  }
-
-  .site-header-inner:lang(en) .site-nav {
-    justify-content: space-between;
-    gap: var(--space-1);
-  }
-
-  .site-header-inner:lang(en) .nav-group {
-    gap: 0 6px;
-  }
-}
-
-/* 영어 차림표가 둘째 줄 하나에 들어가게 사이를 좁힌다 */
-@media (min-width: 1130px) and (max-width: 1311px) {
-  .site-header-inner:lang(en) .site-nav {
-    gap: var(--space-1) 4px;
-  }
-
-  .site-header-inner:lang(en) .nav-group {
-    gap: 0 5px;
-  }
-}
-
-/* 「On the Addiction Society」가 들어간 뒤에도 영어 차림표가 한 줄에 서게 */
-@media (min-width: 1130px) and (max-width: 1259px) {
-  .site-header-inner:lang(en) .site-nav {
+  .site-name-sub {
     font-size: 0.75rem;
   }
-}
 
-@media (max-width: 1129px) {
-  .site-header-inner {
-    flex-wrap: nowrap;
-    gap: var(--space-2);
+  .site-brand {
+    padding-right: 92px;
+  }
+
+  .site-tagline {
+    margin-right: -92px;
+    font-size: 0.8125rem;
   }
 
   .site-menu {
-    order: 3;
-    margin-left: 0;
-  }
-
-  .site-header-inner .locale-switch {
-    margin-left: auto;
-    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .site-menu-button {
+    position: absolute;
+    top: 38px;
+    right: var(--gutter);
     display: inline-flex;
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    padding: 0 14px;
+    padding: 0 12px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--card-bg);
@@ -442,8 +451,8 @@ a {
     top: 100%;
     left: 0;
     right: 0;
-    max-height: calc(100vh - 100%);
-    max-height: calc(100dvh - 73px);
+    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
     overflow-y: auto;
     padding: var(--space-1) var(--gutter) var(--space-3);
     background: var(--bg);
@@ -1171,4 +1180,76 @@ body:has(.page-boxes) .content-plate {
   background: #fef3f2;
   color: #7a271a;
   overflow-wrap: anywhere;
+}
+
+/* 목록 화면의 고르기 칸 · 출처 줄 · 유형 길 (SOC-ADDICT-12) */
+.search-form-wrap {
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.search-field {
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.search-field-grow {
+  flex: 1 1 220px;
+}
+
+.search-field select,
+.search-field input {
+  width: 100%;
+  max-width: 100%;
+}
+
+.source-line {
+  margin-top: var(--space-1);
+  font-size: var(--fs-caption);
+}
+
+.source-line a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.type-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 var(--space-4);
+  list-style: none;
+}
+
+.type-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+}
+
+.type-link-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.type-link-n {
+  font-size: var(--fs-sm);
+  opacity: 0.8;
+}
+.list-count {
+  grid-column: 1 / -1;
+  font-size: var(--fs-sm);
+}
+
+.page-title.page-title-large {
+  font-size: 2.25rem;
 }

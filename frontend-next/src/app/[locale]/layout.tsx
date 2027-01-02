@@ -5,18 +5,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import { SITE_URL } from '@/lib/siteUrl';
 import '../globals.css';
 
 /** ko/en 정적 생성 */
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
-
-/**
- * 사이트 기준 URL. Vercel 환경변수 NEXT_PUBLIC_SITE_URL로 지정
- * (도메인 전환 전에는 프리뷰/프로덕션 vercel.app URL, 전환 후 addictionsociety.net).
- */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 /** locale별 SEO 메타데이터 — OG + hreflang alternate 포함 */
 export async function generateMetadata({

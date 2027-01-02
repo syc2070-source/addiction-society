@@ -12,7 +12,7 @@
     "groupAnalysis": "Analysis",
     "evidenceMap": "Evidence map",
     "lab": "On the Addiction Society",
-    "policyMap": "Policy overview",
+    "policyMap": "Korea's policy",
     "groupArchive": "Archive",
     "policy": "Policy",
     "research": "Research",
@@ -20,7 +20,11 @@
     "addictionNews": "Addiction News ↗",
     "countries": "Countries",
     "main": "Main",
-    "menu": "Menu"
+    "menu": "Menu",
+    "tagline": "Reading addiction in Korea and the world through data and policy",
+    "admin": "Admin",
+    "siteName": "Addiction Society",
+    "siteNameSub": ""
   },
   "footer": {
     "tagline": "A data observatory reading addiction as a structural signal of society",
@@ -176,7 +180,7 @@
   "researchPage": {
     "kicker": "Research",
     "title": "Research",
-    "desc": "Academic research on addiction, with publication details and summaries.",
+    "desc": "Research on addiction. The first part lists checked papers by type of addiction; the second lists newly published studies with publication details and summaries.",
     "searchPlaceholder": "Search: title, authors, keywords",
     "basis": {
       "gate": "Addiction research",
@@ -185,14 +189,42 @@
     "basisTitle": {
       "gate": "Listed because the title, keywords or abstract mention addiction terms",
       "reviewed": "Listed after an editor checked it"
-    }
+    },
+    "typesTitle": "Papers by type of addiction",
+    "typesDesc": "Papers checked before they are listed. Choose a type to see findings and sources.",
+    "listTitle": "Newly published studies",
+    "listDesc": "Publication details and summaries collected daily from academic databases.",
+    "typeCount": "{n} papers"
   },
   "recoveryPage": {
-    "kicker": "Recovery Resources",
-    "title": "Recovery Resources",
-    "desc": "Counseling centers, self-help groups and hotlines for recovery.",
-    "searchPlaceholder": "Search: name, address, description",
-    "verified": "✓ Verified"
+    "kicker": "Recovery Support Services",
+    "title": "Recovery Support Services",
+    "desc": "Counselling, treatment and rehabilitation services and helplines from official lists, each with its source and the date it was checked.",
+    "searchPlaceholder": "In Korean, e.g. 중구",
+    "verified": "Official list",
+    "kindLabel": "Type",
+    "allKinds": "All types",
+    "regionLabel": "Region",
+    "allRegions": "All regions",
+    "searchLabel": "Name or address",
+    "count": "{n} results",
+    "openSite": "Open website",
+    "openGuide": "Open guide page",
+    "source": "Source",
+    "officialList": "official list",
+    "contactSource": "contact details",
+    "checkedOn": "checked {date}",
+    "kind": {
+      "addiction_center": "Addiction management center",
+      "gambling_center": "Problem gambling center",
+      "drug_center": "Drug counseling center",
+      "drug_hospital": "Designated drug treatment hospital",
+      "alcohol_hospital": "Specialty hospital for alcohol",
+      "game_center": "Game overuse center",
+      "smart_rest_center": "Smart Shim Center",
+      "hotline": "Helpline",
+      "selfhelp_link": "Self-help groups"
+    }
   },
   "ministry": {
     "desc": "Each type of addiction — alcohol, gambling, internet, gaming, drugs — falls under a different ministry and a different implementing agency.",
@@ -265,7 +297,6 @@
     "footerStats": "Sources followed {sources} · indicators {indicators} · policy documents {policy} · recovery resources {recovery}"
   },
   "homeV3": {
-    "kicker": "Korea · the last ten years",
     "title": "Addiction trends in Korea (last 10 years)",
     "lead": "Addiction is not an individual moral failure but a structural risk signal for society as a whole. Each type is drawn from one representative national indicator, exactly as published.",
     "heroMeta": "{points} values · {from}–{to}",
@@ -284,25 +315,24 @@
     "scaleIndexNote": "Index view: each value ÷ that indicator's first value × 100, so the large chart and the five small ones share one scale. It is for comparison only; the original values are as published."
   },
   "homeV4": {
-    "scaleLine": "{cards} research cards · {korea} from Korea · {countries} countries and territories",
-    "scaleNote": "As of the cards added on {date} · cards with no country stated are not counted in the number of countries and territories.",
-    "whoKicker": "Responsible ministries",
-    "whoTitle": "Responsible ministries by addiction type",
-    "whatKicker": "Recent releases",
-    "whatTitle": "Recent releases, broadcasts and upcoming releases",
+    "scaleLine": "{cards} research papers · {korea} from Korea · {countries} countries and territories",
+    "scaleNote": "As of the papers added on {date} · papers with no country stated are not counted in the number of countries and territories.",
+    "whoTitle": "Korea's Addiction Policy Agencies",
+    "whatTitle": "Recent Releases and Broadcasts",
     "whatDesc": "The five most recent releases and broadcasts, and the releases coming next. Clips of one programme with the same broadcast date in the title share one line.",
     "recentTitle": "Latest five",
     "nextTitle": "Upcoming releases",
-    "helpKicker": "Recovery support services",
-    "helpTitle": "{total} recovery resources · {regions} regions",
-    "helpDesc": "Search by region or organisation name, or see how many places each region has.",
+    "helpTitle": "Recovery Support Services",
+    "helpDesc": "Search by region or organisation name.",
     "topRegions": "Top {n} regions by number of places",
     "allRegions": "See all {n} regions →",
     "helpCardTitle": "If you need help now",
-    "helpAll": "All recovery resources →",
+    "helpAll": "All recovery support services →",
     "bottomLeft": "Addiction Society · addiction research, indicators and timeline",
     "bottomRight": "Sources are given with each chart and table",
-    "sameBroadcast": "{n} clips from this broadcast"
+    "sameBroadcast": "{n} clips from this broadcast",
+    "whoLead": "The ministries and implementing agencies for each type of addiction.",
+    "helpLead": "{total} services in {regions} provinces and cities. Search by region or name."
   },
   "statory": {
     "kicker": "Research",
@@ -321,7 +351,7 @@
     "noExcerpt": "The licence of this study does not allow an excerpt, so only the title and source are shown",
     "pageMeta": "{type} · Research",
     "pageHead": "Only studies that have been checked are listed · as of {date}",
-    "pageCount": "{n} cards · {k} from Korea · newest year first",
+    "pageCount": "{n} papers · {k} from Korea · newest year first",
     "back": "← Home",
     "colCountry": "Country",
     "colSample": "Sample",
@@ -378,17 +408,16 @@
     "desc": "For each country, indicators grouped by field and area, each with its value, year and source. Figures are shown as published by each agency.",
     "homeLink": "Browse by country →",
     "indicatorsLink": "Data by country →",
-    "homeKicker": "World · data by country",
-    "homeTitle": "Addiction around the world, country by country",
-    "homeTotal": "{n} countries",
+    "homeTitle": "World · Data by Country",
+    "homeTotal": "{n} countries and territories",
     "homeField": "{field} {n}",
     "homeFieldFilling": "{field} {n} (still being filled in)",
     "homeSource": "Data: WHO · UNODC · World Bank · national regulators · as of {date}",
     "homeHint": "Drag with the mouse to turn the globe. Select a country to open its page. On a phone, swipe left or right to turn it.",
     "homeMore": "See the country list →",
     "preparingTitle": "Data in preparation",
-    "preparingBody": "Indicator data by country is not ready yet. For now this page shows only the number of research cards on this site for each country.",
-    "preparingCountry": "Indicator data for this country is not ready yet. For now only research card counts are shown.",
+    "preparingBody": "Indicator data by country is not ready yet. For now this page shows only the number of research papers on this site for each country.",
+    "preparingCountry": "Indicator data for this country is not ready yet. For now only research paper counts are shown.",
     "storeHead": "Data: WHO · UNODC · World Bank · national regulators · as of {date} · {n} countries",
     "countryHead": "Data: WHO · UNODC · World Bank · national regulators · as of {date} · every figure carries its year and source",
     "globeTitle": "Globe",
@@ -404,7 +433,7 @@
     "allTitle": "{field} · countries with data",
     "allUnit": "number of indicators",
     "allValue": "indicators: {v}",
-    "cardsValue": "research cards: {v}",
+    "cardsValue": "research papers: {v}",
     "allNote": "Darker shading means more indicators with a value for that country. Point at a country to see the number of indicators and the years of their values. Pick an indicator to shade by its value.",
     "manyLabel": "{name} ({n} countries)",
     "singleLabel": "{name} ({country})",
@@ -429,14 +458,14 @@
       "XX": "Other"
     },
     "rowField": "{field} {n}",
-    "rowCards": "{n} research cards",
-    "listNoteStore": "The number beside each field is the count of indicators with a value for that country. Research card counts are counted from the research cards on this site.",
-    "listNotePreparing": "The number beside each type is the count of research cards for that country. Cards with no country stated are not counted.",
+    "rowCards": "{n} research papers",
+    "listNoteStore": "The number beside each field is the count of indicators with a value for that country. Research paper counts are counted from the research papers on this site.",
+    "listNotePreparing": "The number beside each type is the count of research papers for that country. Papers with no country stated are not counted.",
     "fieldN": "Field {n}",
     "layerN": "Area {n}",
-    "cardsGroup": "Research cards",
-    "cardsUnit": "cards",
-    "cardsNote": "Counted from the research cards on this site, by country. Cards with no country stated are left out.",
+    "cardsGroup": "Research papers",
+    "cardsUnit": "papers",
+    "cardsNote": "Number of research papers by country. Papers with no country stated are not counted.",
     "latestNote": "{area} · values as published for each country; the year and the population measured can differ between countries (see each country page)",
     "notCarried": "{n} indicators in this area are not shown yet",
     "notCarriedCountry": "In total, {n} indicators for this country are not shown yet.",
@@ -456,19 +485,20 @@
     "yearUnknown": "Reference year not stated",
     "policyLine": "Policy summary · {n} of {total} items have a value",
     "policyNone": "Policy summary · no official figure",
-    "cardsHead": "Research cards on this site",
-    "cardsNone": "No research card on this site names this country yet.",
-    "cardsLine": "{n} research cards",
-    "cardsLink": "See {type} research cards →",
+    "cardsHead": "Research papers on this site",
+    "cardsNone": "No research paper on this site names this country yet.",
+    "cardsLine": "{n} research papers",
+    "cardsLink": "See {type} research papers →",
     "newsLine": "{n} news items",
-    "evidenceNote": "Research card lists are grouped by type. A list filtered to this country is not available yet.",
+    "evidenceNote": "Research paper lists are grouped by type. A list filtered to this country is not available yet.",
     "categoryNote": "This indicator is recorded as text. Each value has its own colour; select a country to read its value.",
     "partialNote": "Partial coverage: one state, one sector or part of a year. See the country page for the scope.",
     "fieldNav": "Choose a field",
     "fieldAll": "All fields",
     "fieldRows": "indicators: {n}",
     "fieldNone": "This country has no data for this field yet. The other fields are shown below.",
-    "pickedMark": "Selected on the globe"
+    "pickedMark": "Selected on the globe",
+    "homeLead": "Addiction around the world, country by country."
   },
   "evidenceMap": {
     "kicker": "Evidence Map",
@@ -509,22 +539,21 @@
     "back": "← All evidence maps"
   },
   "policyMap": {
-    "kicker": "Policy",
     "title": "Addiction policy in Korea",
-    "desc": "How large · who is responsible · what changed · where the gaps are · other countries · research · local services — in that order. Every figure has a source line that links to the primary document.",
+    "desc": "In order: scale, responsible agencies, changes, treatment gaps, other countries, research evidence and local services. Every figure links to its primary source.",
     "tocLabel": "On this page",
     "toc": {
-      "size": "How large",
-      "who": "Who is responsible",
-      "changes": "What changed",
-      "gaps": "Where the gaps are",
-      "abroad": "Other countries",
-      "research": "What research says",
-      "local": "Local services"
+      "size": "Scale",
+      "who": "Responsible Agencies",
+      "changes": "Policy Changes",
+      "gaps": "Treatment Gaps",
+      "abroad": "Other Countries",
+      "research": "Research Evidence",
+      "local": "Local Services"
     },
     "source": "Source",
     "noPublicData": "No public data",
-    "noPublicDataNote": "\"No public data\" means this page could not confirm a value in the public government or agency documents it checked.",
+    "noPublicDataNote": "\"No public data\" means no value could be confirmed in public government or agency documents.",
     "unit": {
       "people": " people",
       "age": " years"
@@ -537,18 +566,16 @@
       "common": "Cross-cutting"
     },
     "size": {
-      "kicker": "1 · Scale",
-      "title": "One headline figure per area",
-      "desc": "One national figure for each area.",
+      "title": "Scale",
+      "desc": "One headline figure for each of four areas: alcohol, drugs, gambling and digital devices.",
       "measuredBy": "Measured by",
-      "notComparable": "These four figures are measured in different ways and cannot be compared with one another: population (age), definition (risk group, prevalence, arrests) and data year differ from card to card.",
+      "notComparable": "These four figures cannot be compared with one another: age range, definition (risk group, prevalence, arrests) and data year all differ.",
       "moreTitle": "More — youth, drugs, illegal gambling"
     },
     "who": {
-      "kicker": "2 · Responsible bodies",
-      "title": "Law · national survey · services · funding",
+      "title": "Responsible Agencies",
       "desc": "For each area: the ministry in charge, the laws, national surveys, service providers and funding. Areas: alcohol, drugs, gambling, digital devices.",
-      "so": "So",
+      "so": "In short",
       "row": {
         "ministry": "Ministry",
         "law": "Law",
@@ -558,41 +585,36 @@
       }
     },
     "changes": {
-      "kicker": "3 · Changes",
-      "title": "Changes since 2022",
-      "desc": "Only changes confirmed in government announcements or law, in date order.",
+      "title": "Policy Changes",
+      "desc": "Changes since 2022 confirmed in government announcements or law, in date order.",
       "planned": "planned",
       "count": "{n} in all — {list}."
     },
     "gaps": {
-      "kicker": "4 · Gaps",
-      "title": "Reaching treatment, and treatment providers",
-      "desc": "Share reaching treatment · specialty hospitals · treatment-protection institutions · centers and staff."
+      "title": "Treatment Gaps",
+      "desc": "Treatment use, specialty hospitals, treatment-protection institutions, support centers and staff."
     },
     "abroad": {
-      "kicker": "5 · Other countries",
-      "title": "Integrated approaches abroad",
-      "desc": "Only countries whose original documents were found.",
+      "title": "Other Countries",
+      "desc": "Integrated approaches abroad. Only countries whose original documents were confirmed.",
       "merged": "What",
       "basis": "Founding document",
       "evaluation": "Outcome evaluation",
-      "noEvaluation": "Not found"
+      "noEvaluation": "No evaluation found"
     },
     "research": {
-      "kicker": "6 · Research evidence",
-      "title": "Research behind the policies",
-      "desc": "Five documents from international bodies and journals, and links to the research cards on this site.",
-      "policyCardsTitle": "Studies on policy in each area",
+      "title": "Research Evidence",
+      "desc": "International documents and journal articles behind the policies, and policy papers on this site.",
+      "policyCardsTitle": "Policy papers in each area",
       "policyCards": "{n} studies on policy",
       "policyRule": "Studies whose title or summary contains words such as policy, regulation, law, tax, price, advertising, sales or licensing.",
       "themesTitle": "By topic",
-      "themeCards": "{n} cards",
+      "themeCards": "{n} papers",
       "themeRule": "Chosen by words in the title or summary: case management — \"case management\"; prevention programmes — \"prevention program/intervention/curriculum\", \"school/family/community-based prevention\" and their Korean forms, excluding relapse, suicide, infection and transmission prevention."
     },
     "local": {
-      "kicker": "7 · Local services",
-      "title": "Addiction Management Support Centers",
-      "desc": "Only facts confirmed in public documents."
+      "title": "Local Services",
+      "desc": "The state of the Addiction Management Support Centers. Only facts confirmed in public documents."
     },
     "theme": {
       "case-management": "Case management",
@@ -602,11 +624,19 @@
       "case-management": "Studies whose title or summary contains \"case management\" or its Korean form.",
       "prevention-program": "Studies whose title or summary contains \"prevention program/intervention/curriculum\", \"school/family/community-based prevention\" or their Korean forms, excluding relapse, suicide, infection and transmission prevention."
     },
-    "themeCount": "{n} cards · {types} types",
+    "themeCount": "{n} papers · {types} types",
     "researchKicker": "Policy · research evidence",
     "backToPolicy": "← Back to policy",
     "referenceLabel": "Reference",
-    "backHome": "← Home"
+    "backHome": "← Home",
+    "checkedOn": "checked {date}",
+    "review": "The whole page is reviewed every quarter (January, April, July and October). Last review: {date}",
+    "provisional": "provisional",
+    "fromIndicator": "{year}",
+    "indicatorLink": "See the indicator →",
+    "updatesTitle": "Recently confirmed changes",
+    "updateKorean": "Policy update (text in Korean)",
+    "updateOriginal": "Original (Korean)"
   },
   "releases": {
     "note": "{year} results have been published · the value will appear here once checked",
@@ -620,7 +650,7 @@
   },
   "news": {
     "kicker": "Addiction News",
-    "title": "From Addiction News",
+    "title": "Addiction News",
     "desc": "Recent top, policy and recovery stories on Addiction News. Only stories whose original title is in English are listed; each title links to the original article.",
     "asOf": "As of {at}",
     "more": "More on Addiction News →",
