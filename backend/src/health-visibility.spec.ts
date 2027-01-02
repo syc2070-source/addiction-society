@@ -2,6 +2,7 @@ import { type DataSource } from 'typeorm';
 import { BroadcastItem } from './sources/entities/broadcast-item.entity';
 import { EcoInboxItem } from './evidence/entities/eco-inbox.entity';
 import { Research } from './research/entities/research.entity';
+import { Observation } from './indicators/entities/observation.entity';
 import { broadcastBuckets, visibilityCounts } from './health-visibility';
 
 // SOC-R23 ■3 — 숨김 · 보관 수: COUNT 만 · 칸마다 실패하면 null · 쓰기 0.
@@ -48,6 +49,11 @@ describe('visibilityCounts (SOC-R23 ■3)', () => {
       new Map<unknown, (w: Where) => number>([
         [Research, (w) => (w?.reviewDecision === 'hide' ? 4 : 120)],
         [EcoInboxItem, () => 0], // 받는 문은 꺼진 채 — 0 행
+        [
+          Observation,
+          (w) =>
+            w?.status === 'approved' ? 99 : w?.status === 'pending' ? 2 : 102,
+        ],
       ]),
       [
         { reason: null, n: '21' },
@@ -68,6 +74,7 @@ describe('visibilityCounts (SOC-R23 ■3)', () => {
         hidden: 0,
       },
       eco: { total: 0, hidden: 0, withdrawn: 0 },
+      observations: { approved: 99, pending: 2, other: 1 },
     });
     expect(calls).toContainEqual([
       'Research',

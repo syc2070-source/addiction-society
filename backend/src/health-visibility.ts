@@ -1,6 +1,7 @@
 import { type DataSource } from 'typeorm';
 import { BroadcastItem } from './sources/entities/broadcast-item.entity';
 import { EcoInboxItem } from './evidence/entities/eco-inbox.entity';
+import { Observation } from './indicators/entities/observation.entity';
 import { Research } from './research/entities/research.entity';
 import {
   SOURCE_ARCHIVED,
@@ -33,6 +34,8 @@ export interface VisibilitySummary {
   research: { approved: number; hidden: number } | null;
   broadcasts: BroadcastVisibility | null;
   eco: { total: number; hidden: number; withdrawn: number } | null;
+  /** 지표 값 — 공개되지 않은 줄(검수를 기다리거나 버린 것)이 남아 있나 (SOC-ADDICT-10) */
+  observations: { approved: number; pending: number; other: number } | null;
 }
 
 async function orNull<T>(f: () => Promise<T>): Promise<T | null> {
@@ -69,7 +72,7 @@ export function broadcastBuckets(
 export async function visibilityCounts(
   ds: DataSource,
 ): Promise<VisibilitySummary> {
-  const [r, b, e] = await Promise.all([
+  const [r, b, e, o] = await Promise.all([
     orNull(async () => {
       const research = ds.getRepository(Research);
       const [approved, hidden] = await Promise.all([
@@ -99,6 +102,15 @@ export async function visibilityCounts(
       ]);
       return { total, hidden, withdrawn };
     }),
+    orNull(async () => {
+      const obs = ds.getRepository(Observation);
+      const [total, approved, pending] = await Promise.all([
+        obs.count(),
+        obs.count({ where: { status: 'approved' } }),
+        obs.count({ where: { status: 'pending' } }),
+      ]);
+      return { approved, pending, other: total - approved - pending };
+    }),
   ]);
-  return { research: r, broadcasts: b, eco: e };
+  return { research: r, broadcasts: b, eco: e, observations: o };
 }

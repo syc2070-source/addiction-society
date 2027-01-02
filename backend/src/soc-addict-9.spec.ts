@@ -2,7 +2,6 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import type { QueryRunner } from 'typeorm';
 import { SeedInsertOnly } from './common/seed-insert-only';
-import { IndicatorsScheduler } from './indicators/indicators.scheduler';
 import { pendingReleases } from './indicators/pending-releases';
 import { seedIsAhead } from './indicators/seed/data-files';
 import {
@@ -328,46 +327,6 @@ describe('사흘 잇달아 실패하면 한 번 알린다 (■4)', () => {
     expect(rows.get('news')?.days).toBe(1);
     await run('collect:research');
     expect(sent).toHaveLength(1);
-  });
-});
-
-describe('PDF 점검 (■5)', () => {
-  it('runs once, marks itself before it starts, and never extracts tables', async () => {
-    const rows: Array<Record<string, unknown>> = [];
-    const repo = {
-      count: () => Promise.resolve(rows.length),
-      insert: (r: Record<string, unknown>) => Promise.resolve(rows.push(r)),
-      update: (_: unknown, u: object) =>
-        Promise.resolve(Object.assign(rows[0], u)),
-    };
-    let marked = -1;
-    const extractAll = jest.fn();
-    const pdf = {
-      extractAll,
-      health: () => {
-        marked = rows.length;
-        return Promise.resolve({
-          ok: true,
-          python: { version: 'Python 3' },
-          pdfplumber: { version: '0.11' },
-          sources: [
-            {
-              id: 'kcgp_youth',
-              rounds: [{ period: '2024', resolvedUrl: null, reason: '없음' }],
-            },
-          ],
-        });
-      },
-    };
-    const s = new IndicatorsScheduler({} as never, pdf as never, repo as never);
-    expect(await s.checkOnce()).toBe(true);
-    expect(marked).toBe(1);
-    expect(rows[0].counts).toMatchObject({
-      ok: true,
-      rounds: [{ period: '2024', found: false }],
-    });
-    expect(await s.checkOnce()).toBe(false);
-    expect(extractAll).not.toHaveBeenCalled();
   });
 });
 

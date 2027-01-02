@@ -30,9 +30,6 @@ const AUDITED_MUTATION_ENDPOINTS = [
   'backend/src/auth/auth.controller.ts POST /api/auth/register',
   // SOC-R15 ■4 받은 것 검수(관리자 JWT · research 검수 창과 같은 틀)
   'backend/src/evidence/eco-inbox.controller.ts PUT /api/admin/eco/:id/review',
-  'backend/src/indicators/indicators.controller.ts POST /api/indicators/extract-pdf',
-  'backend/src/indicators/indicators.controller.ts POST /api/indicators/observations/approve',
-  'backend/src/indicators/review.controller.ts POST /api/indicators/review/:token',
   'backend/src/policy/policy.controller.ts DELETE /api/policy/documents/:id',
   'backend/src/policy/policy.controller.ts DELETE /api/policy/matrix/cells/:id',
   'backend/src/policy/policy.controller.ts POST /api/policy/documents',
@@ -56,13 +53,6 @@ const AUDITED_MUTATION_ENDPOINTS = [
 const PUBLIC_AUTH_MUTATIONS = new Set([
   'backend/src/auth/auth.controller.ts POST /api/auth/login',
   'backend/src/auth/auth.controller.ts POST /api/auth/register',
-]);
-
-// This is not a public, unguarded write: possession of a narrowly scoped,
-// expiring HMAC token authorizes one review batch. Keep this list exact so a
-// new mutation cannot silently bypass the JWT + admin requirement below.
-const CAPABILITY_AUTH_MUTATIONS = new Set([
-  'backend/src/indicators/review.controller.ts POST /api/indicators/review/:token',
 ]);
 
 function findRepositoryRoot(...startingPoints: string[]): string {
@@ -379,11 +369,7 @@ describe('AUTH-001 controller containment', () => {
 
   it('requires JWT and the admin role on every ordinary admin mutation endpoint', () => {
     const missingProtection = mutationEndpoints
-      .filter(
-        (endpoint) =>
-          !PUBLIC_AUTH_MUTATIONS.has(endpoint.key) &&
-          !CAPABILITY_AUTH_MUTATIONS.has(endpoint.key),
-      )
+      .filter((endpoint) => !PUBLIC_AUTH_MUTATIONS.has(endpoint.key))
       .flatMap((endpoint) => {
         const missing: string[] = [];
 
@@ -403,39 +389,6 @@ describe('AUTH-001 controller containment', () => {
       });
 
     expect(missingProtection).toEqual([]);
-  });
-
-  it('keeps the review mutation exception limited to an expiring HMAC capability', () => {
-    expect([...CAPABILITY_AUTH_MUTATIONS]).toEqual([
-      'backend/src/indicators/review.controller.ts POST /api/indicators/review/:token',
-    ]);
-
-    const reviewController = readRepositoryFile(
-      'backend/src/indicators/review.controller.ts',
-    );
-    const reviewToken = readRepositoryFile(
-      'backend/src/indicators/review-token.util.ts',
-    );
-    const reviewSecret = readRepositoryFile(
-      'backend/src/indicators/review-secret.util.ts',
-    );
-
-    expect(reviewController).toMatch(/@Post\(\s*['"]:token['"]\s*\)/);
-    expect(reviewController).toMatch(
-      /verifyReviewToken\(\s*token\s*,\s*this\.secret\(\)\s*\)/,
-    );
-    expect(reviewController).toMatch(/if\s*\(\s*!v\.ok\s*\)/);
-    expect(reviewController).toMatch(
-      /reviewBatch\(\s*v\.batch\s*,\s*action\s*\)/,
-    );
-    expect(reviewToken).toMatch(/createHmac\(\s*['"]sha256['"]/);
-    expect(reviewToken).toMatch(/timingSafeEqual\(/);
-    expect(reviewToken).toMatch(
-      /payload\.exp\s*\*\s*1000\s*<\s*now\.getTime\(\)/,
-    );
-    expect(reviewSecret).toMatch(/\bREVIEW_TOKEN_SECRET\b/);
-    expect(reviewSecret).toMatch(/\bJWT_SECRET\b/);
-    expect(reviewSecret).toMatch(/createHmac\(\s*['"]sha256['"]/);
   });
 });
 

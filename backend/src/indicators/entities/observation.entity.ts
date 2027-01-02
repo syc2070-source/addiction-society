@@ -107,15 +107,15 @@ export class Observation {
   revisions: ObservationRevision[] | null;
 
   /**
-   * 검수 상태(AS-M3-2b). 'approved'만 공개 노출. PDF 크론 추출분은 'pending'.
-   * 큐레이션 시드(collect:indicators)는 'approved'. PDF 표는 기계 오독 위험 → 검수 필수.
+   * 검수 상태(AS-M3-2b). 'approved'만 공개 노출.
+   * 사람이 원문에서 옮긴 값(collect:indicators)은 'approved' 다.
    */
   @Column({ type: 'varchar', length: 20, default: 'approved' })
   status: string;
 
   /**
-   * PDF 추출 1회분 묶음 (AS-PDF-RUN). Discord 검수 링크가 이 배치 단위로
-   * 승인/폐기한다. 수동 시드분은 null.
+   * 걷어낸 PDF 자동 읽기(SOC-ADDICT-10 ■1)가 쓰던 묶음 이름. 새로 쓰지 않는다 —
+   * 남아 있을 수 있는 검수 대기 줄의 내력이라 칸만 둔다.
    */
   @Column({ name: 'review_batch', type: 'varchar', length: 80, nullable: true })
   reviewBatch: string | null;

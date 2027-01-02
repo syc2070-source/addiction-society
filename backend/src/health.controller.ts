@@ -6,7 +6,6 @@ import {
 } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { JobRun } from './scheduler/entities/job-run.entity';
-import { PDF_CHECK_STEP } from './indicators/indicators.scheduler';
 import { SourcesNotifier } from './sources/discord.notifier';
 import { WatchHealthService } from './sources/watch-health.service';
 import { nightlySummary, NightlySummary } from './scheduler/job-runs';
@@ -63,18 +62,6 @@ export class HealthController {
         notified: r.alertedAt !== null,
       })),
     };
-  }
-
-  /** PDF 점검 결과(SOC-ADDICT-9 ■5) — 한 번 돈 기록. 없으면 null. */
-  @Get('pdf')
-  async pdf() {
-    if (!this.dataSource?.isInitialized)
-      throw new ServiceUnavailableException('db not ready');
-    const row = await this.dataSource.getRepository(JobRun).findOne({
-      where: { step: PDF_CHECK_STEP },
-      order: { startedAt: 'DESC' },
-    });
-    return { checkedAt: row?.startedAt ?? null, result: row?.counts ?? null };
   }
 
   @Get()

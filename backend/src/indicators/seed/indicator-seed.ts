@@ -275,7 +275,7 @@ export async function seedIndicatorFile(
           indicatorId: indicator.id,
           revisions: null,
           fetchedAt: now,
-          // 공식 표·보고서에서 사람이 옮기고 대조한 값 → approved(원칙8). PDF 크론 추출분만 pending.
+          // 공식 표·보고서에서 사람이 옮기고 대조한 값 → approved(원칙8).
           status: 'approved',
         },
         r.key,
